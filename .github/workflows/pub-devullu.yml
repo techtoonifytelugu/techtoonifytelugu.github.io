@@ -1,0 +1,30 @@
+name: pub-devullu
+on:
+  push:
+    paths:
+      - devullu-site.zip
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          [ -f devullu-site.zip ] || exit 0
+          echo "48fec28ba9cfcc4b2a3eef28beedd293  devullu-site.zip" | md5sum -c -
+          python3 - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile('devullu-site.zip')
+          for n in z.namelist():
+              assert n.startswith('devullu/') and '..' not in n.split('/'), n
+          z.extractall('.')
+          print(len(z.namelist()), 'ok')
+          PY
+          git rm -q devullu-site.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add devullu
+          git commit -m "Add devullu quiz (own folder, nothing else touched)"
+          git push
