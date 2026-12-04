@@ -13,7 +13,7 @@ jobs:
       - name: unpack
         run: |
           n=$(ls | grep -cE 'dvp[0-9]{3}\.dat$' || true)
-          [ "$n" = "39" ] || { echo "have $n parts"; exit 0; }
+          [ "$n" = "76" ] || { echo "have $n parts"; exit 0; }
           for f in $(ls | grep -E 'dvp[0-9]{3}\.dat$' | awk '{print substr($0,length($0)-6,3) " " $0}' | sort | cut -d' ' -f2); do cat "$f"; done > all.b64; base64 -d all.b64 > devullu-site.zip; rm -f all.b64
           echo "48fec28ba9cfcc4b2a3eef28beedd293  devullu-site.zip" | md5sum -c -
           python3 - <<'PY'
