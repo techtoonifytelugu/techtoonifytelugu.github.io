@@ -2,7 +2,7 @@ name: pub-devullu
 on:
   push:
     paths:
-      - devullu-site.zip
+      - '*dvp*.dat'
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: unpack
         run: |
-          [ -f devullu-site.zip ] || exit 0
+          n=$(ls | grep -cE 'dvp[0-9]{3}\.dat$' || true)
+          [ "$n" = "25" ] || { echo "have $n parts"; exit 0; }
+          for f in $(ls | grep -E 'dvp[0-9]{3}\.dat$' | awk '{print substr($0,length($0)-6,3) " " $0}' | sort | cut -d' ' -f2); do cat "$f" >> devullu-site.zip; done
           echo "48fec28ba9cfcc4b2a3eef28beedd293  devullu-site.zip" | md5sum -c -
           python3 - <<'PY'
           import zipfile
@@ -22,9 +24,10 @@ jobs:
           z.extractall('.')
           print(len(z.namelist()), 'ok')
           PY
-          git rm -q devullu-site.zip
+          rm -f devullu-site.zip
+          git rm -q --ignore-unmatch *dvp*.dat *-t.txt *-t?.mp3 *-t?.dat
           git config user.name github-actions
           git config user.email actions@github.com
-          git add devullu
+          git add -A devullu
           git commit -m "Add devullu quiz (own folder, nothing else touched)"
           git push
