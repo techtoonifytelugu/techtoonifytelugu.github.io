@@ -56,13 +56,13 @@ function sleep(ms){return new Promise(function(r){setTimeout(r,ms/FAST)})}
 var TEASE=[
  'ఏమిటి అందరూ ఇంకా ఆలోచిస్తున్నారా? ఇది మీకు తెలిసే ఉంటుంది!',
  'కామెంట్స్‌లో మీ సమాధానం రాయండి, నేను చూస్తున్నాను!',
- 'మిని సమాధానం చెప్పేస్తే మజా ఉండదు, మీరు చెప్పండి!',
+ 'చిట్టి సమాధానం చెప్పేస్తే మజా ఉండదు, మీరు చెప్పండి!',
  'టైమ్ అయిపోతోంది, త్వరగా త్వరగా!',
  'హ్మ్... ఈ ఆప్షన్ మీద నాకు డౌట్ వస్తోంది!',
  'భక్తులంటే ఇలాంటివి ఈజీగా చెప్పేయాలి కదా!',
  'ఎవరు ముందు కరెక్ట్ చెబుతారో చూద్దాం!'];
 /* user request 2026-11-23: Mini's own result lines. Correct guess: after the answer narration fully ends. Wrong guess: before the answer narration (verdict first, then the answer for viewers) */
-var REACT_OK='సరైన సమాధానం! Congratulations మిని!';
+var REACT_OK='సరైన సమాధానం! Congratulations చిట్టి!';
 var REACT_NO='ఈ సారి కాదు! Better luck next time!';
 var REACT_DUR_OK=3600,REACT_DUR_NO=4200; /* measured reaction clip lengths (ms); the miss path never blocks longer than maxMs */
 var REACT_MS=3900; /* average reaction length, used only for day-length estimates */
@@ -71,12 +71,12 @@ var ENDTXT={0:['శుభం! క్విజ్ ముగిసింది','�
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function setFace(ok){var f=$('face');f.src=ok?'img/smile.png':'img/14-laugh.png';var av=f.parentNode;av.classList.remove('teasing');av.classList.remove('pop');void av.offsetWidth;av.classList.add('pop');}
+function setFace(ok){var f=$('face');f.src=ok===2?'img/smile.jpg':ok?'img/laugh.jpg':'img/sad.jpg';var av=f.parentNode;av.classList.remove('teasing');av.classList.remove('pop');void av.offsetWidth;av.classList.add('pop');}
 /* playful mocking waggle every tease (~5s during the timer); never swaps the face, so it can't hint the result */
-var teaseT=null;(new Image()).src='img/tease.png';
+var teaseT=null;['tease','smile','laugh','sad'].forEach(function(n){(new Image()).src='img/'+n+'.jpg'});
 function teaseFace(){var f=$('face'),av=f.parentNode;av.classList.remove('teasing');void av.offsetWidth;av.classList.add('teasing');
- if(f.src.indexOf('sad.png')<0&&f.src.indexOf('laugh.png')<0)f.src='img/tease.png';
- clearTimeout(teaseT);teaseT=setTimeout(function(){if(f.src.indexOf('tease.png')>=0)f.src='img/smile.png';},1400/FAST);
+ if(f.src.indexOf('sad.jpg')<0&&f.src.indexOf('laugh.jpg')<0)f.src='img/tease.jpg';
+ clearTimeout(teaseT);teaseT=setTimeout(function(){if(f.src.indexOf('tease.jpg')>=0)f.src='img/smile.jpg';},1400/FAST);
  ev('tease-face');}
 $('face').parentNode.addEventListener('animationend',function(e){if(e.animationName==='tease')this.classList.remove('teasing');});
 var D=null,order=[],score=0,asked=0,running=false;
@@ -86,7 +86,7 @@ function buildOrder(){var rank={E:0,M:1,H:2};var g={E:[],M:[],H:[]};
  var all=[].concat(shuffle(g.E),shuffle(g.M),shuffle(g.H));
  var keyed=all.map(function(q,i){return {q:q,k:i+Math.random()*all.length*0.25}});
  keyed.sort(function(a,b){return a.k-b.k});return keyed.map(function(x){return x.q});}
-function renderQ(q,n){
+function renderQ(q,n){var mx=0;q.ote.forEach(function(o){mx=Math.max(mx,o.length)});document.getElementById("opts").classList.toggle("longopt",mx>18);
  $('qnum').textContent='ప్రశ్న '+n;$('qnumen').textContent=n;
  $('tag').textContent=TAGS[q.tier]||'';$('qte').textContent=q.qte;$('qen').textContent=q.qen||'';
  var o=$('opts');o.innerHTML='';
@@ -94,7 +94,7 @@ function renderQ(q,n){
   d.innerHTML='<div class="badge">'+'ABCD'[i]+'</div><div><span class="te"></span><span class="en2 en"></span></div>';
   d.querySelector('.te').textContent=t;d.querySelector('.en2').textContent=q.oen[i]!==t?q.oen[i]:'';o.appendChild(d);});
  $('timer').textContent='⏱ --';$('tbar').style.width='0';$('tbar').style.transition='none';
- setFace(true);$('cstate').textContent='';$('cstate').className='chitti-state';$('ctease').textContent='';$('cans').textContent='';
+ setFace(2);$('cstate').textContent='';$('cstate').className='chitti-state';$('ctease').textContent='';$('cans').textContent='';
  var ds=$('dots');ds.innerHTML='';for(var i=0;i<5;i++){var e=document.createElement('div');e.className='dot'+(i<(n-1)%5+1?'':' off');ds.appendChild(e);}
 }
 /* test hook: ?rig=1,3 forces the next guesses; normal play is a fresh uniform random pick every question (user request 2026-11-23, no correct-answer bias) */
@@ -114,7 +114,7 @@ async function timerPhase(q,guess){
     $('cstate').textContent='';}
   /* Mini announces her guess mid-timer; it is her pick (can be wrong), not the answer, and the result reveal still waits for the answer voice */
   if(!guessed&&el>=guessAt){guessed=true;
-    $('cans').innerHTML='';var gb=document.createElement('b');gb.textContent='మిని అంచనా: '+'ABCD'[guess]+'!';$('cans').appendChild(gb);
+    $('cans').innerHTML='';var gb=document.createElement('b');gb.textContent='చిట్టి అంచనా: '+'ABCD'[guess]+'!';$('cans').appendChild(gb);
     sfx('pop');teaseFace();ev('guess');}
   await new Promise(function(r){setTimeout(r,100)});
  }
@@ -137,10 +137,10 @@ async function runQuestion(q,n){
  var verdictShown=false;
  function showVerdict(src){if(verdictShown)return;verdictShown=true;ev(src);
   score+=ok?1:0;
-  $('score').textContent='మిని స్కోరు '+score+' / '+n;
+  $('score').textContent='చిట్టి స్కోరు '+score+' / '+n;
   setFace(ok);sfx(ok?'ding':'sad');
   $('cstate').textContent=ok?REACT_OK:REACT_NO;$('cstate').className='chitti-state'+(ok?'':' sad');
-  $('cans').innerHTML='';var b=document.createElement('b');b.textContent='మిని అంచనా: '+'ABCD'[guess]+'. '+q.ote[guess];$('cans').appendChild(b);}
+  $('cans').innerHTML='';var b=document.createElement('b');b.textContent='చిట్టి అంచనా: '+'ABCD'[guess]+'. '+q.ote[guess];$('cans').appendChild(b);}
  var answerShown=false;
  function showAnswer(src){if(answerShown)return;answerShown=true;ev(src);
   for(var i=0;i<4;i++){$('o'+i).classList.add(i===q.c?'correct':'dim');}
@@ -216,7 +216,7 @@ async function sweep(){
  D.questions.forEach(function(q,k){
   renderQ(q,k+1);
   for(var i=0;i<4;i++){$('o'+i).classList.add(i===q.c?'correct':'dim');}
-  $('cstate').textContent=wh;$('ctease').textContent=q.why;$('cans').innerHTML='<b>మిని అంచనా: D. '+q.ote[3]+'</b>';
+  $('cstate').textContent=wh;$('ctease').textContent=q.why;$('cans').innerHTML='<b>చిట్టి అంచనా: D. '+q.ote[3]+'</b>';
   var st=$('stage').getBoundingClientRect(),H=$('stage').offsetHeight,sc=st.height/H,c=$('chitti').getBoundingClientRect();
   var oo=$('opts').getBoundingClientRect(),w=0;document.querySelectorAll('.opt').forEach(function(e){w=Math.max(w,e.scrollWidth-e.clientWidth)});
   res.push({id:q.id,H:H,chittiBottom:Math.round((c.bottom-st.top)/sc),ratio:+(((c.bottom-st.top)/sc)/H).toFixed(3),optsBottom:Math.round((oo.bottom-st.top)/sc),overflowX:w});

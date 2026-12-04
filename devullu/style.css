@@ -201,3 +201,25 @@ body.phone .beams i{opacity:.35}
 .rgb2::after{background:radial-gradient(circle,rgba(70,230,110,.85),transparent 68%);animation-duration:9s}
 .rgb3::after{background:radial-gradient(circle,rgba(70,120,255,.85),transparent 68%);animation-duration:11s}
 @keyframes cf{from{opacity:0}to{opacity:1}}
+
+/* v7 bigger text + Chitti photo (user request 2026-12-04) */
+.brand{font-size:34px}
+.score-pill{font-size:28px}
+.qtext-te{font-size:50px;line-height:1.36}.qtext-en{font-size:40px}
+.opt{padding:10px 22px}
+.badge{min-width:62px;height:62px;font-size:30px}
+.opt .te{font-size:44px}.opt .en2{font-size:34px}
+.avatar{width:150px;height:150px;border-radius:50%;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chitti-name{font-size:34px}.chitti-state{font-size:30px}
+.chitti-tease,.chitti-ans{font-size:28px}
+.tag{font-size:24px}.qtimer{font-size:31px}
+body.phone .qtext-te{font-size:28px}body.phone .qtext-en{font-size:21px}
+body.phone .opt .te{font-size:25px}body.phone .opt .en2{font-size:18px}
+body.phone .badge{min-width:34px;height:34px;font-size:17px}
+body.phone .chitti-name{font-size:20px}body.phone .chitti-state{font-size:17px}
+body.phone .chitti-tease,body.phone .chitti-ans{font-size:17px}
+body.phone .brand{font-size:21px}body.phone .score-pill{font-size:16px}
+.longopt .opt .te{font-size:36px}.longopt .opt .en2{font-size:27px}
+.longopt .opt{padding:6px 20px}
+body.phone .longopt .opt .te{font-size:22px}body.phone .longopt .opt .en2{font-size:16px}
