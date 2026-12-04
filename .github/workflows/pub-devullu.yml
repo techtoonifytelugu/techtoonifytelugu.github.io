@@ -12,8 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: unpack
         run: |
+          for f in $(ls | grep -E 'hx[0-9]+\.dat$' || true); do k=$(echo "$f" | sed -E 's/.*hx([0-9]+)\.dat$/\1/'); python3 -c "import sys;sys.stdout.write(bytes.fromhex(open(sys.argv[1]).read().strip()).decode())" "$f" > "dvp$k.dat"; done
           ls | grep -E 'dvp[0-9]+\.dat$' | sed -E 's/.*dvp([0-9]+)\.dat$/\1 &/' | sort -u -k1,1 > parts.lst; n=$(wc -l < parts.lst)
-          [ "$n" = "77" ] || { echo "have $n parts"; exit 0; }
+          [ "$n" = "81" ] || { echo "have $n parts"; exit 0; }
           for f in $(cut -d' ' -f2 parts.lst); do cat "$f"; done > all.b64; base64 -d all.b64 > devullu-site.zip; rm -f all.b64 parts.lst
           echo "48fec28ba9cfcc4b2a3eef28beedd293  devullu-site.zip" | md5sum -c -
           python3 - <<'PY'
@@ -25,7 +26,7 @@ jobs:
           print(len(z.namelist()), 'ok')
           PY
           rm -f devullu-site.zip
-          git rm -q --ignore-unmatch *dvp*.dat *-t.txt *-t?.mp3 *-t?.dat *-r700.dat *-h300.dat
+          git rm -q --ignore-unmatch *dvp*.dat *-t.txt *-t?.mp3 *-t?.dat *-r700.dat *hx*.dat *-h300.dat
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A devullu
