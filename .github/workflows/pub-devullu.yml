@@ -2,7 +2,7 @@ name: pub-devullu
 on:
   push:
     paths:
-      - '*dvp*.dat'
+      - '*ptc*.dat'
 permissions:
   contents: write
 jobs:
@@ -10,25 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: unpack
+      - name: patch
         run: |
-          for f in $(ls | grep -E 'hx[0-9]+\.dat$' || true); do k=$(echo "$f" | sed -E 's/.*hx([0-9]+)\.dat$/\1/'); python3 -c "import sys;sys.stdout.write(bytes.fromhex(open(sys.argv[1]).read().strip()).decode())" "$f" > "dvp$k.dat"; done
-          ls | grep -E 'dvp[0-9]+\.dat$' | sed -E 's/.*dvp([0-9]+)\.dat$/\1 &/' | sort -u -k1,1 > parts.lst; n=$(wc -l < parts.lst)
-          [ "$n" = "81" ] || { echo "have $n parts"; exit 0; }
-          for f in $(cut -d' ' -f2 parts.lst); do cat "$f"; done > all.b64; base64 -d all.b64 > devullu-site.zip; rm -f all.b64 parts.lst
-          echo "48fec28ba9cfcc4b2a3eef28beedd293  devullu-site.zip" | md5sum -c -
-          python3 - <<'PY'
-          import zipfile
-          z=zipfile.ZipFile('devullu-site.zip')
-          for n in z.namelist():
-              assert n.startswith('devullu/') and '..' not in n.split('/'), n
-          z.extractall('.')
-          print(len(z.namelist()), 'ok')
-          PY
-          rm -f devullu-site.zip
-          git rm -q --ignore-unmatch *dvp*.dat *-t.txt *-t?.mp3 *-t?.dat *-r700.dat *hx*.dat *-h300.dat
+          ls | grep -E 'ptc[0-9]+\.dat$' | sed -E 's/.*ptc([0-9]+)\.dat$/\1 &/' | sort -u -k1,1 > parts.lst; n=$(wc -l < parts.lst)
+          [ "$n" = "2" ] || { echo "have $n parts"; exit 0; }
+          for f in $(cut -d' ' -f2 parts.lst); do cat "$f"; done > all.b64
+          base64 -d all.b64 > patch.zip
+          echo "45966600dcefb77b8d71fac492ffa228  patch.zip" | md5sum -c -
+          if unzip -Z1 patch.zip | grep -v '^devullu/'; then exit 1; fi
+          unzip -o -q patch.zip
+          git rm -q --ignore-unmatch devullu/img/smile.png devullu/img/sad.png devullu/img/tease.png devullu/img/14-laugh.png
+          rm -f all.b64 parts.lst patch.zip
+          git rm -q --ignore-unmatch *ptc*.dat *-s1a.dat *-s1b.dat
           git config user.name github-actions
           git config user.email actions@github.com
           git add -A devullu
-          git commit -m "Add devullu quiz (own folder, nothing else touched)"
+          git commit -m "Update devullu quiz"
           git push
