@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="te"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telugu Samethalu - Chitti and Bubu</title>
+<style>
+:root{--stage-w:min(96vw,calc((100vh - 260px) * 0.5625))}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a0705;color:#f3e6c8;font-family:'Noto Sans Telugu','Nirmala UI',Gautami,sans-serif}
+#wrap{display:flex;flex-direction:column;align-items:center;padding:14px 0 40px}
+#stage{width:var(--stage-w);aspect-ratio:9/16;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+canvas{width:100%;height:100%;display:block}
+.ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+button{font:600 15px/1 'Noto Sans Telugu',system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:1px solid #4a3a22;background:#1a130c;color:#f3e6c8;cursor:pointer}
+button:hover{background:#241a10}
+button.primary{background:#7a2b1c;border-color:#a83a24}
+#ctl,.note{display:none}
+.note{max-width:720px;margin:14px 18px 0;font-size:14px;line-height:1.5;color:#b9a988;text-align:center}
+</style></head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="cv" width="1080" height="1920"></canvas></div>
+  <div class="ctl" id="ctl">
+    <button id="go" class="primary">▶ Start సామెతలు</button>
+    <button id="mute">🔊 Mute</button>
+    <button id="reset">🔄 History reset (repeats mee choice)</button>
+  </div>
+  <div class="note" id="note">Migilina kotha samethalu ee device lo: <b id="left">...</b></div>
+</div>
+<script>
+</script>
+<script src="bubu.js"></script>
+<script>
+const cv=document.getElementById('cv'), g=cv.getContext('2d');
+const W=1080,H=1920;
+const IMG={};
+for(const k in BUBU){const im=new Image();im.src=BUBU[k];IMG[k]=im;}
+const TELF="'Noto Sans Telugu','Nirmala UI',Gautami,sans-serif";
+let R=[], seen=new Set(), muted=false, running=false, score=0, done=0;
+const SK='samethalu.seen.v1';
+function loadSeen(){try{seen=new Set(JSON.parse(localStorage.getItem(SK)||'[]'))}catch(e){seen=new Set()}}
+function saveSeen(){try{localStorage.setItem(SK,JSON.stringify([...seen]))}catch(e){}}
+function updLeft(){const el=document.getElementById('left'); if(el) el.textContent=(R.length-seen.size)+' / '+R.length}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=n=>Math.floor(Math.random()*n);
+
+let S={phase:'idle',r:null,idx:0,t0:0,cd:15,bubble:'',expr:'n',reveal:false,fade:0};
+
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrap(text,maxW,font){g.font=font;const words=text.split(' ');const lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w; if(g.measureText(t).width>maxW && cur){lines.push(cur);cur=w} else cur=t}
+  if(cur)lines.push(cur); return lines}
+function drawBG(t){
+  const T2=t*0.001;
+  // ---------- base: warm depth gradient
+  const far=g.createLinearGradient(0,0,0,H);
+  far.addColorStop(0,'#33260f');far.addColorStop(.20,'#54431d');far.addColorStop(.42,'#474722');
+  far.addColorStop(.66,'#2b3418');far.addColorStop(.84,'#151d0f');far.addColorStop(1,'#070c07');
+  g.fillStyle=far;g.fillRect(0,0,W,H);
+
+  // ---------- far layer: soft trees, low contrast
+  g.save();g.filter='blur(20px)';
+  for(let i=0;i<11;i++){
+    const x=20+i*105+Math.sin(i*2.1)*30;
+    g.fillStyle='rgba(38,32,14,'+(0.22+((i%3)*0.08))+')';
+    g.fillRect(x,H*0.02,22+((i*19)%30),H*0.70);
+  }
+  for(let i=0;i<12;i++){
+    g.fillStyle='rgba(46,42,18,'+(0.16+((i%4)*0.05))+')';
+    g.beginPath();g.arc((i*97)%W,-30+((i*41)%80),130+((i*53)%90),0,7);g.fill();
+  }
+  // fog pocket
+  const fp=g.createRadialGradient(W*0.52,H*0.52,60,W*0.52,H*0.52,760);
+  fp.addColorStop(0,'rgba(255,228,164,.30)');fp.addColorStop(.45,'rgba(255,206,130,.12)');fp.addColorStop(1,'rgba(255,190,110,0)');
+  g.fillStyle=fp;g.fillRect(0,0,W,H);
+  g.restore();
+
+  // ---------- light shafts (breathing)
+  g.save();g.globalCompositeOperation='lighter';g.filter='blur(36px)';
+  const sx=W*0.84, sy=-70;
+  for(let i=0;i<2;i++){
+    const breath=0.85+0.15*Math.sin(T2*0.35+i*1.9);
+    const w0=200+i*170, w1=560+i*430, a=(0.115-i*0.038)*breath;
+    const sh=g.createLinearGradient(sx,sy,sx-W*0.55,H);
+    sh.addColorStop(0,'rgba(255,234,180,'+a+')');sh.addColorStop(.5,'rgba(255,210,140,'+(a*0.58)+')');sh.addColorStop(1,'rgba(255,190,110,0)');
+    g.fillStyle=sh;
+    g.beginPath();g.moveTo(sx-w0/2,sy);g.lineTo(sx+w0/2,sy);g.lineTo(sx-W*0.55+w1/2,H);g.lineTo(sx-W*0.55-w1/2,H);g.closePath();g.fill();
+  }
+  g.restore();
+
+  // ---------- drifting mist sheets (3 speeds)
+  const sheets=[[0.0016,0.30,0.13,360],[0.0030,0.44,0.11,280],[0.0046,0.58,0.09,240],[0.0021,0.72,0.08,320]];
+  for(let i=0;i<sheets.length;i++){
+    const [spd,yy0,alpha,thick]=sheets[i];
+    const yy=H*yy0+Math.sin(T2*0.12+i*2.1)*22;
+    const off=((T2*spd*W*3)%(W*1.6))-W*0.3;
+    const m2=g.createLinearGradient(0,yy-thick,0,yy+thick);
+    m2.addColorStop(0,'rgba(238,226,190,0)');
+    m2.addColorStop(.45,'rgba(238,226,190,'+alpha+')');
+    m2.addColorStop(.55,'rgba(238,226,190,'+(alpha*0.85)+')');
+    m2.addColorStop(1,'rgba(238,226,190,0)');
+    g.save();g.translate(off,0);
+    g.fillStyle=m2;
+    for(let k=-1;k<3;k++) g.fillRect(k*W,yy-thick,W,thick*2);
+    g.restore();
+  }
+
+  // ---------- flowing fog wisps
+  g.save();g.filter='blur(26px)';
+  for(let i=0;i<4;i++){
+    const spd=0.010+i*0.006;
+    const x=((T2*spd*W*4)+(i*W*0.42))%(W*1.5)-W*0.25;
+    const y=H*(0.34+i*0.13)+Math.sin(T2*0.16+i)*26;
+    const wg=g.createRadialGradient(x,y,20,x,y,420);
+    wg.addColorStop(0,'rgba(240,230,198,.13)');wg.addColorStop(1,'rgba(240,230,198,0)');
+    g.fillStyle=wg;g.beginPath();g.ellipse(x,y,420,120,0,0,7);g.fill();
+  }
+  g.restore();
+
+  // ---------- mid layer: readable trunks with bark texture
+  const mid=[[W-150,190]];
+  for(const [x,tw] of mid){
+    g.fillStyle='#08110a';
+    g.beginPath();g.moveTo(x,0);g.lineTo(x+tw,0);
+    g.bezierCurveTo(x+tw*0.80,H*0.34,x+tw*1.14,H*0.66,x+tw*1.45,H);
+    g.lineTo(x-tw*0.35,H);g.bezierCurveTo(x-tw*0.06,H*0.6,x-tw*0.10,H*0.3,x,0);
+    g.closePath();g.fill();
+    // bark striations
+    for(let i=0;i<9;i++){
+      const bx=x+tw*(0.08+i*0.1), w=1.2+((i*7)%2);
+      g.strokeStyle='rgba('+(i%2?'14,22,12':'22,32,18')+','+(0.28+((i%4)*0.07))+')';
+      g.lineWidth=w;
+      g.beginPath();g.moveTo(bx,0);
+      g.bezierCurveTo(bx+(i%2?6:-6),H*0.35,bx+(i%2?-9:9),H*0.66,bx+(i%3?12:-12),H);
+      g.stroke();
+    }
+    // rim light on the lit side
+    g.strokeStyle='rgba(255,208,142,.26)';g.lineWidth=8;
+    g.beginPath();g.moveTo(x+tw*0.96,0);g.bezierCurveTo(x+tw*0.76,H*0.34,x+tw*1.10,H*0.66,x+tw*1.40,H);g.stroke();
+  }
+
+  // ---------- hanging roots (irregular clusters)
+  g.save();g.lineCap='round';
+  const clumps=[[50,8],[180,6],[W-200,7],[W-70,6],[W*0.5,5]];
+  for(const [cx0,n] of clumps){
+    for(let i=0;i<n;i++){
+      const x=cx0+(i-n/2)*16+Math.sin(i*2.3+cx0)*11;
+      const len=220+((i*151+cx0)%540);
+      const sw=Math.sin(T2*0.5+i*1.9+cx0)*20;
+      g.strokeStyle='rgba(6,14,7,'+(0.62+((i%3)*0.10))+')';
+      g.lineWidth=1.8+(i%4)*1.2;
+      g.beginPath();g.moveTo(x,-10);g.bezierCurveTo(x+sw*0.8,len*0.3,x-sw*0.5,len*0.62,x+sw*1.5,len);g.stroke();
+    }
+  }
+  g.restore();
+
+  // ---------- floor + stone path
+  const fl=g.createLinearGradient(0,H*0.66,0,H);
+  fl.addColorStop(0,'rgba(14,22,10,0)');fl.addColorStop(.32,'#13200f');fl.addColorStop(.68,'#0c160a');fl.addColorStop(1,'#050a05');
+  g.fillStyle=fl;g.fillRect(0,H*0.66,W,H*0.34);
+  // soft warm path light where bubu stands
+  g.save();g.globalCompositeOperation='lighter';
+  for(let i=0;i<3;i++){
+    const yy=H*0.83+i*46;
+    const pg=g.createRadialGradient(W/2,yy,20,W/2,yy,420-i*60);
+    pg.addColorStop(0,'rgba(255,214,150,'+(0.05+0.015*Math.sin(T2*0.7+i))+')');pg.addColorStop(1,'rgba(255,214,150,0)');
+    g.fillStyle=pg;g.beginPath();g.ellipse(W/2,yy,420-i*60,26,0,0,7);g.fill();
+  }
+  g.restore();
+  // water shimmer band on the floor
+  g.save();g.globalCompositeOperation='lighter';
+  for(let i=0;i<7;i++){
+    const yy=H*0.885+i*17;
+    const off=(T2*(26+i*7))%(W*1.2)-W*0.1;
+    const wg=g.createLinearGradient(0,yy-8,0,yy+8);
+    wg.addColorStop(0,'rgba(255,226,160,0)');wg.addColorStop(.5,'rgba(255,226,160,'+(0.05+((i%3)*0.025))+')');wg.addColorStop(1,'rgba(255,226,160,0)');
+    g.fillStyle=wg;g.fillRect(off-W*0.5,yy-8,W*0.7,16);
+  }
+  g.restore();
+  // moss tufts
+  g.fillStyle='#0a1508';
+  for(let i=0;i<38;i++){
+    const bx=(i*97+((i*i)%23)*19)%W, by=H*0.87+((i*57)%160);
+    const sw=8+((i*13)%12), hh=26+((i*29)%52);
+    g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(bx+sw*0.4,by-hh*0.6,bx+sw,by-hh);
+    g.quadraticCurveTo(bx+sw*0.7,by-hh*0.4,bx+sw*1.6,by);g.closePath();g.fill();
+  }
+
+  // ---------- near layer: large dark blurred edges + foreground blur
+  g.save();g.filter='blur(11px)';
+  const near=[[-40,-40,360],[W+40,-30,350],[-30,H*0.32,320],[W+30,H*0.38,320]];
+  for(const [cx0,cy0,rad] of near){
+    g.fillStyle='rgba(6,12,6,.88)';
+    g.beginPath();g.ellipse(cx0,cy0,rad,rad*0.74,0,0,7);g.fill();
+    for(let k=0;k<8;k++){
+      const a=k*2.399+cx0*0.01, rr2=rad*(0.5+((k*37)%55)/100);
+      g.fillStyle='rgba(10,20,9,.72)';
+      g.beginPath();g.ellipse(cx0+Math.cos(a)*rr2,cy0+Math.sin(a)*rr2*0.7,48+((k*13)%28),32+((k*7)%18),a,0,7);g.fill();
+    }
+  }
+  g.restore();
+
+  // ---------- foreground out-of-focus leaves (depth cue)
+  g.save();g.filter='blur(16px)';
+  for(const [fx,fy,fr] of [[-20,H*0.92,220],[W+10,H*0.88,200]]){
+    g.fillStyle='rgba(5,10,5,.9)';
+    for(let k=0;k<6;k++){
+      const a=k*1.9+fx*0.01;
+      g.beginPath();g.ellipse(fx+Math.cos(a)*fr*0.7,fy+Math.sin(a)*fr*0.35,90+((k*17)%50),34+((k*11)%20),a*0.5,0,7);g.fill();
+    }
+  }
+  g.restore();
+
+  // ---------- travelling embers + falling leaves
+  for(let i=0;i<26;i++){
+    const spd=0.012+((i%5)*0.0045);
+    const px=(i*211+T2*spd*W*6)%W;
+    const base=H*0.92-((i*137)%Math.floor(H*0.8));
+    const py=base-Math.sin(T2*0.5+i)*(40+(i%4)*22);
+    const a=0.16+0.30*Math.abs(Math.sin(T2*0.9+i*1.3));
+    g.globalAlpha=a;g.fillStyle=i%3?'#ffcf8a':'#ffe6b8';
+    g.beginPath();g.arc(px,py,1.6+(i%3),0,7);g.fill();
+    g.globalAlpha=a*0.25;g.beginPath();g.arc(px,py,6+(i%3)*3,0,7);g.fill();
+  }
+  g.globalAlpha=1;
+  for(let i=0;i<7;i++){
+    const spd=34+i*11;
+    const px=((i*173+T2*spd)%(W+120))-60;
+    const py=((i*311+T2*(12+i*4))%(H*0.8))+H*0.05;
+    const rot=T2*(0.5+i*0.15)+i;
+    g.save();g.translate(px,py);g.rotate(rot);
+    g.fillStyle='rgba(58,74,26,.55)';
+    g.beginPath();g.ellipse(0,0,13+(i%3)*3,5.5,0,0,7);g.fill();
+    g.restore();
+  }
+
+  // ---------- warm glow behind bubu
+  const bg2=g.createRadialGradient(W/2,H*0.70,40,W/2,H*0.70,540);
+  bg2.addColorStop(0,'rgba(255,206,136,.22)');bg2.addColorStop(1,'rgba(255,196,120,0)');
+  g.fillStyle=bg2;g.beginPath();g.arc(W/2,H*0.70,540,0,7);g.fill();
+
+  // ---------- fireflies at three depths
+  for(let i=0;i<50;i++){
+    const depth=i%3;
+    const px=(i*173+(t*0.013*(1+depth)))%W;
+    const py=H*0.18+((i*311)%Math.floor(H*0.70))+Math.sin(t*0.0011+i)*18;
+    const r=1.3+depth*1.2, a=0.09+depth*0.07+0.09*Math.abs(Math.sin(t*0.0013+i));
+    g.globalAlpha=a;g.fillStyle='#ffd88a';g.beginPath();g.arc(px,py,r,0,7);g.fill();
+    g.globalAlpha=a*0.28;g.beginPath();g.arc(px,py,r*3.2,0,7);g.fill();
+  }
+  g.globalAlpha=1;
+
+  // ---------- vignette
+  const vg=g.createRadialGradient(W/2,H*0.46,H*0.30,W/2,H*0.5,H*0.88);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.50)');
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+function drawHeader(){
+  g.save();
+  g.fillStyle='rgba(4,12,8,.62)';rr(40,52,300,74,37);g.fill();
+  g.strokeStyle='#2f5a3a';g.lineWidth=3;g.stroke();
+  g.fillStyle='#d6f0c8';g.font='700 40px '+TELF;g.textAlign='center';g.textBaseline='middle';
+  g.fillText('సామెత '+(S.idx+1),190,90);
+  g.fillStyle='rgba(4,12,8,.62)';rr(700,52,340,74,37);g.fill();g.strokeStyle='#2f5a3a';g.stroke();
+  g.fillStyle='#ffd166';g.font='700 34px '+TELF;
+  g.fillText('బుబు కనిపెట్టినవి '+score,870,90);
+  g.restore();
+}
+function drawSub(t){
+  const h=104,y=H-h;
+  const sg=g.createLinearGradient(0,y,0,H);
+  sg.addColorStop(0,'rgba(122,18,12,.94)');sg.addColorStop(1,'rgba(58,8,6,.97)');
+  g.fillStyle=sg;g.fillRect(0,y,W,h);
+  g.strokeStyle='rgba(255,210,120,.35)';g.lineWidth=2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();
+  const bx=88,by=y+h/2+Math.sin(t*0.003)*2;
+  g.fillStyle='#ffd166';g.beginPath();g.arc(bx,by-8,20,Math.PI,0);g.fill();
+  g.fillRect(bx-22,by-8,44,8);g.beginPath();g.arc(bx,by+6,8,0,7);g.fill();
+  g.fillStyle='#fff3d0';g.textAlign='left';g.textBaseline='middle';
+  g.font='700 44px '+TELF;g.fillText('Subscribe చేయండి',146,y+h/2);
+  g.textAlign='right';g.font='600 28px '+TELF;g.fillStyle='#ffb3a0';
+  g.fillText('తెలుగు సామెతలు',W-36,y+h/2);
+}
+function drawCard(text,size,topY){
+  const fs=size||58;
+  const cx=64, cw=W-128;
+  const fw='700 '+fs+'px '+TELF;
+  const lines=wrap(text,cw-100,fw);
+  const lh=Math.round(fs*1.42), pad=60;
+  const ch=Math.max(280,lines.length*lh+pad*2);
+  const cy=topY||150;
+  g.save();
+  g.shadowColor='rgba(0,0,0,.65)';g.shadowBlur=34;g.shadowOffsetY=16;
+  g.fillStyle='#f6e8c6';rr(cx,cy,cw,ch,34);g.fill();
+  g.restore();
+  g.strokeStyle='#7d6231';g.lineWidth=6;rr(cx,cy,cw,ch,34);g.stroke();
+  g.strokeStyle='#c9a86a';g.lineWidth=2;rr(cx+16,cy+16,cw-32,ch-32,24);g.stroke();
+  g.fillStyle='#2a1d10';g.textAlign='center';g.textBaseline='top';
+  g.font=fw;
+  let y=cy+pad;
+  for(const L of lines){g.fillText(L,W/2,y);y+=lh}
+  return cy+ch;
+}
+function drawBubu(expr,bob,t){
+  const im=IMG[expr]||IMG.n;
+  if(!im||!im.width) return;
+  const bw=660, bh=im.height*(bw/im.width);
+  const y=H-bh-190+Math.sin(t*0.0022)*9+bob;
+  g.save();
+  g.globalAlpha=.30;g.fillStyle='#000';g.beginPath();g.ellipse(W/2,H-180,bw*0.32,32,0,0,7);g.fill();
+  g.globalAlpha=1;
+  g.shadowColor='rgba(255,190,110,.55)';g.shadowBlur=80;
+  g.drawImage(im,(W-bw)/2,y,bw,bh);
+  g.shadowBlur=0;
+  g.globalCompositeOperation='lighter';
+  const rim=g.createRadialGradient(W/2+bw*0.30,y+bh*0.28,10,W/2+bw*0.30,y+bh*0.28,bw*0.55);
+  rim.addColorStop(0,'rgba(255,196,120,.18)');rim.addColorStop(1,'rgba(255,196,120,0)');
+  g.fillStyle=rim;g.beginPath();g.arc(W/2+bw*0.30,y+bh*0.28,bw*0.55,0,7);g.fill();
+  g.restore();
+}
+function drawRevealCard(full,mn){
+  const cx=90,cw=W-180;
+  let fs=50, ms=36;
+  const calc=()=>{
+    const pl=wrap(full,cw-100,'700 '+fs+'px '+TELF);
+    const ml=mn?wrap(mn,cw-140,'600 '+ms+'px '+TELF):[];
+    const h=pl.length*Math.round(fs*1.4)+(ml.length?ml.length*Math.round(ms*1.45)+34:0)+108;
+    return {pl,ml,h};
+  };
+  let o=calc();
+  while(o.h>580 && fs>36){fs-=3;ms-=2;o=calc();}
+  const cy=158;
+  g.save();
+  g.shadowColor='rgba(0,0,0,.65)';g.shadowBlur=34;g.shadowOffsetY=16;
+  g.fillStyle='#f6e8c6';rr(cx,cy,cw,o.h,34);g.fill();
+  g.restore();
+  g.strokeStyle='#7d6231';g.lineWidth=6;rr(cx,cy,cw,o.h,34);g.stroke();
+  g.strokeStyle='#c9a86a';g.lineWidth=2;rr(cx+16,cy+16,cw-32,o.h-32,24);g.stroke();
+  g.textAlign='center';g.textBaseline='top';g.fillStyle='#2a1d10';
+  g.font='700 '+fs+'px '+TELF;
+  let y=cy+50;
+  for(const L of o.pl){g.fillText(L,W/2,y);y+=Math.round(fs*1.4)}
+  if(o.ml.length){
+    y+=8;
+    g.strokeStyle='rgba(120,95,50,.40)';g.lineWidth=2;
+    g.beginPath();g.moveTo(cx+80,y-12);g.lineTo(cx+cw-80,y-12);g.stroke();
+    g.fillStyle='#5a4630';g.font='600 '+ms+'px '+TELF;
+    for(const L of o.ml){g.fillText(L,W/2,y);y+=Math.round(ms*1.45)}
+  }
+  return cy+o.h;
+}
+function drawBubble(text){
+  if(!text) return;
+  g.save();
+  g.font='700 44px '+TELF;
+  const lines=wrap(text,W-420,'700 44px '+TELF);
+  const lh=60, pad=30;
+  const bw=Math.min(W-200,Math.max(420,...lines.map(l=>g.measureText(l).width))+pad*2);
+  const bh=lines.length*lh+pad*2;
+  const x=(W-bw)/2, y=H-820-bh;
+  g.fillStyle='rgba(255,250,238,.97)';rr(x,y,bw,bh,28);g.fill();
+  g.strokeStyle='#8a6a33';g.lineWidth=4;rr(x,y,bw,bh,28);g.stroke();
+  g.beginPath();g.moveTo(W/2-24,y+bh-2);g.lineTo(W/2,y+bh+34);g.lineTo(W/2+24,y+bh-2);g.closePath();
+  g.fillStyle='rgba(255,250,238,.97)';g.fill();
+  g.fillStyle='#2a1d10';g.textAlign='center';g.textBaseline='top';g.font='700 44px '+TELF;
+  let yy=y+pad;
+  for(const L of lines){g.fillText(L,W/2,yy);yy+=lh}
+  g.restore();
+}
+function drawRing(frac,label,cx,cy){
+  const r=76;
+  g.save();
+  g.globalAlpha=.92;g.fillStyle='rgba(18,12,6,.92)';g.beginPath();g.arc(cx,cy,r+13,0,7);g.fill();g.globalAlpha=1;
+  g.strokeStyle='rgba(255,214,140,.35)';g.lineWidth=2;g.beginPath();g.arc(cx,cy,r+13,0,7);g.stroke();
+  g.lineWidth=12;g.strokeStyle='rgba(255,255,255,.13)';
+  g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+  g.strokeStyle=frac>0.34?'#ffd166':'#ff8a5c';g.lineCap='round';
+  g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.max(0.001,frac)*Math.PI*2);g.stroke();
+  g.fillStyle='#fff3d0';g.font='700 64px '+TELF;g.textAlign='center';g.textBaseline='middle';
+  g.fillText(label,cx,cy+3);
+  g.restore();
+}
+let T=0;
+function frame(ts){
+  T=ts||0;
+  g.clearRect(0,0,W,H);
+  drawBG(T);
+  drawHeader();
+  if(S.phase==='idle'){
+    g.fillStyle='#e9f7d8';g.font='700 92px '+TELF;g.textAlign='center';g.textBaseline='middle';
+    g.fillText('తెలుగు సామెతలు',W/2,H*0.30);
+    g.fillStyle='#a9c6a5';g.font='500 40px '+TELF;
+    g.fillText('Start nokkandi',W/2,H*0.30+86);
+    drawBubu('n',0,T);
+  } else if(S.phase==='end'){
+    g.fillStyle='#e9f7d8';g.font='700 84px '+TELF;g.textAlign='center';g.textBaseline='middle';
+    g.fillText('ధన్యవాదాలు!',W/2,H*0.28);
+    g.fillStyle='#ffd166';g.font='600 42px '+TELF;
+    g.fillText('నేటికి సామెతలు అయిపోయాయి',W/2,H*0.28+88);
+    drawBubu('h',0,T);
+  } else if(S.r){
+    if(!S.reveal){
+      const cy=drawCard(S.r.ask,58,150);
+      drawRing(Math.max(0,S.cd/15),String(Math.max(0,Math.ceil(S.cd))),W-160,cy-26);
+      drawBubu(S.expr,0,T);
+      drawBubble(S.bubble);
+    } else {
+      const y=drawRevealCard(S.r.full,S.r.mn);
+      g.save();
+      g.fillStyle=S.right?'#1d5b3a':'#7a2b1c';
+      rr(W/2-280,y+24,560,78,39);g.fill();
+      g.fillStyle='#f2ffe8';g.font='700 40px '+TELF;g.textAlign='center';g.textBaseline='middle';
+      g.fillText(S.right?'బుబు కనిపెట్టాడు!':'బుబుకు తట్టలేదు',W/2,y+63);
+      g.restore();
+      drawBubu(S.expr,0,T);
+    }
+  }
+  drawSub(T);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function voiceUrl(id){return 'voice/q'+String(id).padStart(3,'0')+'.mp3'}
+let curAudio=null, prefetched={};
+function prefetchVoice(id){
+  if(!id||prefetched[id]||!R.some(x=>x.id===id)) return;
+  prefetched[id]=1;
+  try{const a=new Audio();a.preload='auto';a.src=voiceUrl(id);}catch(e){}
+}
+let sprA=null, sprFail=false;
+function spriteAudio(){
+  if(!sprA){sprA=new Audio('voice/sprite.mp3');sprA.preload='auto';}
+  return sprA;
+}
+function playVoiceFile(id){
+  return new Promise(res=>{
+    if(muted) return res(false);
+    let done=false;
+    const fin=v=>{if(!done){done=true;clearTimeout(tm);res(v)}};
+    let a;
+    try{a=new Audio(voiceUrl(id))}catch(e){return res(false)}
+    curAudio=a;a.preload='auto';
+    const tm=setTimeout(()=>{try{a.pause()}catch(e){};fin(false)},9000);
+    a.onended=()=>fin(true);
+    a.onerror=()=>fin(false);
+    const p=a.play();
+    if(p&&p.catch) p.catch(()=>fin(false));
+  });
+}
+function playVoice(id){
+  const i=id-1;
+  if(muted) return Promise.resolve(false);
+  if(sprFail || !VOFF || !VOFF.starts || VOFF.starts[i]===undefined) return playVoiceFile(id);
+  return new Promise(res=>{
+    const a=spriteAudio();
+    let done=false, stopT=null;
+    const fin=v=>{if(!done){done=true;clearTimeout(tm);clearTimeout(stopT);res(v)}};
+    const tm=setTimeout(()=>fin(false),12000);
+    const start=()=>{
+      const want=VOFF.starts[i];
+      try{a.currentTime=want}catch(e){}
+      if(Math.abs(a.currentTime-want)>0.35){sprFail=true;return playVoiceFile(id).then(fin);}
+      const p=a.play();
+      if(p&&p.catch) p.catch(()=>{sprFail=true;playVoiceFile(id).then(fin)});
+      const dur=(VOFF.durs[i]||2)*1000+140;
+      stopT=setTimeout(()=>{try{a.pause()}catch(e){};fin(true)},dur);
+    };
+    if(a.readyState>=2) start();
+    else {
+      const onErr=()=>{sprFail=true;playVoiceFile(id).then(fin)};
+      a.addEventListener('canplay',start,{once:true});
+      a.addEventListener('error',onErr,{once:true});
+      try{a.load()}catch(e){}
+    }
+  });
+}
+async function nextRiddle(){
+  const pool=R.filter(r=>!seen.has(r.id));
+  if(!pool.length){
+    S.phase='end';S.r=null;running=false;
+    document.getElementById('go').textContent='\u25b6 Start సామెతలు';
+    return false;
+  }
+  const r=pool[rnd(pool.length)];
+  S.r=r; S.idx=r.id-1; S.reveal=false; S.bubble=''; S.expr='t'; S.cd=15; S.phase='ask'; S.right=false;
+  seen.add(r.id); saveSeen(); updLeft();
+  prefetchVoice(r.id+1); prefetchVoice(r.id+2);
+  await playVoice(r.id);
+  const t0=performance.now();
+  while(performance.now()-t0<15000 && running){
+    S.cd=15-(performance.now()-t0)/1000;
+    await sleep(90);
+  }
+  if(!running) return false;
+  S.cd=0;
+  const right=Math.random()<0.34;
+  S.right=right;
+  if(right){ S.bubble='నా ఊహ: '+r.ans+' …'; }
+  else { const others=R.filter(x=>x.id!==r.id); S.bubble='నా ఊహ: '+others[rnd(others.length)].ans+' …'; }
+  S.expr='n';
+  await sleep(2400);
+  S.bubble=''; S.reveal=true; S.expr=right?'h':'s';
+  await sleep(4400);
+  return true;
+}
+async function run(){
+  running=true;
+  document.getElementById('go').textContent='\u25a0 Stop';
+  while(running){
+    const ok=await nextRiddle();
+    if(!ok) break;
+    if(S.right) score++;
+    updLeft();
+  }
+}
+document.getElementById('go').onclick=()=>{
+  if(running){running=false;S.phase='idle';S.r=null;document.getElementById('go').textContent='\u25b6 Start సామెతలు';return}
+  run();
+};
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'\U0001f507 Unmute':'\U0001f50a Mute'};
+document.addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C'){const c=document.getElementById('ctl');c.style.display=c.style.display==='flex'?'none':'flex';}});
+document.getElementById('mute').addEventListener('click',()=>{if(curAudio){try{curAudio.pause()}catch(e){}}});
+document.getElementById('reset').onclick=()=>{seen=new Set();saveSeen();updLeft()};
+R=[{"id": 1, "ask": "చేసేది బీద కాపరము", "ans": "వచ్చేవి రాజ రోగాలు", "full": "చేసేది బీద కాపరము, వచ్చేవి రాజ రోగాలు", "mn": "పేదరికం మధ్య పని చేసి, రాజులకే వచ్చే రోగాలు పడతాయి."}, {"id": 2, "ask": "దాసీ కొడుకయినా", "ans": "కాసు గలవాడు రాజు", "full": "దాసీ కొడుకయినా కాసు గలవాడు రాజు", "mn": "డబ్బున్నవాడు ఎవరైనా రాజులాంటి గౌరవమే పొందుతాడు."}, {"id": 3, "ask": "తన కలిమి యింద్రభోగము", "ans": "తనలేమి లోకదారిద్ర్యము", "full": "తన కలిమి యింద్రభోగము, తనలేమి లోకదారిద్ర్యము", "mn": "తన సంపద తనకు దేవలోక భోగం, తన లేమి లోకానికి తెలిసిన దారిద్ర్యం."}, {"id": 4, "ask": "బ్రతికే బిడ్డ అయితే", "ans": "పాశిన వాసన యెందుకు వస్తున్నది", "full": "బ్రతికే బిడ్డ అయితే, పాశిన వాసన యెందుకు వస్తున్నది", "mn": "బ్రతికి ఉండగానే చచ్చిన వాసన అనే అనుమానం ఎందుకు."}, {"id": 5, "ask": "పక్షి మీద గురి", "ans": "పెట్టి మృగమును వేశినట్టు", "full": "పక్షి మీద గురి పెట్టి మృగమును వేశినట్టు", "mn": "చిన్న లక్ష్యం చూసి పెద్ద దాన్ని కొట్టడం."}, {"id": 6, "ask": "ఆవగింజకు సందువుంటే", "ans": "అరవై గారెలు అప్పుడే తిననా", "full": "ఆవగింజకు సందువుంటే, అరవై గారెలు అప్పుడే తిననా", "mn": "కొంచెం చోటు దొరికితే అతిగా ఆశించడం."}, {"id": 7, "ask": "పలకని వాండ్లతో పది", "ans": "వూళ్లవాండ్లూ గెలవ లేరు", "full": "పలకని వాండ్లతో పది వూళ్లవాండ్లూ గెలవ లేరు", "mn": "మౌనం గొప్ప బలం; ఊరుకున్నవాడిని ఎవరూ ఓడించలేరు."}, {"id": 8, "ask": "నీకు వక దండము", "ans": "నీ బువ్వకు వక దండము", "full": "నీకు వక దండము, నీ బువ్వకు వక దండము", "mn": "మర్యాదకు ఒక దండం, ఇచ్చిన అన్నానికి ఇంకొక దండం."}, {"id": 9, "ask": "తెలిశే వరకు బ్రహ్మవిద్య", "ans": "తెలిస్తే కూసువిద్య", "full": "తెలిశే వరకు బ్రహ్మవిద్య, తెలిస్తే కూసువిద్య", "mn": "తెలియని వరకు గొప్పగా ఉంటుంది, తెలిస్తే చాలా సులభం."}, {"id": 10, "ask": "నా చేతి మాత్ర", "ans": "వైకుంఠ యాత్ర", "full": "నా చేతి మాత్ర, వైకుంఠ యాత్ర", "mn": "చిన్న సహాయాన్ని పెద్ద యాత్రలా చెప్పుకోవడం."}, {"id": 11, "ask": "నిద్రపొయ్యేవాణ్ని లేపవచ్చునుగాని", "ans": "మేలుకొన్న వాణ్ని లేపకూడదు", "full": "నిద్రపొయ్యేవాణ్ని లేపవచ్చునుగాని, మేలుకొన్న వాణ్ని లేపకూడదు", "mn": "తెలియని వాడిని మోసగించవచ్చు, తెలిసిన వాడిని కాదు."}, {"id": 12, "ask": "ఒకనాడు విందు", "ans": "వకనాడు మందు", "full": "ఒకనాడు విందు, వకనాడు మందు", "mn": "ఒకరోజు సుఖం, మరోరోజు కష్టం; రోజులు మారుతుంటాయి."}, {"id": 13, "ask": "ఇంటిమీద రాయి", "ans": "వేశి వీపు వొగ్గేవాడు", "full": "ఇంటిమీద రాయి వేశి వీపు వొగ్గేవాడు", "mn": "తానే చేసి తానే భయపడేవాడు."}, {"id": 14, "ask": "పొయ్యి అరిస్తే బంధువులు", "ans": "కుక్కలు కూస్తే కరువు", "full": "పొయ్యి అరిస్తే బంధువులు, కుక్కలు కూస్తే కరువు", "mn": "ఇంట్లో లేమి ఉంటే బంధువులు దూరమవుతారు."}, {"id": 15, "ask": "తనకు అని తవ్వెడు తవుడు వుంటే", "ans": "ఆకటి వేళకు ఆరగించవచ్చును", "full": "తనకు అని తవ్వెడు తవుడు వుంటే, ఆకటి వేళకు ఆరగించవచ్చును", "mn": "కొంచెం దాచుకోవడం ఆపద సమయంలో ఉపయోగపడుతుంది."}, {"id": 16, "ask": "ఈత చెట్టు కింద పాలు తాగినా", "ans": "కల్లే అంటారు", "full": "ఈత చెట్టు కింద పాలు తాగినా, కల్లే అంటారు", "mn": "చెడ్డ పేరున్న చోట మంచి చేసినా చెడే అంటారు."}, {"id": 17, "ask": "పెట్టనమ్మ పెట్టనే పెట్టదుగాని", "ans": "పెట్టేముండకు యేమి వచ్చినది రోగము", "full": "పెట్టనమ్మ పెట్టనే పెట్టదుగాని, పెట్టేముండకు యేమి వచ్చినది రోగము", "mn": "ఇచ్చేవాడికే కష్టం, ఇవ్వని వాడు ఏమీ కోల్పోడు."}, {"id": 18, "ask": "గోరంత వుంటే", "ans": "కొండంత చేస్తాడు", "full": "గోరంత వుంటే, కొండంత చేస్తాడు", "mn": "చిన్న విషయాన్ని పెద్దగా చేసి చెప్పడం."}, {"id": 19, "ask": "డబ్బులేని వానికి", "ans": "బోగముది తల్లి వరస", "full": "డబ్బులేని వానికి బోగముది తల్లి వరస", "mn": "డబ్బు లేనివాడికి ఎక్కడా గౌరవం ఉండదు."}, {"id": 20, "ask": "ఎరగని వూళ్లో యెమ్మెలు చేస్తే", "ans": "యేకులు నీ మొగుడు వడుకుతాడా", "full": "ఎరగని వూళ్లో యెమ్మెలు చేస్తే, యేకులు నీ మొగుడు వడుకుతాడా", "mn": "తెలియని చోట ఎత్తుగడలు వేస్తే ఎవరూ లెక్క చేయరు."}, {"id": 21, "ask": "దిగులు పడితే", "ans": "వెతలు తీరునా", "full": "దిగులు పడితే, వెతలు తీరునా", "mn": "కేవలం బాధపడితే కష్టాలు తీరవు."}, {"id": 22, "ask": "చిలుము వదిలితే", "ans": "ఛిద్రం వదులుతుంది", "full": "చిలుము వదిలితే, ఛిద్రం వదులుతుంది", "mn": "చిన్న దురలవాటు మానితే పెద్ద నష్టం తగ్గుతుంది."}, {"id": 23, "ask": "ఈ వూళ్లో పెద్దలు యెవరంటే తాళ్లు", "ans": "దాతలు యెవరంటే చాకళ్లు", "full": "ఈ వూళ్లో పెద్దలు యెవరంటే తాళ్లు, దాతలు యెవరంటే చాకళ్లు", "mn": "ఊళ్లో గౌరవం డబ్బుకే, పనికి కాదు అని ఎగతాళి."}, {"id": 24, "ask": "కట్టుకొన్న ఆపె పెట్టుకొన్న ఆపె వుండగా", "ans": "యెదురుపడ్డ ఆపె యెండిపోయినదట", "full": "కట్టుకొన్న ఆపె పెట్టుకొన్న ఆపె వుండగా, యెదురుపడ్డ ఆపె యెండిపోయినదట", "mn": "ఉన్నదానితో తృప్తి లేక ఎక్కువ ఆశిస్తే నష్టమే."}, {"id": 25, "ask": "అచ్చం తిరుమణిధారి అయితే", "ans": "పుల్ల పట్టడంలోనే తెలుసును", "full": "అచ్చం తిరుమణిధారి అయితే పుల్ల పట్టడంలోనే తెలుసును", "mn": "నిజమైన గుణం చిన్న పనిలోనే తెలుస్తుంది."}, {"id": 26, "ask": "ఎద్ద్దేమి యెరుగురా అటుకులచవి", "ans": "గాడ్దేమి యెరుగురా గంధపొడి వాసన", "full": "ఎద్ద్దేమి యెరుగురా అటుకులచవి, గాడ్దేమి యెరుగురా గంధపొడి వాసన", "mn": "విలువ తెలియని వాడికి మంచి వస్తువు విలువ తెలియదు."}, {"id": 27, "ask": "కలబంద యెండూ", "ans": "కోడలి కొత్తా లేదు", "full": "కలబంద యెండూ, కోడలి కొత్తా లేదు", "mn": "కాలం గడిచినా కొన్ని స్వభావాలు మారవు."}, {"id": 28, "ask": "అంటూ సంటూ ఆసాదివానిది", "ans": "రట్టూ రవ్వా గంగానమ్మది", "full": "అంటూ సంటూ ఆసాదివానిది, రట్టూ రవ్వా గంగానమ్మది", "mn": "కలిసి సంపాదించినది గొడవతో పోతుంది."}, {"id": 29, "ask": "దాగ పోయిన", "ans": "చోట దయ్యాలు పట్టుకొన్నట్టు", "full": "దాగ పోయిన చోట దయ్యాలు పట్టుకొన్నట్టు", "mn": "భయపడి దాక్కుంటే భయం ఇంకా పెరుగుతుంది."}, {"id": 30, "ask": "గుర్రము వలె కుక్కను", "ans": "పెంచి రెడ్డి తానే మొరిగినాడట", "full": "గుర్రము వలె కుక్కను పెంచి రెడ్డి తానే మొరిగినాడట", "mn": "పెంచినదే తిరగబడితే పెంచినవాడే నష్టపోతాడు."}, {"id": 31, "ask": "చాకలవాని భార్యకు", "ans": "మంగలవాడు విడాకు యిచ్చినట్టు", "full": "చాకలవాని భార్యకు మంగలవాడు విడాకు యిచ్చినట్టు", "mn": "సంబంధం లేని వాళ్ల మధ్య జరిగే అనవసర నిర్ణయం."}, {"id": 32, "ask": "అగడ్తలో పడ్డ", "ans": "పిల్లికి అదే వైకుంఠం", "full": "అగడ్తలో పడ్డ పిల్లికి అదే వైకుంఠం", "mn": "కష్టంలో ఉన్నవాడికి కొంచెం ఆశ్రయమే పెద్ద సుఖం."}, {"id": 33, "ask": "పొయ్యి వూదుమంటే", "ans": "కుండ బద్దలు కొట్టినాడు", "full": "పొయ్యి వూదుమంటే, కుండ బద్దలు కొట్టినాడు", "mn": "చిన్న పని చేయమంటే పెద్ద నష్టం చేశాడు."}, {"id": 34, "ask": "అన్నచొరవేగాని", "ans": "అక్షరచొరవలేదు", "full": "అన్నచొరవేగాని, అక్షరచొరవలేదు", "mn": "తినడమే తప్ప చదువు మీద శ్రద్ధ లేదు."}, {"id": 35, "ask": "తనను పొడిచిన", "ans": "గంగిగోవునయినా పొడిస్తే పాపములేదు", "full": "తనను పొడిచిన గంగిగోవునయినా పొడిస్తే పాపములేదు", "mn": "హాని చేసిన దానికి తిరిగి హాని చేయడం తప్పు కాదు."}, {"id": 36, "ask": "అరచేతిలో వుప్పు", "ans": "పెట్టితే ఆరునెలలు తలుచుకోవలెను", "full": "అరచేతిలో వుప్పు పెట్టితే ఆరునెలలు తలుచుకోవలెను", "mn": "చేసిన మేలు ఎప్పటికీ మరవకూడదు."}, {"id": 37, "ask": "పాలుపోశి పెంచినా", "ans": "పాము కరవక మానదు", "full": "పాలుపోశి పెంచినా పాము కరవక మానదు", "mn": "ఎంత చక్కగా చూసుకున్నా చెడు స్వభావం మారదు."}, {"id": 38, "ask": "గుళ్లో దేవునికి నైవేద్యము లేకుంటే", "ans": "పూజారి పుళిహోరకు యేడ్చినాడట", "full": "గుళ్లో దేవునికి నైవేద్యము లేకుంటే, పూజారి పుళిహోరకు యేడ్చినాడట", "mn": "పెద్ద విషయం మరిచి చిన్నదానికి ఆశపడటం."}, {"id": 39, "ask": "గొడ్డువాడు గొడ్డుకు యేడిస్తే", "ans": "గొడారివాడు తోలుకు యేడ్చినాడు", "full": "గొడ్డువాడు గొడ్డుకు యేడిస్తే, గొడారివాడు తోలుకు యేడ్చినాడు", "mn": "ఒకరి కష్టం చూసి మరొకరు కూడా బాధపడటం."}, {"id": 40, "ask": "ఇల్లు తిరిగి రమ్మంటే", "ans": "యిలారం తిరిగి వచ్చినట్టు", "full": "ఇల్లు తిరిగి రమ్మంటే, యిలారం తిరిగి వచ్చినట్టు", "mn": "మాట సరిగ్గా అర్థం చేసుకోక తప్పుగా చేయడం."}, {"id": 41, "ask": "బ్రాహ్మణుని మీది సంధ్యా", "ans": "కోమటి మీది అప్పూ నిలవదు", "full": "బ్రాహ్మణుని మీది సంధ్యా కోమటి మీది అప్పూ నిలవదు", "mn": "ఎవరి భారం వాళ్లదే; ఒకరి పని మరొకరు తీర్చలేరు."}, {"id": 42, "ask": "తల్లి చనిపోతే", "ans": "తండ్రి పినతండ్రితో సమానము", "full": "తల్లి చనిపోతే తండ్రి పినతండ్రితో సమానము", "mn": "తల్లి లేని ఇంట్లో తండ్రి ప్రేమ తగ్గిపోతుంది."}, {"id": 43, "ask": "తనకు మాలిన ధర్మము", "ans": "మొదలు చెడ్డ బేరము", "full": "తనకు మాలిన ధర్మము, మొదలు చెడ్డ బేరము", "mn": "తనకు తగని పని చేస్తే మొదట్లోనే చెడిపోతుంది."}, {"id": 44, "ask": "కావడి యెన్ని వంకలు", "ans": "పోతేనేమి యిల్లు చేరితే సరి", "full": "కావడి యెన్ని వంకలు పోతేనేమి యిల్లు చేరితే సరి", "mn": "ఎన్ని కష్టాలు వచ్చినా గమ్యం చేరితే చాలు."}, {"id": 45, "ask": "ఎలుకమీది కోపాన", "ans": "యింటికి చిచ్చు పెట్టుకొన్నట్టు", "full": "ఎలుకమీది కోపాన యింటికి చిచ్చు పెట్టుకొన్నట్టు", "mn": "చిన్న కోపంతో పెద్ద నష్టం చేసుకోవడం."}, {"id": 46, "ask": "బాన తప్పినవాడూ", "ans": "బడిం తిరిగినవాడూ వకటి", "full": "బాన తప్పినవాడూ బడిం తిరిగినవాడూ వకటి", "mn": "ఒకే రకమైన నష్టం పొందినవారు ఒకటే అని అర్థం."}, {"id": 47, "ask": "ఇసుక తక్కిడి", "ans": "పేడ తక్కిడి", "full": "ఇసుక తక్కిడి, పేడ తక్కిడి", "mn": "రెండూ పనికిరానివే; తక్కువైనా పనికి రావు."}, {"id": 48, "ask": "ఉడకకే వుడకకే వో వుల్లిగడ్ద", "ans": "నీవెంత వుడికినా నీ కంపుపోదు", "full": "ఉడకకే వుడకకే వో వుల్లిగడ్ద, నీవెంత వుడికినా నీ కంపుపోదు", "mn": "ఎంత కష్టపడినా చెడు స్వభావం పోదు."}, {"id": 49, "ask": "కాశికి పోయి", "ans": "కుక్క బొచ్చు తెచ్చినట్టు", "full": "కాశికి పోయి కుక్క బొచ్చు తెచ్చినట్టు", "mn": "పవిత్ర యాత్రకు వెళ్లి పనికిరానిది తెచ్చుకోవడం."}, {"id": 50, "ask": "పప్పులేని పెండ్లీ", "ans": "వుప్పులేని కూరా వున్నదా", "full": "పప్పులేని పెండ్లీ వుప్పులేని కూరా వున్నదా", "mn": "పేరుకే పెద్ద వేడుక, నిజానికి ఏమీ లేదు."}, {"id": 51, "ask": "డబ్బు యివ్వనివాడు", "ans": "ముందు పడవ యెక్కినట్టు", "full": "డబ్బు యివ్వనివాడు ముందు పడవ యెక్కినట్టు", "mn": "ఇవ్వాల్సినవాడు ముందుంటే ఇతరులకు ఇబ్బంది."}, {"id": 52, "ask": "కానకుండా కట్టెడిచ్చేను కాని", "ans": "వినకుండా వీరణాలు వాయించేవా", "full": "కానకుండా కట్టెడిచ్చేను కాని వినకుండా వీరణాలు వాయించేవా", "mn": "ఎవరూ చూడని దానం, ఎవరూ వినని మాట రెండూ వృథా."}, {"id": 53, "ask": "నూరు కల్లలాడి అయినా", "ans": "వక యిల్లు నిలప వలెను", "full": "నూరు కల్లలాడి అయినా, వక యిల్లు నిలప వలెను", "mn": "ఎన్ని కష్టాలైనా ఇల్లు నిలబెట్టుకోవాలి."}, {"id": 54, "ask": "గుర్రము చచ్చినదిగాక గుంట", "ans": "తవ్వ వొక రూక", "full": "గుర్రము చచ్చినదిగాక గుంట తవ్వ వొక రూక", "mn": "పెద్ద నష్టం పోయాక చిన్న ఖర్చుకు బాధపడటం."}, {"id": 55, "ask": "కూత లార్భాటాలేగాని", "ans": "కుప్పలో గింజ లేదు", "full": "కూత లార్భాటాలేగాని కుప్పలో గింజ లేదు", "mn": "మాటలు పెద్దగా ఉంటాయి, నిజం ఏమీ ఉండదు."}, {"id": 56, "ask": "కక్కిన కుక్కవద్దికీ కన్న", "ans": "కుక్కవద్దికీ కానివాణ్ని అయినా పంపవద్దు", "full": "కక్కిన కుక్కవద్దికీ కన్న కుక్కవద్దికీ కానివాణ్ని అయినా పంపవద్దు", "mn": "చెడ్డవాళ్ల దగ్గరకు మంచి వాడిని పంపకూడదు."}, {"id": 57, "ask": "కడుపు కూటికి యేడిస్తే", "ans": "కొప్పు పూలకు యేడ్చినది", "full": "కడుపు కూటికి యేడిస్తే, కొప్పు పూలకు యేడ్చినది", "mn": "అన్నం లేని ఇంట్లో అలంకారం ఆశించడం."}, {"id": 58, "ask": "గొడ్డుపోతు యేమి", "ans": "యెరుగురా బిడ్డ చవి", "full": "గొడ్డుపోతు యేమి యెరుగురా బిడ్డ చవి", "mn": "తెలియని వాడికి అనుభవ రుచి తెలియదు."}, {"id": 59, "ask": "కూడైతే కద్దుగాని", "ans": "కులస్థులకు వెరచి వచ్చినాను", "full": "కూడైతే కద్దుగాని కులస్థులకు వెరచి వచ్చినాను", "mn": "కలిస్తే మంచిదే కాని భయపడి వచ్చాను."}, {"id": 60, "ask": "పెట్టిన వారికి పుట్టినదే సాక్షి", "ans": "పెట్టని వారికి పుట్టనిదే నిజము", "full": "పెట్టిన వారికి పుట్టినదే సాక్షి, పెట్టని వారికి పుట్టనిదే నిజము", "mn": "చేసిన దానం మరవకూడదు; ఇచ్చినవాళ్లకు పిల్లలే ఫలం."}, {"id": 61, "ask": "తిన్నవాడే మన్నవాడు", "ans": "మన్నవాడే మహారాజు", "full": "తిన్నవాడే మన్నవాడు, మన్నవాడే మహారాజు", "mn": "తినేవాడే గౌరవం పొందుతాడు; తినేవాడే రాజు."}, {"id": 62, "ask": "గోడ వుంటే", "ans": "చిత్రము వ్రాయ వచ్చును", "full": "గోడ వుంటే చిత్రము వ్రాయ వచ్చును", "mn": "ఆధారం ఉంటేనే పని సాధ్యం."}, {"id": 63, "ask": "తిమ్మిని బ్రహ్మినీ", "ans": "బ్రహ్మిని తిమ్మినీ చేస్తాడు", "full": "తిమ్మిని బ్రహ్మినీ, బ్రహ్మిని తిమ్మినీ చేస్తాడు", "mn": "ఎవరినైనా ఏమైనా చేయగల శక్తి ఉందని అర్థం."}, {"id": 64, "ask": "చిలక తన ముద్దేగాని", "ans": "యెదటి ముద్దు కోరదు", "full": "చిలక తన ముద్దేగాని యెదటి ముద్దు కోరదు", "mn": "తనకున్నదానితో తృప్తి; ఇతరుల దానిపై కన్ను వేయదు."}, {"id": 65, "ask": "పెండ్లి మర్నాడు పెండ్లి", "ans": "కొడుకు ముఖాన పెద్దమ్మ వేలాడుతున్నది", "full": "పెండ్లి మర్నాడు పెండ్లి కొడుకు ముఖాన పెద్దమ్మ వేలాడుతున్నది", "mn": "సమయం దాటాక కూడా పాత ఆశ వదలకపోవడం."}, {"id": 66, "ask": "చెప్పే వాడికి శిగ్గు లేకపోతే", "ans": "వినేవాడికయినా వివేకము వద్దా", "full": "చెప్పే వాడికి శిగ్గు లేకపోతే, వినేవాడికయినా వివేకము వద్దా", "mn": "అసందర్భంగా మాట్లాడేవాడిని ఆపడం వివేకం."}, {"id": 67, "ask": "ఉల్లిపాయంత బలిజవుంటే", "ans": "వూరంతా చెరుస్తాడు", "full": "ఉల్లిపాయంత బలిజవుంటే, వూరంతా చెరుస్తాడు", "mn": "కొంచెం అధికారం దొరికినా అతిగా ప్రవర్తించడం."}, {"id": 68, "ask": "పిఠాపురము వెళ్లి", "ans": "పిడతెడు నీళ్లు తెచ్చినట్టు", "full": "పిఠాపురము వెళ్లి పిడతెడు నీళ్లు తెచ్చినట్టు", "mn": "దూరం వెళ్లి చాలా తక్కువ ప్రయోజనం పొందడం."}, {"id": 69, "ask": "తన పిల్ల తవిటికి యేడిస్తే", "ans": "లంజపిల్ల రావిరేకకు యేడ్చినది", "full": "తన పిల్ల తవిటికి యేడిస్తే, లంజపిల్ల రావిరేకకు యేడ్చినది", "mn": "ఒకరి బాధ చూసి తన బాధ పెద్దదని చెప్పుకోవడం."}, {"id": 70, "ask": "అన్నిబొండాల నీళ్లూ", "ans": "నీవే తాగరా అయ్యల్లా", "full": "అన్నిబొండాల నీళ్లూ నీవే తాగరా అయ్యల్లా", "mn": "అన్ని భారాలు ఒక్కడే మోయాలా అని ప్రశ్న."}, {"id": 71, "ask": "దండులోకిపోతే", "ans": "రెంట్లో వకటి", "full": "దండులోకిపోతే, రెంట్లో వకటి", "mn": "చేతికి వచ్చినదానిలో సగమే దొరుకుతుంది."}, {"id": 72, "ask": "న్యాయము తప్పని", "ans": "వానికి ఆచార్య కటాక్షమెందుకు", "full": "న్యాయము తప్పని వానికి ఆచార్య కటాక్షమెందుకు", "mn": "ధర్మం తప్పినవాడికి గురువు దయ ఎందుకు."}, {"id": 73, "ask": "కొండ వలె వచ్చి", "ans": "మంచు వలె తేలినట్టు", "full": "కొండ వలె వచ్చి మంచు వలె తేలినట్టు", "mn": "పెద్దగా వచ్చి ఏమీ కాకుండా పోవడం."}, {"id": 74, "ask": "పని చెయ్యనివాడు యింటికి దొంగ", "ans": "పన్ను యివ్వనివాడు దివాణానకు దొంగ", "full": "పని చెయ్యనివాడు యింటికి దొంగ, పన్ను యివ్వనివాడు దివాణానకు దొంగ", "mn": "పని చేయకపోవడం, పన్ను ఇవ్వకపోవడం రెండూ దొంగతనమే."}, {"id": 75, "ask": "నిర్భాగ్యునికి నిద్ర", "ans": "అభాగ్యునికి ఆకలి", "full": "నిర్భాగ్యునికి నిద్ర, అభాగ్యునికి ఆకలి", "mn": "దురదృష్టవంతుడికి నిద్రా ఆకలీ రెండూ బాధిస్తాయి."}, {"id": 76, "ask": "ఇంటివారు వేలు చూపితే", "ans": "బయిటివారు కాలు చూపుతారు", "full": "ఇంటివారు వేలు చూపితే, బయిటివారు కాలు చూపుతారు", "mn": "ఇంట్లోనే గౌరవం లేకపోతే బయట ఎవరూ గౌరవించరు."}, {"id": 77, "ask": "అంగట్లో అన్నీ వున్నవి", "ans": "అల్లుని నోట్లో శని వున్నది", "full": "అంగట్లో అన్నీ వున్నవి, అల్లుని నోట్లో శని వున్నది", "mn": "అన్నీ ఉన్నా మాట్లాడే విధానం చెడితే నష్టమే."}, {"id": 78, "ask": "గానుగ రోట్లో చెయ్యి", "ans": "పెట్టి పెరుమాళ్ల కృప అన్నట్టు", "full": "గానుగ రోట్లో చెయ్యి పెట్టి పెరుమాళ్ల కృప అన్నట్టు", "mn": "ప్రమాదంలో చెయ్యి పెట్టి దేవుడి మీద భారం వేయడం."}, {"id": 79, "ask": "కూశే గాడిదె వచ్చి", "ans": "మేశే గాడిదెను చెరిపినది", "full": "కూశే గాడిదె వచ్చి మేశే గాడిదెను చెరిపినది", "mn": "పనికిరానివాడు పనిచేసేవాడిని పాడు చేస్తాడు."}, {"id": 80, "ask": "ఔషధానకు అవపథ్యానకు చెల్లు", "ans": "రోగము పై పెచ్చు", "full": "ఔషధానకు అవపథ్యానకు చెల్లు, రోగము పై పెచ్చు", "mn": "మందూ పథ్యం రెండూ సరిగా లేకపోతే రోగం పెరుగుతుంది."}, {"id": 81, "ask": "జంగానికి బిడ్డలు పుట్టితే", "ans": "వూరికి వుపాధి", "full": "జంగానికి బిడ్డలు పుట్టితే, వూరికి వుపాధి", "mn": "ఒకరి కష్టం ఊరంతా భారం అవుతుంది."}, {"id": 82, "ask": "చుట్టూ చూరమంగళం", "ans": "నడమ జయమంగళం", "full": "చుట్టూ చూరమంగళం, నడమ జయమంగళం", "mn": "బయట మాత్రమే వేడుక, లోపల ఏమీ లేదు."}, {"id": 83, "ask": "చేప పిల్లకు", "ans": "యీత నేర్ప వలెనా", "full": "చేప పిల్లకు యీత నేర్ప వలెనా", "mn": "పుట్టుకతో తెలిసిన దాన్ని నేర్పాల్సిన అవసరం లేదు."}, {"id": 84, "ask": "ఆగభోగాలు అక్క కుడిస్తే", "ans": "అంబటి పరకలు బావ కుడిచినాడు", "full": "ఆగభోగాలు అక్క కుడిస్తే, అంబటి పరకలు బావ కుడిచినాడు", "mn": "ఇచ్చే విషయంలో సొంతవాళ్లే ముందుంటారు."}, {"id": 85, "ask": "బిడ్డ చక్కిలము వలె యెండిపోయినాడంటే", "ans": "చక్కిలాలు యిమ్మని యేడ్చినాడట", "full": "బిడ్డ చక్కిలము వలె యెండిపోయినాడంటే, చక్కిలాలు యిమ్మని యేడ్చినాడట", "mn": "కష్టంలో ఉన్నా ఆశ మాత్రం తగ్గదు."}, {"id": 86, "ask": "ఇషుంట రమ్మంటే", "ans": "యిల్లంతా చేకొన్నట్టు", "full": "ఇషుంట రమ్మంటే, యిల్లంతా చేకొన్నట్టు", "mn": "చిన్న మాటను పెద్దగా తీసుకోవడం."}, {"id": 87, "ask": "ఇనప గుగ్గిళ్లు గాని", "ans": "మినప గుగ్గిళ్లు కావు", "full": "ఇనప గుగ్గిళ్లు గాని, మినప గుగ్గిళ్లు కావు", "mn": "పైకి ఒకలా కనిపించినా నిజానికి మరొకలా ఉండటం."}, {"id": 88, "ask": "అయ్యవారు అటికంత", "ans": "అయ్యవారి పెండ్లాము పుటికంత", "full": "అయ్యవారు అటికంత, అయ్యవారి పెండ్లాము పుటికంత", "mn": "మాటలలో పెద్ద, నిజానికి చిన్న."}, {"id": 89, "ask": "చిన్నక్క చిలక , పెద్దక్క గిలక", "ans": "చూస్తే చుక్క , రేగితే కుక్క", "full": "చిన్నక్క చిలక, పెద్దక్క గిలక, చూస్తే చుక్క, రేగితే కుక్క", "mn": "పైకి మంచిగా కనిపించేవాళ్లు కోపం వచ్చినప్పుడు భయంకరంగా మారతారు."}, {"id": 90, "ask": "ఎగదీస్తే బ్రహ్మత్య", "ans": "దిగదీస్తే గోహత్య", "full": "ఎగదీస్తే బ్రహ్మత్య, దిగదీస్తే గోహత్య", "mn": "ఏం చేసినా తప్పే పట్టే పరిస్థితి."}, {"id": 91, "ask": "కొడుకు బాగుండ వలె", "ans": "కోడలు ముండ మొయ్య వలె", "full": "కొడుకు బాగుండ వలె, కోడలు ముండ మొయ్య వలె", "mn": "కొడుకు మంచివాడైతే చాలు, కోడలు ఎలా ఉన్నా పర్వాలేదు."}, {"id": 92, "ask": "ఉన్నమాట చెప్పితే", "ans": "వూరు అచ్చి రాదు", "full": "ఉన్నమాట చెప్పితే, వూరు అచ్చి రాదు", "mn": "నిజం చెప్పడం వల్ల భయపడాల్సిన పని లేదు."}, {"id": 93, "ask": "తలుపులు మింగేవానికి", "ans": "అప్పడాలు లొట లొటలు", "full": "తలుపులు మింగేవానికి అప్పడాలు లొట లొటలు", "mn": "పెద్ద విషయాలు మింగేవాడు చిన్నవాటికి ఆశపడటం."}, {"id": 94, "ask": "కడుపుతో వున్నమ్మ కనక మానునా", "ans": "వండినమ్మ తినక మానునా", "full": "కడుపుతో వున్నమ్మ కనక మానునా, వండినమ్మ తినక మానునా", "mn": "ఆకలితో ఉన్నా వండిన తర్వాత తినకుండా ఉండలేదు."}, {"id": 95, "ask": "పొట్టకు పుట్టెడు", "ans": "తిని అట్లకు ఆదివారము", "full": "పొట్టకు పుట్టెడు తిని అట్లకు ఆదివారము", "mn": "ఎంత తిన్నా కడుపు తృప్తి పడదు."}, {"id": 96, "ask": "ఈగకు యిలి", "ans": "పాముకు బలి పుట్టదు", "full": "ఈగకు యిలి, పాముకు బలి పుట్టదు", "mn": "చిన్న దానికే చోటు దొరకనప్పుడు పెద్ద దానికి బలి ఎక్కడిది."}, {"id": 97, "ask": "దొంగతో కూడా", "ans": "దయ్యము వెంబడే వచ్చును", "full": "దొంగతో కూడా దయ్యము వెంబడే వచ్చును", "mn": "చెడు చేస్తే చెడే వెంట వస్తుంది."}, {"id": 98, "ask": "పందుం తిన్నా పరకడుపే", "ans": "యేదుం తిన్నా యేకాదశే", "full": "పందుం తిన్నా పరకడుపే, యేదుం తిన్నా యేకాదశే", "mn": "ఎంత తిన్నా కడుపు తృప్తి పడదు."}, {"id": 99, "ask": "తన కాళ్లకు", "ans": "బందాలు తానే తెచ్చుకొన్నట్టు", "full": "తన కాళ్లకు బందాలు తానే తెచ్చుకొన్నట్టు", "mn": "తనే కష్టాలు తెచ్చుకోవడం."}, {"id": 100, "ask": "కొట్టకమునుపే యేడుస్తావేమంటే", "ans": "ముందు కొట్టబోతావని యేడుస్తానన్నట్టు", "full": "కొట్టకమునుపే యేడుస్తావేమంటే, ముందు కొట్టబోతావని యేడుస్తానన్నట్టు", "mn": "రాబోయే కష్టం ముందే భయపడటం."}, {"id": 101, "ask": "పుణ్యము పుట్టెడు", "ans": "పురుగులు తట్టెడు", "full": "పుణ్యము పుట్టెడు, పురుగులు తట్టెడు", "mn": "పుణ్యం పేరుకే పెద్దది, చుట్టూ చెడే."}, {"id": 102, "ask": "ఆచారానకు అంతమూ లేదు", "ans": "అనాచారానకు ఆదీ లేదు", "full": "ఆచారానకు అంతమూ లేదు, అనాచారానకు ఆదీ లేదు", "mn": "ఆచారం పేరుతో మితి మీరిన నిబంధనలు."}, {"id": 103, "ask": "అవివేకితో స్నేహముకన్నా", "ans": "వివేకితో విరోధము మేలు", "full": "అవివేకితో స్నేహముకన్నా వివేకితో విరోధము మేలు", "mn": "మూర్ఖుడి స్నేహం కంటే వివేకవంతుడి శత్రుత్వం మేలు."}, {"id": 104, "ask": "అటయితే కందిపప్పు", "ans": "యిటయెతే పెసరపప్పు", "full": "అటయితే కందిపప్పు, యిటయెతే పెసరపప్పు", "mn": "ఎలా చేసినా తనకు లాభమే."}, {"id": 105, "ask": "ఆర్చేవారే గాని", "ans": "తీర్చేవారు లేరు", "full": "ఆర్చేవారే గాని, తీర్చేవారు లేరు", "mn": "ఓదార్పు మాటలు చాలా, నిజమైన సహాయం తక్కువ."}, {"id": 106, "ask": "కూటికి పేదయితే", "ans": "కులానికి పేదా", "full": "కూటికి పేదయితే, కులానికి పేదా", "mn": "అన్నానికి పేద అయినా కులం మాత్రం గొప్పా అని ఎగతాళి."}, {"id": 107, "ask": "అడ్డెడు తవ్వెడు బియ్యము యిచ్చి", "ans": "అమ్మా నీ ప్రసాదము అన్నట్టు", "full": "అడ్డెడు తవ్వెడు బియ్యము యిచ్చి అమ్మా నీ ప్రసాదము అన్నట్టు", "mn": "ఇచ్చిన దాన్ని పెద్దగా చేసి మాట్లాడటం."}, {"id": 108, "ask": "కాపు వచ్చిన", "ans": "యేడే కరువూ వచ్చినది", "full": "కాపు వచ్చిన యేడే కరువూ వచ్చినది", "mn": "ఒకే సమయంలో రెండు కష్టాలు వస్తాయి."}, {"id": 109, "ask": "పాముతో చెలిమి", "ans": "కత్తితో సాము", "full": "పాముతో చెలిమి, కత్తితో సాము", "mn": "ప్రమాదకరమైన సంబంధం; ఎప్పుడైనా హాని కలగవచ్చు."}, {"id": 110, "ask": "ఆశ బోధిస్తున్నది", "ans": "అవమానము బాధిస్తున్నది", "full": "ఆశ బోధిస్తున్నది, అవమానము బాధిస్తున్నది", "mn": "ఆశ ఒకటి నేర్పుతుంది, అవమానం మరొకటి బాధిస్తుంది."}, {"id": 111, "ask": "ఎక్కితే గుర్రపు రౌతు", "ans": "దిగితే కాలి బంటు", "full": "ఎక్కితే గుర్రపు రౌతు, దిగితే కాలి బంటు", "mn": "అధికారం ఉన్నప్పుడు గొప్ప, పోయాక సాధారణం."}, {"id": 112, "ask": "గుడి పాము కరిచినట్టు", "ans": "గంగిగోవు పొడిచినట్టు", "full": "గుడి పాము కరిచినట్టు, గంగిగోవు పొడిచినట్టు", "mn": "ఎక్కడా రక్షణ లేదు; అన్ని వైపులా ప్రమాదమే."}, {"id": 113, "ask": "అగ్నిహోత్రమునకు పోయిన సోమిదేవమ్మ", "ans": "ఆరు నెలల గర్బముతో వచ్చినది", "full": "అగ్నిహోత్రమునకు పోయిన సోమిదేవమ్మ ఆరు నెలల గర్బముతో వచ్చినది", "mn": "చిన్న పనికి వెళ్లి పెద్ద బాధ్యతతో తిరిగి రావడం."}, {"id": 114, "ask": "పెండ్లికి వెళ్లుదామంటే", "ans": "వెళ్లిపోదామంటాడు", "full": "పెండ్లికి వెళ్లుదామంటే, వెళ్లిపోదామంటాడు", "mn": "ఒక పని చేయమంటే వేరేది చెప్పడం."}, {"id": 115, "ask": "చాకల అత్తా", "ans": "మంగల మామ", "full": "చాకల అత్తా, మంగల మామ", "mn": "పరస్పరం సరిపోయే సంబంధం అని ఎగతాళి."}, {"id": 116, "ask": "ఆవులూ ఆవులూ పోట్లాడితే", "ans": "లేగల కాళ్లు విరుగుతవి", "full": "ఆవులూ ఆవులూ పోట్లాడితే, లేగల కాళ్లు విరుగుతవి", "mn": "పెద్దవాళ్ల గొడవకు చిన్నవాళ్లే నష్టపోతారు."}, {"id": 117, "ask": "తేళ్లల్లో కొండి", "ans": "పాములలో పడిగ", "full": "తేళ్లల్లో కొండి, పాములలో పడిగ", "mn": "చెడ్డవాళ్ల మధ్య ఇంకా చెడ్డవాడు."}, {"id": 118, "ask": "నా పప్పు", "ans": "కలిశినంతా నేనే తింటాను", "full": "నా పప్పు కలిశినంతా నేనే తింటాను", "mn": "తనకు దొరికినది తానే తినే స్వార్థం."}, {"id": 119, "ask": "జాతికొద్దీ బుద్ధి", "ans": "కులముకొద్దీ ఆచారము", "full": "జాతికొద్దీ బుద్ధి, కులముకొద్దీ ఆచారము", "mn": "ఎవరి బుద్ధి వాళ్లదే."}, {"id": 120, "ask": "కోళ్లకు రెక్కలూ", "ans": "తాళ్లకు చండ్లూ వున్నట్టు", "full": "కోళ్లకు రెక్కలూ తాళ్లకు చండ్లూ వున్నట్టు", "mn": "ప్రతిదానికి దాని సొంత బలం ఉంటుంది."}, {"id": 121, "ask": "దొంగకు తలుపు", "ans": "తీశి దొరను లేపేవాడు", "full": "దొంగకు తలుపు తీశి దొరను లేపేవాడు", "mn": "దొంగకు సహాయం చేసి యజమానిని లేపడం; తెలివితక్కువ సహాయం."}, {"id": 122, "ask": "నిశ్చితార్థము నాడే నీలగ వలశినది", "ans": "నాగవల్లి దాకా వుండడము నా అదృష్టమే గదా", "full": "నిశ్చితార్థము నాడే నీలగ వలశినది, నాగవల్లి దాకా వుండడము నా అదృష్టమే గదా", "mn": "ఆశించినది ఆలస్యమైనా దొరికితే చాలు."}, {"id": 123, "ask": "కుప్ప తగలబెట్టి", "ans": "పేలాలు వేయించుకొని తినేవాడు", "full": "కుప్ప తగలబెట్టి పేలాలు వేయించుకొని తినేవాడు", "mn": "పెద్ద నష్టం చేసుకొని చిన్న సుఖం పొందడం."}, {"id": 124, "ask": "పిల్లి కండ్లు మూసుకొని పాలు", "ans": "తాగుతున్ను యెవరూ యెరుగరని యెంచుకొన్నట్టు", "full": "పిల్లి కండ్లు మూసుకొని పాలు తాగుతున్ను యెవరూ యెరుగరని యెంచుకొన్నట్టు", "mn": "ఎవరూ చూడలేదని భ్రమించి తప్పు చేయడం."}, {"id": 125, "ask": "పప్పుతో పది కబళాలు తింటే", "ans": "పులుసు యెందుకు బుగ్గిలోకా", "full": "పప్పుతో పది కబళాలు తింటే, పులుసు యెందుకు బుగ్గిలోకా", "mn": "అవసరం లేని దాన్ని కలిపి ఖర్చు పెట్టడం."}, {"id": 126, "ask": "ఇంటిపేరు కస్తూరివారు", "ans": "యిల్లు గబ్బిలాలవాసన", "full": "ఇంటిపేరు కస్తూరివారు, యిల్లు గబ్బిలాలవాసన", "mn": "పేరు గొప్పగా, నిజం దుర్గంధం; పేరుకూ నిజానికీ తేడా."}, {"id": 127, "ask": "ఆపతి మొక్కులు", "ans": "సంపతి కుంట్లు", "full": "ఆపతి మొక్కులు, సంపతి కుంట్లు", "mn": "కష్టంలో దేవుడిని ప్రార్థిస్తారు, సుఖంలో మరిచిపోతారు."}, {"id": 128, "ask": "అమ్మ తానూ పెట్టదు", "ans": "తిరుచుకొనీ తిననివ్వదు", "full": "అమ్మ తానూ పెట్టదు, తిరుచుకొనీ తిననివ్వదు", "mn": "ఇవ్వకుండా ఇతరులను పొందనివ్వకపోవడం."}, {"id": 129, "ask": "కాశికి పోవడము వకటి", "ans": "కావడి తేవడము వకటి", "full": "కాశికి పోవడము వకటి, కావడి తేవడము వకటి", "mn": "పుణ్యయాత్ర కన్నా భారం మోయడం వేరు; రెండూ వేర్వేరు పనులు."}, {"id": 130, "ask": "ఇచ్చేవాణ్ని చూస్తే", "ans": "చచ్చేవాడైనా లేచును", "full": "ఇచ్చేవాణ్ని చూస్తే, చచ్చేవాడైనా లేచును", "mn": "ఇచ్చే గుణం ఉన్నవాడిని అందరూ చేరుతారు."}, {"id": 131, "ask": "గోడ మీది సున్నము", "ans": "విడయములోకి పనికి వచ్చునా", "full": "గోడ మీది సున్నము విడయములోకి పనికి వచ్చునా", "mn": "పైకి మాత్రం ఉన్నది పనికి రాదు."}, {"id": 132, "ask": "దయ్యపు కంటికి", "ans": "పేల గింజ వేంగెము", "full": "దయ్యపు కంటికి పేల గింజ వేంగెము", "mn": "చెడ్డవాడికి కూడా ఒక సాకు దొరుకుతుంది."}, {"id": 133, "ask": "కురూపి యేమి చేస్తున్నాడంటే", "ans": "సురూపాలన్నీ లెక్కపెట్టుతున్నాడు", "full": "కురూపి యేమి చేస్తున్నాడంటే, సురూపాలన్నీ లెక్కపెట్టుతున్నాడు", "mn": "అందగాని వాడు అందగిన వాళ్లను లెక్కపెట్టుకోవడం."}, {"id": 134, "ask": "తప్పులు వెతికేవాడు తండ్రి", "ans": "ఒప్పులు వెతికేవాడు వోర్వలేనివాడు", "full": "తప్పులు వెతికేవాడు తండ్రి, ఒప్పులు వెతికేవాడు వోర్వలేనివాడు", "mn": "తప్పులు ఎత్తిచూపేవాడు మంచివాడు; ఒప్పులు వెతికేవాడు సహించలేనివాడు."}, {"id": 135, "ask": "కోడలికి బుద్ధి", "ans": "చెప్పి అత్త రంకుపోయినది", "full": "కోడలికి బుద్ధి చెప్పి అత్త రంకుపోయినది", "mn": "ఇతరులకు ఉపదేశం చేసి తానే తప్పు చేయడం."}, {"id": 136, "ask": "ఎన్ని బూతులయినా", "ans": "పిడికెడు కొర్రలు కావు", "full": "ఎన్ని బూతులయినా పిడికెడు కొర్రలు కావు", "mn": "మాటలతో పని జరగదు."}, {"id": 137, "ask": "నీరు పల్లమెరుగును", "ans": "నిజము దేవుడెరుగును", "full": "నీరు పల్లమెరుగును, నిజము దేవుడెరుగును", "mn": "నిజం దేవుడికే తెలుసు."}, {"id": 138, "ask": "చదువు మా యింట లేదు", "ans": "సంధ్య మా వంశాన లేదు", "full": "చదువు మా యింట లేదు, సంధ్య మా వంశాన లేదు", "mn": "చదువూ ఆచారమూ రెండూ లేవని ఎగతాళి."}, {"id": 139, "ask": "ఆలిని వల్లని వానికి", "ans": "యీలకూరలో వుప్పు చాలదు", "full": "ఆలిని వల్లని వానికి యీలకూరలో వుప్పు చాలదు", "mn": "ఇల్లు కాపాడలేని వాడు చిన్న విషయానికి పెద్ద గొడవ చేయడం."}, {"id": 140, "ask": "ఛిద్రమునకు చీరపేలు", "ans": "దరిద్రమునకు తలపేలు", "full": "ఛిద్రమునకు చీరపేలు, దరిద్రమునకు తలపేలు", "mn": "పోయే దానికి ఇంకా కీడు జోడవుతుంది."}, {"id": 141, "ask": "కాళ్లను చుట్టుకొన్న", "ans": "పాము కరవక మానునా", "full": "కాళ్లను చుట్టుకొన్న పాము కరవక మానునా", "mn": "తనే కష్టాలు కొనితెచ్చుకుంటే తప్పించుకోవడం కష్టం."}, {"id": 142, "ask": "పెదిమ దాటితే", "ans": "పెన్న దాటుతున్నది", "full": "పెదిమ దాటితే, పెన్న దాటుతున్నది", "mn": "ఒక మాట జారితే పెద్ద ప్రమాదం."}, {"id": 143, "ask": "తొంగున్న సుంకరీ", "ans": "తలమూట దింపు అన్నట్టు", "full": "తొంగున్న సుంకరీ తలమూట దింపు అన్నట్టు", "mn": ""}, {"id": 144, "ask": "గానుగాపే గానుగాపే నీవు", "ans": "కూర్చున్న పసేగదాఅ నూనె పొయ్యడం", "full": "గానుగాపే గానుగాపే నీవు కూర్చున్న పసేగదాఅ నూనె పొయ్యడం", "mn": ""}, {"id": 145, "ask": "నుయ్యి తియ్యబోతే", "ans": "దయ్యము బయలు వెళ్లినది", "full": "నుయ్యి తియ్యబోతే, దయ్యము బయలు వెళ్లినది", "mn": "పని మొదలుపెట్టగానే కష్టం వచ్చింది."}, {"id": 146, "ask": "ఆలికి అన్నము", "ans": "పెట్టడము వూరికి వుపకారమా", "full": "ఆలికి అన్నము పెట్టడము వూరికి వుపకారమా", "mn": "చిన్న సహాయాన్ని పెద్ద ఉపకారంగా చెప్పుకోవడం."}, {"id": 147, "ask": "పల్లము వుండే", "ans": "చోట నీళ్లు నిలుస్తవి", "full": "పల్లము వుండే చోట నీళ్లు నిలుస్తవి", "mn": "తగిన చోటే విషయాలు నిలుస్తాయి."}, {"id": 148, "ask": "పిల్ల లేని", "ans": "యింట్లో తాత తడువులాడినట్టు", "full": "పిల్ల లేని యింట్లో తాత తడువులాడినట్టు", "mn": "పిల్లలు లేని ఇంట్లో పెద్దలు ఏమీ చేయలేరు."}, {"id": 149, "ask": "అంబలి తాగేవారికి", "ans": "మీసాలు ఎగబట్టేవారు కొందరా", "full": "అంబలి తాగేవారికి మీసాలు ఎగబట్టేవారు కొందరా", "mn": "సాధారణ వాళ్లను కూడా ఎగతాళి చేసేవాళ్లు ఉంటారు."}, {"id": 150, "ask": "ఎక్కడ కట్టితే నేమి", "ans": "మనమందలో యీనితే సరి", "full": "ఎక్కడ కట్టితే నేమి, మనమందలో యీనితే సరి", "mn": "ఎక్కడైనా పర్వాలేదు, ఫలితం దొరికితే చాలు."}, {"id": 151, "ask": "ఇస్తే పెండ్లి", "ans": "యివ్వకపోతే పెటాకులు", "full": "ఇస్తే పెండ్లి, యివ్వకపోతే పెటాకులు", "mn": "ఇచ్చేది ఉంటే సరే, లేకపోతే గొడవే."}, {"id": 152, "ask": "పడుచుల కాపరం", "ans": "చితుకుల మంట", "full": "పడుచుల కాపరం, చితుకుల మంట", "mn": "పిల్లల పెంపకం చితుకుల మంట లాంటిది; నిమిషంలో మండిపోతుంది."}, {"id": 153, "ask": "బుర్రకు వక గుణము", "ans": "జిహ్వకు వక రుచి", "full": "బుర్రకు వక గుణము, జిహ్వకు వక రుచి", "mn": "తల ఒకటి చెబుతుంది, నాలుక మరొకటి కోరుతుంది."}, {"id": 154, "ask": "దొరలు యిచ్చిన పాలుకన్నా", "ans": "ధరణి యిచ్చిన పాలు మేలు", "full": "దొరలు యిచ్చిన పాలుకన్నా ధరణి యిచ్చిన పాలు మేలు", "mn": "ఇతరుల దయ కన్నా తన భూమి ఆదాయం మేలు."}, {"id": 155, "ask": "ఎక్కిపోయి పట్టిచూచి", "ans": "దిగివచ్చి రాళ్ల రువ్వినట్టు", "full": "ఎక్కిపోయి పట్టిచూచి దిగివచ్చి రాళ్ల రువ్వినట్టు", "mn": "మంచిగా దగ్గరై తర్వాత దూరం చేసుకోవడం."}, {"id": 156, "ask": "అత్త మంచీ", "ans": "వేముల తీపూ లేదు", "full": "అత్త మంచీ, వేముల తీపూ లేదు", "mn": "అత్త మంచితనం అనేది దొరకదు అని ఎగతాళి."}, {"id": 157, "ask": "దగ్గిరికి పిలిచి దాసరీ", "ans": "నీ కన్ను లొట్ట అన్నట్టు", "full": "దగ్గిరికి పిలిచి దాసరీ నీ కన్ను లొట్ట అన్నట్టు", "mn": "దగ్గరకు పిలిచి తిట్టడం."}, {"id": 158, "ask": "నెమలి కంట నీరు", "ans": "కారితే వేటగానికి ముద్దా", "full": "నెమలి కంట నీరు కారితే వేటగానికి ముద్దా", "mn": "అందమైన వాళ్ల కష్టం కూడా ఆశకే."}, {"id": 159, "ask": "కొండంత దూదికి", "ans": "కొండంత నిప్పు యేల", "full": "కొండంత దూదికి కొండంత నిప్పు యేల", "mn": "పెద్ద పనికి అంతే సాధనం అవసరం."}, {"id": 160, "ask": "పులిని జూచి", "ans": "నక్క వాత పెట్టుకొన్నట్టు", "full": "పులిని జూచి నక్క వాత పెట్టుకొన్నట్టు", "mn": "పెద్ద ప్రమాదం చూసి చిన్నవాడు భయపడి దాక్కోవడం."}, {"id": 161, "ask": "తన పుట్టి పిచ్చగా వుంటే", "ans": "పొరుగు పందుం పరా కొలిచినాడట", "full": "తన పుట్టి పిచ్చగా వుంటే, పొరుగు పందుం పరా కొలిచినాడట", "mn": "తన పని చూసుకోక ఇతరుల లెక్కలు చూసుకోవడం."}, {"id": 162, "ask": "కొండంత రెడ్డే పోగా", "ans": "పిడికెడు బొచ్చుకు యేడ్చినట్టు", "full": "కొండంత రెడ్డే పోగా పిడికెడు బొచ్చుకు యేడ్చినట్టు", "mn": "పెద్ద నష్టం మరిచి చిన్న దానికి బాధపడటం."}, {"id": 163, "ask": "చెప్పులు తొడుగుకొన్న వానికి", "ans": "లోకమంతా తోలుతో కప్పబడ్డట్టు తోస్తున్నది", "full": "చెప్పులు తొడుగుకొన్న వానికి లోకమంతా తోలుతో కప్పబడ్డట్టు తోస్తున్నది", "mn": "తన అనుభవంతోనే లోకాన్ని అంచనా వేయడం."}, {"id": 164, "ask": "అందులో పస లేదు", "ans": "గంజిలో వార్చుమన్నట్టు", "full": "అందులో పస లేదు, గంజిలో వార్చుమన్నట్టు", "mn": "పనికిరాని దాన్ని ఇంకా పాడు చేయడం."}, {"id": 165, "ask": "కూతుండ్ల కన్నమ్మకు కురిచీపీటలు", "ans": "కొడుకుల కన్నమ్మకు గోడ పంచలు", "full": "కూతుండ్ల కన్నమ్మకు కురిచీపీటలు, కొడుకుల కన్నమ్మకు గోడ పంచలు", "mn": "ఒకరికి గొప్ప, మరొకరికి సాధారణ అని పక్షపాతం."}, {"id": 166, "ask": "కుక్క సంతకు పోయి", "ans": "తునకోల దెబ్బలు తిన్నట్టు", "full": "కుక్క సంతకు పోయి తునకోల దెబ్బలు తిన్నట్టు", "mn": "వెళ్లిన పనిలో లాభం కాక నష్టం."}, {"id": 167, "ask": "పుణ్యానికి పెట్టే అమ్మా", "ans": "నీ మొగుడితో సమముగా పెట్టుమన్నట్టు", "full": "పుణ్యానికి పెట్టే అమ్మా నీ మొగుడితో సమముగా పెట్టుమన్నట్టు", "mn": "దానం చేసేటప్పుడు తేడా చూపకూడదు."}, {"id": 168, "ask": "గట్టివాడే గాని", "ans": "కడుపు మాత్రము గుల్ల", "full": "గట్టివాడే గాని, కడుపు మాత్రము గుల్ల", "mn": "బయటికి దృఢంగా కనిపించినా లోపల బలహీనం."}, {"id": 169, "ask": "దిక్కులేని యింట్లో", "ans": "దయ్యాలు కాపురము చేస్తవి", "full": "దిక్కులేని యింట్లో దయ్యాలు కాపురము చేస్తవి", "mn": "కాపలా లేని చోట చెడు చేరుతుంది."}, {"id": 170, "ask": "పాలబుట్టితే మాత్రము", "ans": "మేలు గుణము కలుగునా", "full": "పాలబుట్టితే మాత్రము మేలు గుణము కలుగునా", "mn": "స్వభావం పాలు తాగినంత మాత్రాన మారదు."}, {"id": 171, "ask": "ఆకలి కాని భోజనము", "ans": "ఆలి మీద లంజరికము", "full": "ఆకలి కాని భోజనము, ఆలి మీద లంజరికము", "mn": "అవసరం లేని చోట దండగ."}, {"id": 172, "ask": "ఇంటిసొమ్ము యిప్పపిండి", "ans": "పొరిగింటి సొమ్ము పొడిబెల్లము", "full": "ఇంటిసొమ్ము యిప్పపిండి, పొరిగింటి సొమ్ము పొడిబెల్లము", "mn": "తనది తక్కువగా, ఇతరులది గొప్పగా అనుకోవడం."}, {"id": 173, "ask": "అదేమి రెడ్డీ వంగి వంగి నడుస్తావంటే", "ans": "యెప్పటికాలు అట్టెట్టే అన్నాడట", "full": "అదేమి రెడ్డీ వంగి వంగి నడుస్తావంటే, యెప్పటికాలు అట్టెట్టే అన్నాడట", "mn": "స్పష్టమైన సమాధానం చెప్పకుండా తప్పించుకోవడం."}, {"id": 174, "ask": "తీగె పట్టుకొంటే", "ans": "పొద అంతా కదిలినట్టు", "full": "తీగె పట్టుకొంటే, పొద అంతా కదిలినట్టు", "mn": "ఒక చిన్న విషయం చెప్పగానే పెద్ద గొడవ."}, {"id": 175, "ask": "పామునూ చావనివ్వడు", "ans": "బడితే విరగనివ్వడు", "full": "పామునూ చావనివ్వడు, బడితే విరగనివ్వడు", "mn": "ఎవరికీ పూర్తి స్వేచ్ఛ ఇవ్వకపోవడం."}, {"id": 176, "ask": "నీకు రానిదీ నాకు", "ans": "విన సహించనిదీ పాడుమన్నట్టు", "full": "నీకు రానిదీ నాకు విన సహించనిదీ పాడుమన్నట్టు", "mn": "ఇతరులకు హాని కలిగించే పని చేయమనడం."}, {"id": 177, "ask": "ఎవరికి పుట్టిన", "ans": "బిడ్దవురా యెక్కెక్కి యేడ్చేవు", "full": "ఎవరికి పుట్టిన బిడ్దవురా యెక్కెక్కి యేడ్చేవు", "mn": "తన పని గురించి పెద్దగా ఏడవడం."}, {"id": 178, "ask": "అయితే అతడి ఆలాయె", "ans": "కాకపోతే దాసురాలాయె", "full": "అయితే అతడి ఆలాయె, కాకపోతే దాసురాలాయె", "mn": "పని అయితే ఇచ్చినట్టు, కాకపోతే ఇవ్వకపోవడం."}, {"id": 179, "ask": "కండ్లు పోయిన", "ans": "తర్వాత సూర్య నమస్కారములా", "full": "కండ్లు పోయిన తర్వాత సూర్య నమస్కారములా", "mn": "సమయం దాటాక చేసిన పని వృథా."}, {"id": 180, "ask": "ఇంటినిండా కోళ్లు వున్నవిగని", "ans": "కూశేటందుకు కోడి లేదు", "full": "ఇంటినిండా కోళ్లు వున్నవిగని, కూశేటందుకు కోడి లేదు", "mn": "ఎన్ని ఉన్నా పనికి వచ్చేది లేదు."}, {"id": 181, "ask": "నా చెయ్యి నొస్తున్నది", "ans": "నీ చేత్తో మొత్తుకో", "full": "నా చెయ్యి నొస్తున్నది, నీ చేత్తో మొత్తుకో", "mn": "తనే కొట్టమని ఇతరులతో చేయించుకోవడం."}, {"id": 182, "ask": "పిలవని పేరంటము", "ans": "చెప్పని వక్క పొద్దు", "full": "పిలవని పేరంటము చెప్పని వక్క పొద్దు", "mn": "పిలవకుండా పోయి ఇబ్బంది పడటం."}, {"id": 183, "ask": "కలలో పాలు", "ans": "తాగడానికి కంచుదయితేనేమి కనకపుదయితేనేమి", "full": "కలలో పాలు తాగడానికి కంచుదయితేనేమి కనకపుదయితేనేమి", "mn": "కల నిజం కాదు; పాత్ర ఏదైనా పర్వాలేదు."}, {"id": 184, "ask": "అయ్యకు విద్యా లేదు", "ans": "అమ్మకు గర్వమూ లేదు", "full": "అయ్యకు విద్యా లేదు, అమ్మకు గర్వమూ లేదు", "mn": "తల్లిదండ్రులకు విద్యా గొప్పా లేవు."}, {"id": 185, "ask": "అమ్మ పెట్టేవి నాలుగూ", "ans": "అప్పుడే పెట్టితే చెయ్యనా", "full": "అమ్మ పెట్టేవి నాలుగూ అప్పుడే పెట్టితే చెయ్యనా", "mn": "ఇప్పుడే ఇచ్చేది ఇవ్వక భవిష్యత్తు మాటలు చెప్పడం."}, {"id": 186, "ask": "కడుపులో బిడ్డ కడుపులోనే వుండగా", "ans": "కొడుకు పేరు సోమలింగం", "full": "కడుపులో బిడ్డ కడుపులోనే వుండగా, కొడుకు పేరు సోమలింగం", "mn": "పుట్టకముందే పేరు పెట్టడం; తొందరపాటు."}, {"id": 187, "ask": "కాలు జారి నేలనుపడి", "ans": "భూమి అచ్చి వచ్చినది కాదన్నట్టు", "full": "కాలు జారి నేలనుపడి భూమి అచ్చి వచ్చినది కాదన్నట్టు", "mn": "తన తప్పు ఇతరుల మీద వేయడం."}, {"id": 188, "ask": "గుర్రము గుడ్డిదయినా", "ans": "దాణాలో తక్కువ వుండదు", "full": "గుర్రము గుడ్డిదయినా దాణాలో తక్కువ వుండదు", "mn": "నాణ్యత లేకున్నా ఖర్చు తగ్గదు."}, {"id": 189, "ask": "చేనూ కొడవలీ", "ans": "నీ చేత యిచ్చినాను", "full": "చేనూ కొడవలీ నీ చేత యిచ్చినాను", "mn": "పని పూర్తిగా ఇతరులకు అప్పగించడం."}, {"id": 190, "ask": "ఆయం తప్పితే", "ans": "గాయమంత సుఖము లేదు", "full": "ఆయం తప్పితే గాయమంత సుఖము లేదు", "mn": "ఒక్కసారి తప్పితే ఎంత సుఖమైనా పోతుంది."}, {"id": 191, "ask": "కూడూ గుడ్డా అడగకపోతే", "ans": "బిడ్డను సాకినట్టు సాకుతాను అన్నాడట", "full": "కూడూ గుడ్డా అడగకపోతే, బిడ్డను సాకినట్టు సాకుతాను అన్నాడట", "mn": "ఏమీ ఇవ్వకుండా మాటలతో సాకుతాననడం."}, {"id": 192, "ask": "పన్నెండు ఆమడ మధ్య బ్రాహ్మణుడు", "ans": "లేకపోతే యజ్ఞాము చేయిస్తాను అన్నాడట", "full": "పన్నెండు ఆమడ మధ్య బ్రాహ్మణుడు లేకపోతే యజ్ఞాము చేయిస్తాను అన్నాడట", "mn": "దూరం ఉండి మాటలతో సహాయం చేస్తాననడం."}, {"id": 193, "ask": "నాకు ఆయుష్యమస్తు", "ans": "నాకు ఆరోగ్యమస్తు", "full": "నాకు ఆయుష్యమస్తు, నాకు ఆరోగ్యమస్తు", "mn": "తనకు తానే దీవెనలు చెప్పుకోవడం."}, {"id": 194, "ask": "పూస పోగు వుంటే", "ans": "బుజమెక్క వలెనా", "full": "పూస పోగు వుంటే, బుజమెక్క వలెనా", "mn": "కొంచెం ఉన్నా పెద్దగా మెలగడం."}, {"id": 195, "ask": "చెడిపోయిన బ్రాహ్మణుడికి చచ్చిపోయిన", "ans": "ఆవును దానము చేశినట్టు", "full": "చెడిపోయిన బ్రాహ్మణుడికి చచ్చిపోయిన ఆవును దానము చేశినట్టు", "mn": "పనికిరాని దాన్ని దానం చేయడం."}, {"id": 196, "ask": "నెలకు మూడామడ", "ans": "బిళ్ల పెట్టుగా నడిచేవాడు", "full": "నెలకు మూడామడ బిళ్ల పెట్టుగా నడిచేవాడు", "mn": "చాలా దూరం నడిచేవాడు అని అర్థం."}, {"id": 197, "ask": "ఎన్నడూ యెరగని రెడ్డి గుర్రము యెక్కితే", "ans": "ముందూ వెనక ఆయెను", "full": "ఎన్నడూ యెరగని రెడ్డి గుర్రము యెక్కితే, ముందూ వెనక ఆయెను", "mn": "కొత్త పనిలో తడబాటు."}, {"id": 198, "ask": "గుడిమింగే వానికి", "ans": "గుళ్లో లింగము వుట్రవడియము", "full": "గుడిమింగే వానికి గుళ్లో లింగము వుట్రవడియము", "mn": "పెద్ద దొంగకు చిన్నది కూడా కావాలి."}, {"id": 199, "ask": "నాకు పరీక్షా", "ans": "నా రాగి చెంబుకు పరీక్షా", "full": "నాకు పరీక్షా, నా రాగి చెంబుకు పరీక్షా", "mn": "ప్రతిదానికీ పరీక్ష అనడం."}, {"id": 200, "ask": "కుడుములు వండలేని ఆడదీ", "ans": "కూనరాగము తియ్యలేని మొగవాడూ లేరు", "full": "కుడుములు వండలేని ఆడదీ, కూనరాగము తియ్యలేని మొగవాడూ లేరు", "mn": "ప్రతి ఒక్కరికీ ఏదో ఒక కళ ఉంటుంది."}, {"id": 201, "ask": "ఆర్చేవా , తీర్చేవా", "ans": "అక్కర వస్తే ములిగేవా", "full": "ఆర్చేవా, తీర్చేవా, అక్కర వస్తే ములిగేవా", "mn": "ఓదార్పు మాటలే, అవసరం వచ్చినప్పుడు మాయమే."}, {"id": 202, "ask": "ఇల్లాలు గుడ్డిదయితే", "ans": "ఇంటి కుండలకు చేటు", "full": "ఇల్లాలు గుడ్డిదయితే ఇంటి కుండలకు చేటు", "mn": "ఇంటి పని తెలియని వాళ్లతో నష్టం."}, {"id": 203, "ask": "తానూ వక మనిషేనా", "ans": "తవుడూ వక రొట్టేనా", "full": "తానూ వక మనిషేనా తవుడూ వక రొట్టేనా", "mn": "తనను ఎవరూ లెక్క చేయరని బాధ."}, {"id": 204, "ask": "నువ్వులూ నూనె వకటి", "ans": "గాండ్లవాడు వేరు", "full": "నువ్వులూ నూనె వకటి, గాండ్లవాడు వేరు", "mn": "సరుకు ఒకటైనా వ్యాపారి వేరు."}, {"id": 205, "ask": "ఆడది బొంకితే గోడ పెట్టినట్టు", "ans": "మొగవాడు బొంకితే తడిక కట్టినట్టు", "full": "ఆడది బొంకితే గోడ పెట్టినట్టు, మొగవాడు బొంకితే తడిక కట్టినట్టు", "mn": "అబద్ధం ఎవరు చెప్పినా చెడే."}, {"id": 206, "ask": "కలిగినయ్య కలిగినయ్యకే పెట్టును", "ans": "లేనయ్య కలిగినయ్యకే పెట్టును", "full": "కలిగినయ్య కలిగినయ్యకే పెట్టును, లేనయ్య కలిగినయ్యకే పెట్టును", "mn": "ఉన్నవాడు ఉన్నవాడికే ఇస్తాడు."}, {"id": 207, "ask": "కార్తెముందర వురిమినా", "ans": "కార్యము ముందర వదిరినా , చెడుతుంది", "full": "కార్తెముందర వురిమినా, కార్యము ముందర వదిరినా, చెడుతుంది", "mn": "సమయానికి ముందే చేస్తే పని చెడుతుంది."}, {"id": 208, "ask": "పోరు నష్టి", "ans": "పొత్తు లాభము", "full": "పోరు నష్టి, పొత్తు లాభము", "mn": "గొడవ వల్ల నష్టం, కలిసి ఉండటం వల్ల లాభం."}, {"id": 209, "ask": "జీతమూ బత్యమూ", "ans": "లేకుండా మేకలు కాస్తానన్నట్టు", "full": "జీతమూ బత్యమూ లేకుండా మేకలు కాస్తానన్నట్టు", "mn": "ఏమీ ఇవ్వకుండా పని చేయించుకోవడం."}, {"id": 210, "ask": "అత్తతో చెప్పి అషు అనిపించలేడుగాని", "ans": "లంభించడానకు బ్రహ్మకొడుకు", "full": "అత్తతో చెప్పి అషు అనిపించలేడుగాని, లంభించడానకు బ్రహ్మకొడుకు", "mn": ""}, {"id": 211, "ask": "కాని కాలముకు", "ans": "కర్రే పాము అవుతుంది", "full": "కాని కాలముకు కర్రే పాము అవుతుంది", "mn": "చెడ్డ కాలంలో కర్ర కూడా పాములా కరుస్తుంది."}, {"id": 212, "ask": "అల్పునకు ఐశ్వర్యం వస్తే", "ans": "అర్ధరాత్రివేళ గొడుగు తెమ్మన్నాడట", "full": "అల్పునకు ఐశ్వర్యం వస్తే, అర్ధరాత్రివేళ గొడుగు తెమ్మన్నాడట", "mn": "అల్పుడికి సంపద వస్తే అనవసరమైన కోరికలు పెరుగుతాయి."}, {"id": 213, "ask": "ఆవ తిన్న", "ans": "అమ్మకు యేవ పారినదట", "full": "ఆవ తిన్న అమ్మకు యేవ పారినదట", "mn": "తనే తిన్నా ఇతరుల మీద తప్పు వేయడం."}, {"id": 214, "ask": "పేనుకు పెత్తనమిస్తే", "ans": "తలంతా తెగకొరికినది", "full": "పేనుకు పెత్తనమిస్తే, తలంతా తెగకొరికినది", "mn": "అల్పుడికి అధికారం ఇస్తే నష్టమే."}, {"id": 215, "ask": "నక్కలు యెరగని బొక్కలూ", "ans": "నాగులు యెరగని పుట్టలూ వున్నవా", "full": "నక్కలు యెరగని బొక్కలూ నాగులు యెరగని పుట్టలూ వున్నవా", "mn": "ప్రతి విషయం ఎవరికైనా తెలుసు; దాచడం సాధ్యం కాదు."}, {"id": 216, "ask": "ఉభయపవిత్రాలూ తిని వుద్ధరిణెడు నీళ్లూ", "ans": "తాగి వూహూ అంటావా వుత్తమాశ్వమా", "full": "ఉభయపవిత్రాలూ తిని వుద్ధరిణెడు నీళ్లూ తాగి వూహూ అంటావా వుత్తమాశ్వమా", "mn": ""}, {"id": 217, "ask": "పాములలో మెలగ వచ్చునుగాని", "ans": "స్వాములలో మెలగ కూడదు", "full": "పాములలో మెలగ వచ్చునుగాని, స్వాములలో మెలగ కూడదు", "mn": "మనుషుల మధ్య జాగ్రత్తగా మెలగాలి."}, {"id": 218, "ask": "పొట్టి గట్టి", "ans": "పొడుగు లొడుగు", "full": "పొట్టి గట్టి, పొడుగు లొడుగు", "mn": "చిన్నది దృఢంగా, పొడవైనది బలహీనంగా ఉండటం."}, {"id": 219, "ask": "నిలవ నీడా", "ans": "పట్ట కొమ్మా లేదు", "full": "నిలవ నీడా పట్ట కొమ్మా లేదు", "mn": "ఆశ్రయం లేదు; నిలబడే చోటు కూడా లేదు."}, {"id": 220, "ask": "తాను పట్టిన", "ans": "కుందేటికి మూడే కాళ్లు", "full": "తాను పట్టిన కుందేటికి మూడే కాళ్లు", "mn": "తనకు దొరికినది తనకు గొప్పగా అనిపించడం."}, {"id": 221, "ask": "చెడి స్నేహితుని యింటికి వెళ్లవచ్చునుగాని", "ans": "చెల్లెలి యింటికి వెళ్లకూడదు", "full": "చెడి స్నేహితుని యింటికి వెళ్లవచ్చునుగాని, చెల్లెలి యింటికి వెళ్లకూడదు", "mn": "అన్నదమ్ముల మధ్య స్వాభిమానం జాగ్రత్తగా చూసుకోవాలి."}, {"id": 222, "ask": "అయ్య సవాశేరు", "ans": "లింగము అరవీశెడు", "full": "అయ్య సవాశేరు, లింగము అరవీశెడు", "mn": "మాటకూ నిజానికీ తేడా."}, {"id": 223, "ask": "ఇత్యర్థలు యిగురు", "ans": "ఇతిభావలు పులుసు", "full": "ఇత్యర్థలు యిగురు, ఇతిభావలు పులుసు", "mn": ""}, {"id": 224, "ask": "ఉండేవెల్లా వుండగా", "ans": "వుపాధ్యాయుల భార్యకు దడిబియ్యము", "full": "ఉండేవెల్లా వుండగా, వుపాధ్యాయుల భార్యకు దడిబియ్యము", "mn": "ఉన్నదంతా ఉండగా ఎవరికో ఇబ్బంది కలిగించడం."}, {"id": 225, "ask": "పసుపు కొమ్ము యివ్వని", "ans": "కోమటి పసారమంతా కొల్ల యిచ్చినాడు", "full": "పసుపు కొమ్ము యివ్వని కోమటి పసారమంతా కొల్ల యిచ్చినాడు", "mn": "చిన్నది ఇవ్వక పెద్దది పోగొట్టుకోవడం."}, {"id": 226, "ask": "పుర్రు కారుతూ వుంటే", "ans": "పోతరాజు శివమాడినట్టు", "full": "పుర్రు కారుతూ వుంటే, పోతరాజు శివమాడినట్టు", "mn": "కష్టంలో ఉండగా ఇంకా గొడవ చేయడం."}, {"id": 227, "ask": "నోరు అంబాళపు పండు", "ans": "చెయ్యి బలుసు ముల్లు", "full": "నోరు అంబాళపు పండు, చెయ్యి బలుసు ముల్లు", "mn": "మాటలు తీయగా, చేతలు కఠినంగా."}, {"id": 228, "ask": "తక్కువ నోములు నోచి", "ans": "యెక్కువ ఫలము రమ్మంటే వచ్చునా", "full": "తక్కువ నోములు నోచి యెక్కువ ఫలము రమ్మంటే వచ్చునా", "mn": "కష్టపడకుండా ఫలితం ఆశించడం."}, {"id": 229, "ask": "ఎన్నో రణాలు కోశినానుగాని", "ans": "నారణమంత తీపు లేదన్నట్టు", "full": "ఎన్నో రణాలు కోశినానుగాని, నారణమంత తీపు లేదన్నట్టు", "mn": ""}, {"id": 230, "ask": "కాని వేళకు", "ans": "కందులు గుగ్గిళ్ళు అయినట్టు", "full": "కాని వేళకు కందులు గుగ్గిళ్ళు అయినట్టు", "mn": "చెడ్డ కాలంలో మంచి కూడా కష్టమే."}, {"id": 231, "ask": "నూరుమంది గుడ్డివాండ్లు పోగయి", "ans": "వక పాడు నూతిలో పడ్డట్టు", "full": "నూరుమంది గుడ్డివాండ్లు పోగయి వక పాడు నూతిలో పడ్డట్టు", "mn": "తెలివి లేని వాళ్లు కలిస్తే పెద్ద నష్టం."}, {"id": 232, "ask": "చావుకు పెట్టితే గాని", "ans": "లంఖణాలకు తెగదు", "full": "చావుకు పెట్టితే గాని, లంఖణాలకు తెగదు", "mn": "పెద్ద శిక్ష లేకుండా అలవాటు మానదు."}, {"id": 233, "ask": "అయినవారందరు ఆ దోవను పోగా", "ans": "జంగాన్ని పట్టుకొని జాము యేడ్చినాడు", "full": "అయినవారందరు ఆ దోవను పోగా, జంగాన్ని పట్టుకొని జాము యేడ్చినాడు", "mn": ""}, {"id": 234, "ask": "ఆడపెత్తనము", "ans": "తంబళి దొరతనము", "full": "ఆడపెత్తనము, తంబళి దొరతనము", "mn": "స్త్రీ పెత్తనాన్ని ఎగతాళిగా చెప్పడం."}, {"id": 235, "ask": "తిరిపెపు మజ్జిగకు వచ్చి", "ans": "పాడి బర్రెను బేరము చేశినట్టు", "full": "తిరిపెపు మజ్జిగకు వచ్చి పాడి బర్రెను బేరము చేశినట్టు", "mn": "చిన్నది అడగవచ్చి పెద్దది కోరడం."}, {"id": 236, "ask": "బోడి తలకు", "ans": "బొడ్డు మల్లెలు ముడిచినట్టు", "full": "బోడి తలకు బొడ్డు మల్లెలు ముడిచినట్టు", "mn": "తగని అలంకారం."}, {"id": 237, "ask": "ఆరు నెలలనుంచి వాయించిన మద్దెల", "ans": "వోటిదా గట్టిదా అని అడిగినట్టు", "full": "ఆరు నెలలనుంచి వాయించిన మద్దెల వోటిదా గట్టిదా అని అడిగినట్టు", "mn": ""}, {"id": 238, "ask": "గాదెకింది యెలుక గాదెకింద బ్రతుక వలెనుగాని", "ans": "మరియెక్కడ బ్రతుకుతుంది", "full": "గాదెకింది యెలుక గాదెకింద బ్రతుక వలెనుగాని, మరియెక్కడ బ్రతుకుతుంది", "mn": "తన చోటే ఉండి బ్రతకాలి."}, {"id": 239, "ask": "తల్లిగండము పిల్లగండము వున్నదిగాని", "ans": "మంత్రసాని గండము వున్నదా", "full": "తల్లిగండము పిల్లగండము వున్నదిగాని మంత్రసాని గండము వున్నదా", "mn": "ఇతరుల కష్టం మరిచి తనదే పెద్ద కష్టం అనుకోవడం."}, {"id": 240, "ask": "చెప్పిన బుద్ధీ", "ans": "కట్టిన చద్దీ నిలవదు", "full": "చెప్పిన బుద్ధీ, కట్టిన చద్దీ నిలవదు", "mn": "చెప్పిన మాటా కట్టిన తిండీ నిలవదు."}, {"id": 241, "ask": "నూరు కాకులలో వక", "ans": "కోవెల యేమి చెయ్యగలదు", "full": "నూరు కాకులలో వక కోవెల యేమి చెయ్యగలదు", "mn": "ఒక్కరు ఏమీ చేయలేరు."}, {"id": 242, "ask": "తాగబోతే దప్పికి లేదు", "ans": "తలకు అటకలి", "full": "తాగబోతే దప్పికి లేదు, తలకు అటకలి", "mn": "అనవసరమైన ఆలోచనలే కష్టం."}, {"id": 243, "ask": "తానుండేది దాలిగుంట పట్టు", "ans": "తలచేవి మేడా మాళిగెలు", "full": "తానుండేది దాలిగుంట పట్టు, తలచేవి మేడా మాళిగెలు", "mn": "ఉన్నది చిన్నది, కలలు మాత్రం పెద్దవి."}, {"id": 244, "ask": "అంతమాత్రమా కొడకా చెవులు", "ans": "పట్టుకొని తడవేవు అన్నట్టు", "full": "అంతమాత్రమా కొడకా చెవులు పట్టుకొని తడవేవు అన్నట్టు", "mn": ""}, {"id": 245, "ask": "కర్ర లేనివాణ్ని", "ans": "గొర్రె అయినా కరుస్తుంది", "full": "కర్ర లేనివాణ్ని గొర్రె అయినా కరుస్తుంది", "mn": "బలం లేనివాడిని ఎవరైనా బాధిస్తారు."}, {"id": 246, "ask": "అరవై యేండ్లయినవి", "ans": "చదువుకోకుండా మొత్తుకొంచానా అన్నాడట", "full": "అరవై యేండ్లయినవి, చదువుకోకుండా మొత్తుకొంచానా అన్నాడట", "mn": "ఎంత ఆలస్యమైనా నేర్చుకోవడం మంచిది."}, {"id": 247, "ask": "ఉండ్రాళ్లు పిండివంటా కాదు", "ans": "వూద ధాన్యమూ కాదు", "full": "ఉండ్రాళ్లు పిండివంటా కాదు, వూద ధాన్యమూ కాదు", "mn": "పనికి రాని మధ్యస్థం."}, {"id": 248, "ask": "అతడు వుంటే", "ans": "మంగలివాణ్ని అయినా పిలుచును", "full": "అతడు వుంటే మంగలివాణ్ని అయినా పిలుచును", "mn": "సహాయం చేసేవాడు ఉంటే ఎవరినైనా పిలుస్తారు."}, {"id": 249, "ask": "కొల్లు ములిగిన", "ans": "కొన్నాళ్లకు కోనా ములిగినది", "full": "కొల్లు ములిగిన కొన్నాళ్లకు కోనా ములిగినది", "mn": "ఒక కష్టం పోతే ఇంకో కష్టం వస్తుంది."}, {"id": 250, "ask": "జీతములేని నవకరు", "ans": "కోపములేని దొర", "full": "జీతములేని నవకరు, కోపములేని దొర", "mn": "ఏమీ ఇవ్వని యజమాని, కోపం లేని దొర అని ఎగతాళి."}, {"id": 251, "ask": "ఇచ్చుడుకాడూ గాడు , చచ్చుడుకాడూ గాడు", "ans": "పూట పూటకూ కూటికి వచ్చుడుగాడు", "full": "ఇచ్చుడుకాడూ గాడు, చచ్చుడుకాడూ గాడు, పూట పూటకూ కూటికి వచ్చుడుగాడు", "mn": "ఇవ్వడు, చావడు, కానీ తినడానికి మాత్రం వస్తాడు."}, {"id": 252, "ask": "ఈ కంటికి", "ans": "యీ రెప్పలు దూరమా", "full": "ఈ కంటికి యీ రెప్పలు దూరమా", "mn": "దగ్గర ఉన్నా దూరమని అనుకోవడం."}, {"id": 253, "ask": "గుమ్మళ్లు కుళ్లినవి", "ans": "ఆవాలు అల్లినవి", "full": "గుమ్మళ్లు కుళ్లినవి, ఆవాలు అల్లినవి", "mn": "పాత విషయాలే మళ్లీ మళ్లీ."}, {"id": 254, "ask": "చూచినదెల్లా సుంకము", "ans": "పాశినదెల్లా పంకము", "full": "చూచినదెల్లా సుంకము, పాశినదెల్లా పంకము", "mn": "చూసినదంతా నష్టమే."}, {"id": 255, "ask": "అమ్మ చెడ్డ", "ans": "చేటుకు ముసుకు వకటా", "full": "అమ్మ చెడ్డ చేటుకు ముసుకు వకటా", "mn": "కష్టం మీద కష్టం."}, {"id": 256, "ask": "అవ్వా కావలెను", "ans": "బువ్వా కావలెను", "full": "అవ్వా కావలెను, బువ్వా కావలెను", "mn": "రెండూ కావాలని పట్టుబట్టడం."}, {"id": 257, "ask": "కట్టినవానికి వకయిల్లు", "ans": "అయితే కట్టనివానికి వెయ్యిండ్లు", "full": "కట్టినవానికి వకయిల్లు అయితే కట్టనివానికి వెయ్యిండ్లు", "mn": "పని చేసేవాడికి తక్కువ, చేయనివాడికి ఎక్కువ."}, {"id": 258, "ask": "తిరపతికి పోగానే", "ans": "తురక దాసరి అవునా", "full": "తిరపతికి పోగానే తురక దాసరి అవునా", "mn": "ఊరు మారితే మనిషి మారడు."}, {"id": 259, "ask": "చేసేవి శివపూజలు", "ans": "చెప్పేవి అబద్ధాలు", "full": "చేసేవి శివపూజలు, చెప్పేవి అబద్ధాలు", "mn": "పైకి భక్తి, నిజానికి అబద్ధాలు."}, {"id": 260, "ask": "నత్తగుల్లలన్నీ వకరేవున", "ans": "ముత్యపు చిప్పలన్నీ వకరేవున", "full": "నత్తగుల్లలన్నీ వకరేవున, ముత్యపు చిప్పలన్నీ వకరేవున", "mn": "అందరూ ఒకే వైపు ఉండటం."}, {"id": 261, "ask": "చూచినది పాము", "ans": "కరచినది మామిడి తెంక", "full": "చూచినది పాము, కరచినది మామిడి తెంక", "mn": "అనుమానం వల్ల తప్పుడు నింద."}, {"id": 262, "ask": "అకట వికటపు రాజుకు అవిబేకి ప్రధాని", "ans": "చాదస్తపు పరివారము", "full": "అకట వికటపు రాజుకు అవిబేకి ప్రధాని, చాదస్తపు పరివారము", "mn": "తెలివి లేని నాయకత్వం."}, {"id": 263, "ask": "పిల్లి బ్రాహ్మణుడు", "ans": "పీట ముత్తైదువ", "full": "పిల్లి బ్రాహ్మణుడు, పీట ముత్తైదువ", "mn": "తగని వాటికి గొప్ప పేర్లు."}, {"id": 264, "ask": "పొరుగు పచ్చగా వుంటే", "ans": "పొయిలో నీళ్లు పోసుకొన్నట్టు", "full": "పొరుగు పచ్చగా వుంటే, పొయిలో నీళ్లు పోసుకొన్నట్టు", "mn": "ఇతరుల మంచి చూసి ఓర్వలేకపోవడం."}, {"id": 265, "ask": "చక్కదనానకు లోటిపిట", "ans": "సంగీతానకు గాడిదె", "full": "చక్కదనానకు లోటిపిట, సంగీతానకు గాడిదె", "mn": "అందంలోనూ కళలోనూ తక్కువ."}, {"id": 266, "ask": "చెట్టు అయి వంగనిది", "ans": "మాను అయి వంగునా", "full": "చెట్టు అయి వంగనిది మాను అయి వంగునా", "mn": "చిన్నప్పుడు మారనిది పెద్దయ్యాక మారదు."}, {"id": 267, "ask": "ఇవతల చెర , అవతల సొర", "ans": "నడమ రామరాజ్యము", "full": "ఇవతల చెర, అవతల సొర, నడమ రామరాజ్యము", "mn": "రెండువైపులా కష్టం, మధ్యలో సుఖం."}, {"id": 268, "ask": "చెరువు మీద అలిగి", "ans": "కాళ్లు కడుక్కోక పోయినట్టు", "full": "చెరువు మీద అలిగి కాళ్లు కడుక్కోక పోయినట్టు", "mn": "కోపంతో తనకే నష్టం."}, {"id": 269, "ask": "పిల్లకాకి యేమి", "ans": "యెరుగును వుండేలు దెబ్బ", "full": "పిల్లకాకి యేమి యెరుగును వుండేలు దెబ్బ", "mn": "తెలియని వాడికి కష్టం తెలియదు."}, {"id": 270, "ask": "ఉట్టికి యెక్క", "ans": "లేనమ్మ స్వర్గానకు యెక్కునా", "full": "ఉట్టికి యెక్క లేనమ్మ స్వర్గానకు యెక్కునా", "mn": "సాధారణ పని చేయలేనివాడు గొప్ప పని చేయలేడు."}, {"id": 271, "ask": "కుక్కను పెంచితే గండాయె", "ans": "కూటి కుండలకెల్లా చేటాయె", "full": "కుక్కను పెంచితే గండాయె కూటి కుండలకెల్లా చేటాయె", "mn": "పెంచినది కష్టమే తెచ్చింది."}, {"id": 272, "ask": "కట్టిన యింటికి", "ans": "పణుకులు చెప్పేవారు వెయ్యిమంది", "full": "కట్టిన యింటికి పణుకులు చెప్పేవారు వెయ్యిమంది", "mn": "పని చేసినవాడికి సలహాలిచ్చేవాళ్లు చాలామంది."}, {"id": 273, "ask": "కథకు కాళ్లు లేవు", "ans": "ముంతకు చెవులు లేవు", "full": "కథకు కాళ్లు లేవు ముంతకు చెవులు లేవు", "mn": "కల్పిత కథలకు ఆధారం ఉండదు."}, {"id": 274, "ask": "ఉసురు వుంటే", "ans": "వుప్పు అమ్ముకొని బ్రతకవచ్చును", "full": "ఉసురు వుంటే వుప్పు అమ్ముకొని బ్రతకవచ్చును", "mn": "ధైర్యం ఉంటే ఏ పనైనా చేయవచ్చు."}, {"id": 275, "ask": "అబ్బురాన బిడ్డ పుట్టెను", "ans": "గడ్డపార తేరా చెవులు కుట్టుతాను", "full": "అబ్బురాన బిడ్డ పుట్టెను, గడ్డపార తేరా చెవులు కుట్టుతాను", "mn": "పుట్టిన పిల్లకు వెంటనే పని చెప్పడం."}, {"id": 276, "ask": "బ్రతికి వుంటే", "ans": "బలుసుకూర తిని వుండ వచ్చును", "full": "బ్రతికి వుంటే, బలుసుకూర తిని వుండ వచ్చును", "mn": "బ్రతికే ఉంటే కష్టమైనా భరించవచ్చు."}, {"id": 277, "ask": "బందేడు పచ్చీ", "ans": "కోడలి కొత్తా లేదు", "full": "బందేడు పచ్చీ కోడలి కొత్తా లేదు", "mn": "కాలం గడిచినా కొన్ని ముద్రలు పోవు."}, {"id": 278, "ask": "చదివేది రామాయణము", "ans": "పడగొట్టేవి దేవస్థలాలు", "full": "చదివేది రామాయణము, పడగొట్టేవి దేవస్థలాలు", "mn": "చెప్పేది మంచి, చేసేది చెడు."}, {"id": 279, "ask": "అందానికి రెండు బొందలు", "ans": "ఆటకు రెండు తాళాలు", "full": "అందానికి రెండు బొందలు, ఆటకు రెండు తాళాలు", "mn": "ప్రతిదానికీ లోపాలు ఉంటాయి."}, {"id": 280, "ask": "నోరు మాట్లాడుతూ వుంటే", "ans": "నొసలు యెక్కిరిస్తూ వుంటున్నది", "full": "నోరు మాట్లాడుతూ వుంటే, నొసలు యెక్కిరిస్తూ వుంటున్నది", "mn": "మాట ఒకటి, ముఖం మరొకటి; నిజం ముఖంలో కనిపిస్తుంది."}, {"id": 281, "ask": "కాకులకు కాని", "ans": "నెమ్ములు కాస్తేనేమి పూస్తేనేమి", "full": "కాకులకు కాని నెమ్ములు కాస్తేనేమి పూస్తేనేమి", "mn": "తగని వాటికి అలంకారం వృథా."}, {"id": 282, "ask": "చిత్తము శివునిమీద", "ans": "భక్తి చెప్పులమీద", "full": "చిత్తము శివునిమీద, భక్తి చెప్పులమీద", "mn": "మనసు ఒకచోట, భక్తి మరొకచోట."}, {"id": 283, "ask": "తాను మింగేది", "ans": "తనను మింగేది చూచుకోవలశినది", "full": "తాను మింగేది తనను మింగేది చూచుకోవలశినది", "mn": "తన లాభనష్టాలు తానే చూసుకోవాలి."}, {"id": 284, "ask": "గొర్రెను తినేవాడు పోతే", "ans": "బర్రెను తినేవాడు వచ్చినట్టు", "full": "గొర్రెను తినేవాడు పోతే, బర్రెను తినేవాడు వచ్చినట్టు", "mn": "ఒక కష్టం పోతే ఇంకోటి వస్తుంది."}, {"id": 285, "ask": "నాటకములు బూటకములు", "ans": "బోటితనములు నీటులు", "full": "నాటకములు బూటకములు, బోటితనములు నీటులు", "mn": "అంతా నటనే."}, {"id": 286, "ask": "చూడగా చూడగా", "ans": "గుర్రము గాడిదె అయినది", "full": "చూడగా చూడగా గుర్రము గాడిదె అయినది", "mn": "దగ్గరగా చూస్తే నిజం తెలుస్తుంది."}, {"id": 287, "ask": "ఇంటింటికీ వక మట్టిపొయ్యి అయితే", "ans": "మాయింట మరి వకటి", "full": "ఇంటింటికీ వక మట్టిపొయ్యి అయితే, మాయింట మరి వకటి", "mn": "అందరికీ ఒకటే, తనకు మాత్రం వేరే అని అనుకోవడం."}, {"id": 288, "ask": "పప్పన్నమంటే పది ఆమడ", "ans": "అయినా పరుగెత్త వలెను", "full": "పప్పన్నమంటే పది ఆమడ అయినా పరుగెత్త వలెను", "mn": "ఇష్టమైనదానికి ఎంత దూరమైనా పరుగెత్తుతారు."}, {"id": 289, "ask": "అడవి వుశిరికకాయ", "ans": "సముద్రపు వుప్పు కలిశినట్టు", "full": "అడవి వుశిరికకాయ, సముద్రపు వుప్పు కలిశినట్టు", "mn": "దొరకని రెండు కలిసినట్టు."}, {"id": 290, "ask": "ఉండి చూడు వూరు అందం", "ans": "నానాటికి చూడు నా అందం", "full": "ఉండి చూడు వూరు అందం, నానాటికి చూడు నా అందం", "mn": "ఓపికతో చూస్తే అందం పెరుగుతుంది."}, {"id": 291, "ask": "పెట్టగల బచ్చలిపాదు", "ans": "కొనగల గేదె మేశిపోయినది", "full": "పెట్టగల బచ్చలిపాదు కొనగల గేదె మేశిపోయినది", "mn": "ఇవ్వగలిగినది ఉండగా కొనగలిగినది పోయింది; అవకాశం పోయింది."}, {"id": 292, "ask": "పాండవుల వారి సంపాద్యము దుర్యోధనుల", "ans": "వారి పిండా కూళ్లకు సరి", "full": "పాండవుల వారి సంపాద్యము దుర్యోధనుల వారి పిండా కూళ్లకు సరి", "mn": ""}, {"id": 293, "ask": "పూరా ముణిగిన వానికి", "ans": "చలియేమి గాలి యేమి", "full": "పూరా ముణిగిన వానికి చలియేమి గాలి యేమి", "mn": "పూర్తిగా నష్టపోయినవాడికి ఇక భయం లేదు."}, {"id": 294, "ask": "నీ పేరంటమే అక్కరలేదంటే", "ans": "కరకంచు చీరకట్టుకొని వస్తానన్నదట", "full": "నీ పేరంటమే అక్కరలేదంటే, కరకంచు చీరకట్టుకొని వస్తానన్నదట", "mn": "రావద్దన్నా ఇంకా గొప్పగా వచ్చి ఇబ్బంది పెట్టడం."}, {"id": 295, "ask": "పేరు పెన్న మోశింది", "ans": "వొళ్లు నేల మోశింది", "full": "పేరు పెన్న మోశింది, వొళ్లు నేల మోశింది", "mn": "పేరు పెద్దది, నిజం చిన్నది."}, {"id": 296, "ask": "పులిపిల్ల పులిపిల్లే", "ans": "మేకపిల్ల మేకపిల్లే", "full": "పులిపిల్ల పులిపిల్లే, మేకపిల్ల మేకపిల్లే", "mn": "తల్లిదండ్రుల స్వభావం పిల్లలకు వస్తుంది."}, {"id": 297, "ask": "నంబీ , తంబళీ , నాగుబామూ", "ans": "చెవుల పిల్లీ , యెదురైతే చేటువస్తుంది", "full": "నంబీ, తంబళీ, నాగుబామూ, చెవుల పిల్లీ, యెదురైతే చేటువస్తుంది", "mn": ""}, {"id": 298, "ask": "నిలుచుండడానకు జాగా దొరికితే", "ans": "కూర్చుండడానకు అప్పుడే దొరుకు తున్నది", "full": "నిలుచుండడానకు జాగా దొరికితే, కూర్చుండడానకు అప్పుడే దొరుకు తున్నది", "mn": "కొంచెం దొరికితే ఇంకా కావాలని ఆశ."}, {"id": 299, "ask": "తల తడిపిన", "ans": "మట్టుకు గిరిగే తీరవలెను", "full": "తల తడిపిన మట్టుకు గిరిగే తీరవలెను", "mn": "మొదలుపెట్టాక పూర్తి చేయాలి."}, {"id": 300, "ask": "ఆకలి రుచి యెరగదు , నిద్ర సుఖమెరగదు", "ans": "వలపు శిగ్గు యెరగదు", "full": "ఆకలి రుచి యెరగదు, నిద్ర సుఖమెరగదు, వలపు శిగ్గు యెరగదు", "mn": "ఆకలి, నిద్ర, ప్రేమ మనిషిని లొంగదీసుకుంటాయి."}, {"id": 301, "ask": "ఇచ్చి పుచ్చుకొని", "ans": "మొగుడి వీపెల్లా తడివినట్టు", "full": "ఇచ్చి పుచ్చుకొని మొగుడి వీపెల్లా తడివినట్టు", "mn": "ఇచ్చిన దానికి ఇంకా వెతికే స్వభావం."}, {"id": 302, "ask": "తనకంపు తనకింపు", "ans": "పరులకంపు తనకు వోకిలింపు", "full": "తనకంపు తనకింపు, పరులకంపు తనకు వోకిలింపు", "mn": "తన దుర్గంధం తనకు మంచిగా, ఇతరులది చెడుగా అనిపించడం."}, {"id": 303, "ask": "కొండ తలకింద", "ans": "బెట్టుకొని రాళ్లు వెతికినట్టు", "full": "కొండ తలకింద బెట్టుకొని రాళ్లు వెతికినట్టు", "mn": "ఉన్నది తెలియక వెతకడం."}, {"id": 304, "ask": "తిన మరిగిన", "ans": "ప్రాణము అల్లాడి చచ్చినది", "full": "తిన మరిగిన ప్రాణము అల్లాడి చచ్చినది", "mn": "అలవాటు ఉన్నది దొరకక బాధ."}, {"id": 305, "ask": "గాడిదె గంపెడు", "ans": "వూక తిన్నది అన్నట్టు", "full": "గాడిదె గంపెడు వూక తిన్నది అన్నట్టు", "mn": "ఎక్కువ తిని మోసుకెళ్లడం."}, {"id": 306, "ask": "ఒళ్లు వంగనమ్మ", "ans": "కాలి మెట్టెలను కందిపోయినదట", "full": "ఒళ్లు వంగనమ్మ కాలి మెట్టెలను కందిపోయినదట", "mn": "వంగని వాళ్లకే కష్టాలు."}, {"id": 307, "ask": "అడగనేరను", "ans": "వూడ్చిపెట్టుమన్నట్టు", "full": "అడగనేరను, వూడ్చిపెట్టుమన్నట్టు", "mn": "అడగలేకుండా ఇమ్మని సూచించడం."}, {"id": 308, "ask": "తన బలిమి కన్నా", "ans": "స్థాన బలిమి మేలు", "full": "తన బలిమి కన్నా స్థాన బలిమి మేలు", "mn": "స్థానం బలం మనిషి బలం కన్నా గొప్పది."}, {"id": 309, "ask": "తల్లి దైవము", "ans": "తండ్రి ధనము", "full": "తల్లి దైవము, తండ్రి ధనము", "mn": "తల్లి దేవుడు లాంటిది, తండ్రి ధనం లాంటివాడు."}, {"id": 310, "ask": "ఆమడలు దూరమయితే", "ans": "అంతఃకరణలు దూరమా", "full": "ఆమడలు దూరమయితే, అంతఃకరణలు దూరమా", "mn": "దూరం ఉన్నా మనసు దూరం కాదు."}, {"id": 311, "ask": "ఆలు కాదు", "ans": "అది వ్రాలు", "full": "ఆలు కాదు, అది వ్రాలు", "mn": "ఇల్లాలు కాదు, కేవలం రాత మాత్రమే అని ఎగతాళి."}, {"id": 312, "ask": "గింజలు ముత్తుము", "ans": "పిట్టలు పన్నిద్దుము", "full": "గింజలు ముత్తుము, పిట్టలు పన్నిద్దుము", "mn": "లెక్క సరిగా లేదు; అంచనా తప్పు."}, {"id": 313, "ask": "అన్నీ వున్నవి", "ans": "అయిదువతనము లేదు", "full": "అన్నీ వున్నవి, అయిదువతనము లేదు", "mn": "అన్నీ ఉన్నా సంసారం లేదు."}, {"id": 314, "ask": "కాశికి వెళ్లి", "ans": "గాడిదె గుడ్డు తెచ్చినట్టు", "full": "కాశికి వెళ్లి గాడిదె గుడ్డు తెచ్చినట్టు", "mn": "వెళ్లి పనికిరానిది తెచ్చుకోవడం."}, {"id": 315, "ask": "పాగావంటి బంధువుడూ లేడు", "ans": "అంగరకావంటి హరాంఖోరూ లేడు", "full": "పాగావంటి బంధువుడూ లేడు, అంగరకావంటి హరాంఖోరూ లేడు", "mn": ""}, {"id": 316, "ask": "గాలిలో దీపము బెట్టి", "ans": "దేవుడా నీ మహిమ చూపుమన్నట్టు", "full": "గాలిలో దీపము బెట్టి దేవుడా నీ మహిమ చూపుమన్నట్టు", "mn": "ప్రమాదంలో పెట్టి దేవుడిని పరీక్షించడం."}, {"id": 317, "ask": "పుణ్యానికి పుట్టెడిస్తే", "ans": "పిచ్చకుంచమని పోట్లాడినట్టు", "full": "పుణ్యానికి పుట్టెడిస్తే, పిచ్చకుంచమని పోట్లాడినట్టు", "mn": "దానం చేసినా గొడవే."}, {"id": 318, "ask": "నీతి కాని", "ans": "మాట రాతి వేటు", "full": "నీతి కాని మాట రాతి వేటు", "mn": "న్యాయం లేని మాట రాయి దెబ్బ లాంటిది."}, {"id": 319, "ask": "నిష్ఠ నీళ్ల పాలు", "ans": "మంత్రము మూలాల పాలు", "full": "నిష్ఠ నీళ్ల పాలు, మంత్రము మూలాల పాలు", "mn": "క్రమశిక్షణా పద్ధతీ లేవు."}, {"id": 320, "ask": "ఇంట్లో యీగలమోత", "ans": "బయిట సవారీలమోత", "full": "ఇంట్లో యీగలమోత, బయిట సవారీలమోత", "mn": "లోపల కలహం, బయట గొప్ప."}, {"id": 321, "ask": "అవ్వ వడికిన నూలు", "ans": "తాత మొలతాటికి సరి", "full": "అవ్వ వడికిన నూలు తాత మొలతాటికి సరి", "mn": "కష్టపడి చేసినది సరిపోదు."}, {"id": 322, "ask": "తావలశినది రంభ", "ans": "తాములిగినది గంగ", "full": "తావలశినది రంభ, తాములిగినది గంగ", "mn": "ఆశించినది ఒకటి, దొరికినది మరొకటి."}, {"id": 323, "ask": "కుక్క నోట్లో", "ans": "కర్ర పెట్టితే లొళ్లుమంటున్నది", "full": "కుక్క నోట్లో కర్ర పెట్టితే లొళ్లుమంటున్నది", "mn": "ఇచ్చినా ఇంకా కోపం."}, {"id": 324, "ask": "నూటికి నూలిపోగు", "ans": "కోటికి గోవుతోక", "full": "నూటికి నూలిపోగు, కోటికి గోవుతోక", "mn": "తక్కువ ఇచ్చి లెక్క పెద్దగా చెప్పడం."}, {"id": 325, "ask": "పెన్న దాటితే", "ans": "పెరుమాళ్ల సేవ", "full": "పెన్న దాటితే, పెరుమాళ్ల సేవ", "mn": "పెద్ద మాట అన్నాక దేవుడి మీద వేయడం."}, {"id": 326, "ask": "గుడ్డి యెద్దు", "ans": "జొన్న చేన పడ్డట్టు", "full": "గుడ్డి యెద్దు జొన్న చేన పడ్డట్టు", "mn": "తెలియక చెడు చేయడం."}, {"id": 327, "ask": "గుండ్రాయి దాస్తే", "ans": "కూతురి పెండ్లి నిలుచునా", "full": "గుండ్రాయి దాస్తే, కూతురి పెండ్లి నిలుచునా", "mn": "దాచినంత మాత్రాన పని ఆగదు."}, {"id": 328, "ask": "అద్దె పేరంటము", "ans": "శిద్దె మురికి", "full": "అద్దె పేరంటము, శిద్దె మురికి", "mn": "ఇతరుల పేరిట వేడుక, నిజం అపరిశుభ్రం."}, {"id": 329, "ask": "తులసి వనములో", "ans": "గంజాయి మొక్క మొలిచినట్టు", "full": "తులసి వనములో గంజాయి మొక్క మొలిచినట్టు", "mn": "మంచి చోట చెడు పుట్టడం."}, {"id": 330, "ask": "నూరు నోములూ", "ans": "వక రంకుతో సరి", "full": "నూరు నోములూ వక రంకుతో సరి", "mn": "ఒక చెడు పని వంద మంచి పనులను పాడు చేస్తుంది."}, {"id": 331, "ask": "ఉయ్యాలలో పిల్లను", "ans": "వుంచి వూరెల్లా వెతికినట్టు", "full": "ఉయ్యాలలో పిల్లను వుంచి వూరెల్లా వెతికినట్టు", "mn": "దగ్గర ఉన్నది తెలియక దూరం వెతకడం."}, {"id": 332, "ask": "తల్లి చెవుల మద్దికాయలు దండగలకు", "ans": "భార్య మెళ్లో పూసలు బోగాలవారికి", "full": "తల్లి చెవుల మద్దికాయలు దండగలకు, భార్య మెళ్లో పూసలు బోగాలవారికి", "mn": "ఇంటి వాళ్లకు తక్కువ, బయటి వాళ్లకు ఎక్కువ అని ఎగతాళి."}, {"id": 333, "ask": "ఇంటివాణ్ని లేపి", "ans": "దొంగచేతికి కట్టె యిచ్చినట్టు", "full": "ఇంటివాణ్ని లేపి దొంగచేతికి కట్టె యిచ్చినట్టు", "mn": "తనే నష్టం తెచ్చుకోవడం."}, {"id": 334, "ask": "జీతగాణ్ని తెచ్చుకొంటే", "ans": "యింటికి ఖావందు అయినాడు", "full": "జీతగాణ్ని తెచ్చుకొంటే, యింటికి ఖావందు అయినాడు", "mn": "సహాయం కోసం తెచ్చుకున్నవాడే భారం అవడం."}, {"id": 335, "ask": "పెద్ద తల లేకపోతే", "ans": "గొర్రె తల తెచ్చుకొమ్మన్నారు", "full": "పెద్ద తల లేకపోతే, గొర్రె తల తెచ్చుకొమ్మన్నారు", "mn": "పెద్దది దొరకనప్పుడు చిన్నదానితో సరిపెట్టుకోవడం."}, {"id": 336, "ask": "ధైర్యములేని రాజు", "ans": "యోచనలేని మంత్రి", "full": "ధైర్యములేని రాజు, యోచనలేని మంత్రి", "mn": "ధైర్యం లేని రాజు, ఆలోచన లేని మంత్రి ఇద్దరూ పనికిరారు."}, {"id": 337, "ask": "కులహీనమయినా", "ans": "వరహీనము కారాదు", "full": "కులహీనమయినా, వరహీనము కారాదు", "mn": "కులం తక్కువైనా విలువ తక్కువ కాకూడదు."}, {"id": 338, "ask": "తుప్పర్ల పసేగాని", "ans": "మంత్రాల పస లేదు", "full": "తుప్పర్ల పసేగాని, మంత్రాల పస లేదు", "mn": "పైపైన మాటలే, లోతు లేదు."}, {"id": 339, "ask": "ఇరుపోటీల యిల్లు చెడును", "ans": "వాతనొప్పుల వొళ్లు చెడును", "full": "ఇరుపోటీల యిల్లు చెడును, వాతనొప్పుల వొళ్లు చెడును", "mn": "కలహాల ఇల్లు, కలహాల మనసు రెండూ చెడిపోతాయి."}, {"id": 340, "ask": "ఉపాధ్యాయులవారూ", "ans": "ఉక్తం ఉక్తం", "full": "ఉపాధ్యాయులవారూ, ఉక్తం ఉక్తం", "mn": "మాట్లాడేదంతా అర్థం లేని మాటలే."}, {"id": 341, "ask": "నా వేలు పుచ్చుకొని", "ans": "నా కన్నే పొడిచినావా", "full": "నా వేలు పుచ్చుకొని నా కన్నే పొడిచినావా", "mn": "సహాయం చేసిన వాడే దెబ్బ కొట్టడం."}, {"id": 342, "ask": "తాదిన తవుడు లేదు", "ans": "వారానికి వక పందిపిల్ల", "full": "తాదిన తవుడు లేదు, వారానికి వక పందిపిల్ల", "mn": "కష్టపడి సంపాదించినది లేదు, ఖర్చు మాత్రం ఉంది."}, {"id": 343, "ask": "తా చెడ్ద", "ans": "కోతి వనమెల్లా చెరిచినది", "full": "తా చెడ్ద కోతి వనమెల్లా చెరిచినది", "mn": "తనే చెడి, చుట్టూ ఉన్నవాళ్లను కూడా పాడు చేయడం."}, {"id": 344, "ask": "అత్తవల్ల దొంగతనమున్ను", "ans": "మగనివల్ల రంకున్ను నేర్చుకొన్నట్టు", "full": "అత్తవల్ల దొంగతనమున్ను, మగనివల్ల రంకున్ను నేర్చుకొన్నట్టు", "mn": "ఇతరుల నుంచి చెడు నేర్చుకోవడం."}, {"id": 345, "ask": "నా శిరికన్నా అక్కశిరి ఘనము", "ans": "అక్కశిరికన్నా నా శిరి ఘనము", "full": "నా శిరికన్నా అక్కశిరి ఘనము, అక్కశిరికన్నా నా శిరి ఘనము", "mn": "తనది గొప్ప, ఇతరులది గొప్ప అని మారుతూ మాట్లాడటం."}, {"id": 346, "ask": "చెట్టు చెడే కాలానకు", "ans": "కుక్క మూతి పిందెలు పుట్టుతున్నవి", "full": "చెట్టు చెడే కాలానకు కుక్క మూతి పిందెలు పుట్టుతున్నవి", "mn": "చెడ్డ కాలంలో తలకిందులైన సంగతులు జరుగుతాయి."}, {"id": 347, "ask": "చెరుకు తీపి", "ans": "అని వేళ్లతో నమలవచ్చునా", "full": "చెరుకు తీపి అని వేళ్లతో నమలవచ్చునా", "mn": "తీయని విషయాన్ని కూడా కష్టపడకుండా పొందాలనుకోవడం."}, {"id": 348, "ask": "అన్నము లేకపోతే వరి", "ans": "అన్నము బట్ట లేకపోతే పట్టుబట్ట", "full": "అన్నము లేకపోతే వరి అన్నము బట్ట లేకపోతే పట్టుబట్ట", "mn": "అన్నం లేకపోతే బియ్యం, బట్ట లేకపోతే పట్టుబట్ట అడగడం; ఆశ తగ్గదు."}, {"id": 349, "ask": "జయము వుండే", "ans": "వరకు భయము లేదు", "full": "జయము వుండే వరకు భయము లేదు", "mn": "గెలుపు ఉన్నంత కాలం భయం ఉండదు."}, {"id": 350, "ask": "పాతముండలందరూ పోగయి", "ans": "కొత్తముండ తాడు తెంపినట్టు", "full": "పాతముండలందరూ పోగయి కొత్తముండ తాడు తెంపినట్టు", "mn": "పాతవాళ్లు పోయాక కొత్తవాళ్లే గొప్ప అనుకోవడం."}, {"id": 351, "ask": "దారిని పొయ్యే", "ans": "వ్యాజ్యము కొని తెచ్చుకొన్నట్టు", "full": "దారిని పొయ్యే వ్యాజ్యము కొని తెచ్చుకొన్నట్టు", "mn": "తనే గొడవ కొనితెచ్చుకోవడం."}, {"id": 352, "ask": "ఊళ్లు యేలే కొమారుడికన్నా", "ans": "వుపాదానమెత్తే పెనిమిటి నయము", "full": "ఊళ్లు యేలే కొమారుడికన్నా వుపాదానమెత్తే పెనిమిటి నయము", "mn": "ఊరు ఏలే కొడుకు కన్నా ఉపాధి ఇచ్చే భర్త మేలు."}, {"id": 353, "ask": "కుక్కను కొట్ట", "ans": "బచ్చెన కొయ్య కావలెనా", "full": "కుక్కను కొట్ట బచ్చెన కొయ్య కావలెనా", "mn": "పనికి తగిన సాధనం అవసరం లేదు; ఏదైనా సరిపోతుంది."}, {"id": 354, "ask": "ఎద్దు యీనెనంటే", "ans": "కొట్టాన కట్టుమన్నట్టు", "full": "ఎద్దు యీనెనంటే, కొట్టాన కట్టుమన్నట్టు", "mn": "ఎద్దు ఈనిందని కొట్టానికి కట్టమనడం; అసంబద్ధం."}, {"id": 355, "ask": "పిండీ ప్రోలూ", "ans": "లేనిదీ పెండ్లి అవునా", "full": "పిండీ ప్రోలూ లేనిదీ పెండ్లి అవునా", "mn": "పిండీ ప్రోలూ లేకుండా పెండ్లి ఎలా అవుతుంది."}, {"id": 356, "ask": "తేలుకు పెత్తనమిస్తే", "ans": "తెల్లవార్లూ అంటపొడిచినదట", "full": "తేలుకు పెత్తనమిస్తే, తెల్లవార్లూ అంటపొడిచినదట", "mn": "అల్పుడికి అధికారం ఇస్తే ఇబ్బంది."}, {"id": 357, "ask": "కాటికి కాళ్లు చాచుకొని", "ans": "తిండికి చెయ్యి చాచేవాడు", "full": "కాటికి కాళ్లు చాచుకొని తిండికి చెయ్యి చాచేవాడు", "mn": "చావుకు కాళ్లు చాచి తినడానికి చెయ్యి చాచేవాడు."}, {"id": 358, "ask": "తింటే కదలలేను", "ans": "తినకపోతే మెదలలేను", "full": "తింటే కదలలేను, తినకపోతే మెదలలేను", "mn": "తిన్నా కదలలేడు, తినకపోతే మెదలలేడు."}, {"id": 359, "ask": "కలిగితే కాళ్లుముయ్య", "ans": "లేకపోతే మోకాళ్లుముయ్య", "full": "కలిగితే కాళ్లుముయ్య, లేకపోతే మోకాళ్లుముయ్య", "mn": "ఉన్నప్పుడు గొప్ప, లేనప్పుడు దీనం."}, {"id": 360, "ask": "చేనిలో పుట్టిన", "ans": "బీడు యెక్కడికి పోను", "full": "చేనిలో పుట్టిన బీడు యెక్కడికి పోను", "mn": "తన చోటు విడిచి పోలేడు; తనది తనదే."}];
+const VOFF={"starts": [0.0, 2.54, 4.83, 7.4, 9.25, 10.98, 13.31, 15.72, 17.73, 20.18, 22.03, 24.84, 26.81, 28.86, 31.27, 34.32, 36.97, 39.54, 41.63, 43.56, 46.25, 48.58, 50.35, 53.36, 56.49, 59.18, 61.87, 63.64, 66.25, 67.66, 69.79, 71.8, 73.49, 75.54, 77.71, 79.4, 81.73, 83.94, 86.95, 89.52, 92.09, 94.34, 96.31, 98.68, 100.85, 103.02, 105.19, 107.12, 109.93, 111.7, 113.75, 116.72, 119.37, 121.54, 124.35, 126.84, 129.61, 132.02, 134.51, 136.44, 139.53, 141.82, 143.55, 145.6, 148.17, 150.46, 152.91, 155.32, 157.29, 159.98, 162.23, 164.16, 166.13, 168.22, 171.07, 173.52, 175.85, 178.58, 180.71, 183.04, 186.41, 188.98, 191.03, 192.88, 195.69, 199.18, 201.07, 203.2, 205.93, 208.82, 211.43, 213.32, 215.21, 217.3, 220.47, 222.12, 224.37, 226.34, 228.63, 230.52, 233.49, 235.9, 238.43, 240.92, 243.21, 245.62, 247.63, 250.4, 252.17, 253.94, 256.03, 258.52, 260.93, 263.7, 265.55, 267.24, 269.77, 271.54, 274.15, 276.64, 278.33, 280.26, 283.03, 285.0, 288.73, 291.42, 293.59, 295.56, 297.97, 300.38, 302.47, 304.76, 306.73, 309.22, 311.55, 313.52, 315.65, 317.9, 320.07, 322.24, 324.49, 326.54, 328.07, 329.96, 333.25, 335.3, 337.95, 339.48, 340.93, 342.98, 344.95, 346.96, 349.05, 351.18, 353.55, 355.64, 357.53, 359.66, 361.63, 363.64, 365.41, 368.3, 370.75, 373.28, 375.49, 378.78, 381.15, 383.16, 385.17, 387.3, 389.59, 391.96, 394.21, 397.3, 399.63, 401.76, 404.25, 406.14, 408.95, 410.56, 413.21, 415.42, 417.63, 419.72, 421.85, 423.86, 426.99, 429.2, 431.73, 433.9, 435.83, 438.64, 441.09, 443.54, 446.23, 449.56, 451.65, 454.86, 457.11, 458.88, 461.33, 464.02, 466.03, 468.16, 470.97, 474.14, 477.15, 479.48, 481.49, 483.46, 487.91, 489.8, 492.77, 495.06, 497.39, 499.56, 502.89, 505.66, 507.87, 509.84, 511.57, 514.54, 517.11, 519.52, 521.49, 523.82, 525.95, 527.92, 530.05, 532.94, 535.19, 537.88, 540.01, 543.02, 544.95, 547.16, 548.81, 551.9, 555.87, 558.68, 560.37, 563.14, 565.39, 567.88, 570.37, 572.18, 574.35, 576.68, 578.41, 580.34, 583.95, 587.32, 589.25, 591.5, 593.59, 595.32, 597.25, 600.06, 601.87, 604.36, 606.97, 609.3, 612.71, 614.6, 616.81, 619.26, 621.43, 624.4, 626.05, 627.9, 629.59, 631.76, 633.57, 636.98, 638.95, 641.44, 643.13, 644.86, 647.07, 649.76, 652.21, 653.94, 656.55, 658.28, 660.73, 663.62, 665.31, 667.72, 670.57, 672.46, 674.87, 676.88, 680.53, 682.78, 685.51, 687.44, 689.85, 693.22, 695.79, 697.6, 701.33, 703.02, 705.43, 707.16, 708.89, 711.18, 713.15, 714.76, 716.49, 718.42, 720.75, 722.72, 724.69, 726.5, 728.39, 730.76, 733.25, 735.78, 738.15, 740.76, 743.01, 745.02, 747.11, 749.08, 751.25, 753.26, 754.83, 756.76, 758.93, 761.22, 763.03, 765.24, 768.49, 770.34, 772.27, 775.24, 777.57, 779.22, 781.63, 784.04, 786.09, 788.1, 790.11, 791.4, 794.85, 798.54, 800.87, 802.8, 805.25, 806.58, 808.71, 810.6, 813.57, 815.22, 817.35, 818.8, 821.29, 823.58, 825.83, 828.0], "durs": [2.64, 2.24, 2.52, 1.8, 1.68, 2.28, 2.36, 1.96, 2.4, 1.8, 2.76, 1.92, 2.0, 2.36, 3.0, 2.6, 2.52, 2.04, 1.88, 2.64, 2.28, 1.72, 2.96, 3.08, 2.64, 2.64, 1.72, 2.56, 1.36, 2.08, 1.96, 1.64, 2.0, 2.12, 1.64, 2.28, 2.16, 2.96, 2.52, 2.52, 2.2, 1.92, 2.32, 2.12, 2.12, 2.12, 1.88, 2.76, 1.72, 2.0, 2.92, 2.6, 2.12, 2.76, 2.44, 2.72, 2.36, 2.44, 1.88, 3.04, 2.24, 1.68, 2.0, 2.52, 2.24, 2.4, 2.36, 1.92, 2.64, 2.2, 1.88, 1.92, 2.04, 2.8, 2.4, 2.28, 2.68, 2.08, 2.28, 3.32, 2.52, 2.0, 1.8, 2.76, 3.44, 1.84, 2.08, 2.68, 2.84, 2.56, 1.84, 1.84, 2.04, 3.12, 1.6, 2.2, 1.92, 2.24, 1.84, 2.92, 2.36, 2.48, 2.44, 2.24, 2.36, 1.96, 2.72, 1.72, 1.72, 2.04, 2.44, 2.36, 2.72, 1.8, 1.64, 2.48, 1.72, 2.56, 2.44, 1.64, 1.88, 2.72, 1.92, 3.68, 2.64, 2.12, 1.92, 2.36, 2.36, 2.04, 2.24, 1.92, 2.44, 2.28, 1.92, 2.08, 2.2, 2.12, 2.12, 2.2, 2.0, 1.48, 1.84, 3.24, 2.0, 2.6, 1.48, 1.4, 2.0, 1.92, 1.96, 2.04, 2.08, 2.32, 2.04, 1.84, 2.08, 1.92, 1.96, 1.72, 2.84, 2.4, 2.48, 2.16, 3.24, 2.32, 1.96, 1.96, 2.08, 2.24, 2.32, 2.2, 3.04, 2.28, 2.08, 2.44, 1.84, 2.76, 1.56, 2.6, 2.16, 2.16, 2.04, 2.08, 1.96, 3.08, 2.16, 2.48, 2.12, 1.88, 2.76, 2.4, 2.4, 2.64, 3.28, 2.04, 3.16, 2.2, 1.72, 2.4, 2.64, 1.96, 2.08, 2.76, 3.12, 2.96, 2.28, 1.96, 1.92, 4.4, 1.84, 2.92, 2.24, 2.28, 2.12, 3.28, 2.72, 2.16, 1.92, 1.68, 2.92, 2.52, 2.36, 1.92, 2.28, 2.08, 1.92, 2.08, 2.84, 2.2, 2.64, 2.08, 2.96, 1.88, 2.16, 1.6, 3.04, 3.92, 2.76, 1.64, 2.72, 2.2, 2.44, 2.44, 1.76, 2.12, 2.28, 1.68, 1.88, 3.56, 3.32, 1.88, 2.2, 2.04, 1.68, 1.88, 2.76, 1.76, 2.44, 2.56, 2.28, 3.36, 1.84, 2.16, 2.4, 2.12, 2.92, 1.6, 1.8, 1.64, 2.12, 1.76, 3.36, 1.92, 2.44, 1.64, 1.68, 2.16, 2.64, 2.4, 1.68, 2.56, 1.68, 2.4, 2.84, 1.64, 2.36, 2.8, 1.84, 2.36, 1.96, 3.6, 2.2, 2.68, 1.88, 2.36, 3.32, 2.52, 1.76, 3.68, 1.64, 2.36, 1.68, 1.68, 2.24, 1.92, 1.56, 1.68, 1.88, 2.28, 1.92, 1.92, 1.76, 1.84, 2.32, 2.44, 2.48, 2.32, 2.56, 2.2, 1.96, 2.04, 1.92, 2.12, 1.96, 1.52, 1.88, 2.12, 2.24, 1.76, 2.16, 3.2, 1.8, 1.88, 2.92, 2.28, 1.6, 2.36, 2.36, 2.0, 1.96, 1.96, 1.24, 3.4, 3.64, 2.28, 1.88, 2.4, 1.28, 2.08, 1.84, 2.92, 1.6, 2.08, 1.4, 2.44, 2.24, 2.2, 2.12, 1.96]};
+</script>
+</body></html>
