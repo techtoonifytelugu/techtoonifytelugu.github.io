@@ -24,6 +24,7 @@ jobs:
           [ "$size" = "3539217" ] || { echo "wrong size"; exit 1; }
           mkdir -p podupu2/voice
           mv sprite.ogg podupu2/voice/sprite.ogg
+          sed -i "s#voice/sprite.mp3#voice/sprite.ogg#g" podupu2/index.html || true
           rm -f all.b64 parts.lst p2v*.dat
           git config user.name github-actions
           git config user.email actions@github.com
