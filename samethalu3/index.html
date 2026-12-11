@@ -52,7 +52,7 @@ function updLeft(){const el=document.getElementById('left'); if(el) el.textConte
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=n=>Math.floor(Math.random()*n);
 
-let S={phase:'idle',r:null,idx:0,t0:0,cd:15,bubble:'',expr:'n',reveal:false,fade:0};
+let S={phase:'idle',r:null,idx:0,t0:0,cd:15,bubble:'',expr:'n',reveal:false,fade:0,guess:-1};
 
 function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function wrap(text,maxW,font){g.font=font;const words=text.split(' ');const lines=[];let cur='';
@@ -487,7 +487,7 @@ function drawBubble(text,fs){
   for(const L of lines){g.fillText(L,W/2,yy);yy+=lh}
   g.restore();
 }
-function drawOptions(opts,ci,pick,revealed){
+function drawOptions(opts,ci,pick,revealed,selected){
   if(!opts) return;
   const cols=[56,552], cw=472, ch=138, rows=[470,616], LET=['A','B','C','D'];
   const tx0=100, tw=cw-tx0-28;
@@ -503,6 +503,7 @@ function drawOptions(opts,ci,pick,revealed){
     let fill='#f7ecd0', ink='#241708', line='#8a6c37', lw=5;
     if(revealed && i===ci){fill='#1d5b3a';ink='#f4ffe9';line='#ffd166';lw=9;}
     else if(revealed && i===pick){fill='#7a2b1c';ink='#ffe9e0';line='#d8583a';lw=7;}
+    else if(!revealed && selected!==undefined && i===selected){fill='#f2d79b';ink='#241708';line='#c9861f';lw=9;}
     g.save();
     g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=20;g.shadowOffsetY=9;
     g.fillStyle=fill;rr(x,y,cw,ch,24);g.fill();
@@ -554,20 +555,20 @@ function frame(ts){
   } else if(S.r){
     if(!S.reveal){
       drawCard(S.r.ask,44,118);
-      drawOptions(S.r.opts,-1,-1,false);
+      drawOptions(S.r.opts,-1,-1,false,S.guess);
       drawRing(Math.max(0,S.cd/15),String(Math.max(0,Math.ceil(S.cd))),W-104,420,38);
       drawBubu(S.expr,0,T);
       drawBubble(S.bubble,40);
     } else {
       drawCard(S.r.ask,44,118);
-      drawOptions(S.r.opts,S.r.ci,S.pick,true);
+      drawOptions(S.r.opts,S.r.ci,S.pick,true,-1);
       g.save();
       g.fillStyle=S.right?'#1d5b3a':'#7a2b1c';
       rr(W/2-300,776,600,70,35);g.fill();
       g.fillStyle='#f2ffe8';g.font='700 34px '+TELA;g.textAlign='center';g.textBaseline='middle';
       g.fillText(S.right?'బుబు కనిపెట్టాడు!':'బుబుకు తట్టలేదు',W/2,812);
       g.restore();
-      drawBubu(S.expr,0,T);
+      drawBubu(S.expr,S.right?Math.sin(T*0.011)*18:0,T);
     }
   }
   drawSub(T);
@@ -575,6 +576,34 @@ function frame(ts){
 }
 requestAnimationFrame(frame);
 function voiceUrl(id){return 'voice/q'+String(id).padStart(3,'0')+'.mp3'}
+let MAP=null, sprB=null, sprC=null;
+(async()=>{try{const r=await fetch('voice/audio_map.json',{cache:'no-store'});if(r.ok)MAP=await r.json();}catch(e){}})();
+function spriteB(){if(!sprB){sprB=new Audio((MAP&&MAP.sprite)||'voice/sprite2.mp3');sprB.preload='auto';}return sprB}
+function spriteC(){if(!sprC){sprC=new Audio((MAP&&MAP.sprite)||'voice/sprite2.mp3');sprC.preload='auto';}return sprC}
+function playAt(a,offs,i){
+  if(!a||!offs||!offs.starts||offs.starts[i]===undefined) return Promise.resolve(false);
+  return new Promise(res=>{
+    let done=false; const fin=v=>{if(!done){done=true;clearTimeout(t);res(v)}};
+    const t=setTimeout(()=>fin(false),11000);
+    const start=()=>{
+      const want=offs.starts[i];
+      try{a.currentTime=want}catch(e){}
+      const p=a.play();
+      if(p&&p.catch) p.catch(()=>fin(false));
+      setTimeout(()=>{try{a.pause()}catch(e){};fin(true)},(offs.durs[i]||2)*1000+140);
+    };
+    if(a.readyState>=2) start();
+    else{a.addEventListener('canplay',start,{once:true});a.addEventListener('error',()=>fin(false),{once:true});try{a.load()}catch(e){}}
+  });
+}
+function playMap(kind,id,useC){
+  if(muted||!MAP||!MAP.offsets) return Promise.resolve(false);
+  const src=MAP[kind]; let idx=null;
+  if(src&&typeof src==='object'){ idx=src[String(id)]; }
+  else if(typeof src==='number' && (kind==='congrat'||kind==='sad')){ idx=src; }
+  if(idx===undefined||idx===null) return Promise.resolve(false);
+  return playAt(useC?spriteC():spriteB(), MAP.offsets, idx);
+}
 let curAudio=null, prefetched={};
 function prefetchVoice(id){
   if(!id||prefetched[id]||!R.some(x=>x.id===id)) return;
@@ -636,7 +665,7 @@ async function nextRiddle(){
     return false;
   }
   const r=pool[rnd(pool.length)];
-  S.r=r; S.idx=r.id-1; S.reveal=false; S.bubble=''; S.expr='t'; S.cd=15; S.phase='ask'; S.right=false; S.pick=-1;
+  S.r=r; S.idx=r.id-1; S.reveal=false; S.bubble=''; S.expr='t'; S.cd=15; S.phase='ask'; S.right=false; S.pick=-1; S.guess=-1;
   seen.add(r.id); saveSeen(); updLeft();
   playVoice(r.id);
   const t0=performance.now();
@@ -649,13 +678,19 @@ async function nextRiddle(){
   const right=Math.random()<0.34;
   S.right=right;
   const wrongs=[0,1,2,3].filter(i=>i!==r.ci);
-  S.pick=right?r.ci:wrongs[rnd(3)];
+  S.guess=right?r.ci:wrongs[rnd(3)];
+  S.pick=S.guess;
   const LET=['A','B','C','D'];
   S.bubble='నా ఊహ: '+LET[S.pick]+') '+r.opts[S.pick];
   S.expr='n';
-  await sleep(2600);
+  playMap('opts',r.id,false);
+  const g0=performance.now();
+  while(performance.now()-g0<9000 && running){ await sleep(90); }
+  if(!running) return false;
   S.bubble=''; S.reveal=true; S.expr=right?'h':'s';
-  await sleep(4600);
+  playMap('expl',r.id,false);
+  setTimeout(()=>{ if(running) playMap(right?'congrat':'sad',r.id,true); },2600);
+  await sleep(6200);
   return true;
 }
 async function run(){
