@@ -587,10 +587,19 @@ function playAt(a,offs,i){
     const t=setTimeout(()=>fin(false),11000);
     const start=()=>{
       const want=offs.starts[i];
+      let begun=false;
+      const begin=()=>{
+        if(begun) return; begun=true;
+        const p=a.play();
+        if(p&&p.catch) p.catch(()=>fin(false));
+        setTimeout(()=>{try{a.pause()}catch(e){};fin(true)},(offs.durs[i]||2)*1000+140);
+      };
+      let sought=false;
+      const onSeeked=()=>{ if(sought) return; sought=true; if(a.readyState>=2) begin(); else begin(); };
+      a.addEventListener('seeked',onSeeked,{once:true});
       try{a.currentTime=want}catch(e){}
-      const p=a.play();
-      if(p&&p.catch) p.catch(()=>fin(false));
-      setTimeout(()=>{try{a.pause()}catch(e){};fin(true)},(offs.durs[i]||2)*1000+140);
+      if(a.readyState>=2 && Math.abs(a.currentTime-want)<0.35){ onSeeked(); }
+      setTimeout(()=>{ if(!sought){ sought=true; begin(); } },1500);
     };
     if(a.readyState>=2) start();
     else{a.addEventListener('canplay',start,{once:true});a.addEventListener('error',()=>fin(false),{once:true});try{a.load()}catch(e){}}
