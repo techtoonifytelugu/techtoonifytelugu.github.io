@@ -1,0 +1,32 @@
+name: pub-samethalu4
+on:
+  push:
+    paths:
+      - 's4vo*.dat'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode sprite2
+        run: |
+          set -e
+          ls s4vo[0-9][0-9].dat 2>/dev/null | sort > parts.lst || true
+          n=$(wc -l < parts.lst)
+          echo "have $n parts"
+          [ "$n" = "22" ] || { echo "waiting for 22 parts"; exit 0; }
+          for f in $(cat parts.lst); do cat "$f"; done > all.b64
+          base64 -d all.b64 > sprite2.ogg
+          size=$(stat -c%s sprite2.ogg)
+          echo "sprite2 bytes $size"
+          [ "$size" = "4022994" ] || { echo "wrong size"; exit 1; }
+          mkdir -p samethalu3/voice
+          mv sprite2.ogg samethalu3/voice/sprite2.ogg
+          rm -f all.b64 parts.lst s4vo*.dat s3vo*.dat
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A samethalu3 s4vo*.dat s3vo*.dat 2>/dev/null || git add -A samethalu3
+          git commit -m "Publish samethalu3 full voice sprite" || exit 0
+          git push
