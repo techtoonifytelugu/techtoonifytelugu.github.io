@@ -1,0 +1,33 @@
+name: pub-podupu2
+on:
+  push:
+    paths:
+      - 'p2v*.dat'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode podupu2 sprite
+        run: |
+          set -e
+          ls p2v[0-9][0-9].dat 2>/dev/null | sort > parts.lst || true
+          n=$(wc -l < parts.lst)
+          echo "have $n parts"
+          [ "$n" = "20" ] || { echo "waiting for 20 parts"; exit 0; }
+          for f in $(cat parts.lst); do cat "$f"; done > all.b64
+          base64 -d all.b64 > sprite.ogg
+          size=$(stat -c%s sprite.ogg)
+          echo "sprite bytes $size"
+          [ "$size" = "3539217" ] || { echo "wrong size"; exit 1; }
+          mkdir -p podupu2/voice
+          mv sprite.ogg podupu2/voice/sprite.ogg
+          sed -i "s#voice/sprite.mp3#voice/sprite.ogg#g" podupu2/index.html || true
+          rm -f all.b64 parts.lst p2v*.dat
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A podupu2 p2v*.dat 2>/dev/null || git add -A podupu2
+          git commit -m "Publish podupu2 voice sprite" || exit 0
+          git push
