@@ -1,0 +1,45 @@
+name: pub-live4-v6
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'vo15a-*.dat'
+      - 'vo15b-*.dat'
+      - 'vo15c-*.dat'
+      - 'index-*.dat'
+      - '.github/workflows/pub-live4-v6.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check part counts
+        run: |
+          a=$(ls vo15a-*.dat 2>/dev/null | wc -l)
+          b=$(ls vo15b-*.dat 2>/dev/null | wc -l)
+          c=$(ls vo15c-*.dat 2>/dev/null | wc -l)
+          i=$(ls index-*.dat 2>/dev/null | wc -l)
+          echo "a=$a b=$b c=$c index=$i"
+          if [ "$a" -ne 12 ] || [ "$b" -ne 12 ] || [ "$c" -ne 12 ] || [ "$i" -ne 3 ]; then echo "wrong part count"; exit 1; fi
+      - name: Decode
+        run: |
+          mkdir -p live4
+          for g in vo15a vo15b vo15c; do
+            cat $(ls ${g}-*.dat | sort) | base64 -d > live4/v6-${g}.bin
+            sz=$(stat -c%s live4/v6-${g}.bin)
+            echo "live4/v6-${g}.bin $sz"
+            if [ "$sz" -ne 2051914 ]; then echo "bad size for $g"; exit 1; fi
+          done
+          cat $(ls index-*.dat | sort) | base64 -d > live4/index-v6.html
+          sz=$(stat -c%s live4/index-v6.html)
+          echo "live4/index-v6.html $sz"
+          if [ "$sz" -ne 381882 ]; then echo "bad index size"; exit 1; fi
+      - name: Cleanup and commit
+        run: |
+          rm -f vo15a-*.dat vo15b-*.dat vo15c-*.dat index-*.dat
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "live4: v6 voice parts and index-v6.html" && git push; fi
