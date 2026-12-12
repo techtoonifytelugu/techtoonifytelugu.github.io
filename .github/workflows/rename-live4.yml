@@ -1,0 +1,29 @@
+name: rename-live4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rename-live4.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy mangled names back to real names
+        run: |
+          cd live4
+          for f in *; do
+            if [[ "$f" =~ ^[0-9]+-(.+)$ ]]; then
+              t="${BASH_REMATCH[1]}"
+              if [ ! -e "$t" ]; then cp "$f" "$t"; echo "copy $f -> $t"; fi
+            fi
+          done
+          ls -la | head -60
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A live4
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "live4: restore asset names" && git push; fi
