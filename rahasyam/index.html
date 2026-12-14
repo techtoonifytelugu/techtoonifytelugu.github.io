@@ -155,14 +155,24 @@ function bub(t,ms){ const b=$('bub'); b.textContent=t; b.classList.add('show'); 
 
 function pool(){ return Q.filter(q=>!SEEN.has(q.id)); }
 
+let BANK_OK=false;
 async function loadBank(){
-  try{
-    const r=await fetch('bank.json?t='+Date.now(),{cache:'no-store'});
-    Q=await r.json();
-  }catch(e){ Q=[]; }
-  $('qn').textContent=Q.length;
-  return Q.length;
+  const waits=[0,600,1500,3000,5000];
+  for(let i=0;i<waits.length;i++){
+    if(waits[i]) await new Promise(r=>setTimeout(r,waits[i]));
+    try{
+      const r=await fetch('bank.json?t='+Date.now(),{cache:'no-store'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const d=await r.json();
+      if(!Array.isArray(d)||!d.length) throw new Error('empty bank');
+      Q=d; BANK_OK=true; $('qn').textContent=Q.length;
+      return Q.length;
+    }catch(e){}
+  }
+  Q=[]; BANK_OK=false; $('qn').textContent='0';
+  return 0;
 }
+window.__loadBank=loadBank;
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
@@ -230,6 +240,7 @@ function endGame(){
 }
 
 $('go').onclick=async()=>{
+  if(!BANK_OK){ location.reload(); return; }
   try{ ac(); if(AC && AC.state!=='running') await AC.resume(); }catch(e){}
   $('start').style.display='none';
   document.body.classList.remove('pre');
@@ -244,9 +255,14 @@ setBg(0);
 (async()=>{
   const n=await loadBank();
   $('go').disabled=false;
-  $('go').textContent='▶ START';
-  if(!n){ $('ask').textContent='bank.json load avvaledu'; }
-  if(/auto=1/.test(location.search) && n){ $('go').click(); }
+  if(n){
+    $('go').textContent='▶ START';
+    if(/auto=1/.test(location.search)) $('go').click();
+  }else{
+    $('go').textContent='↻ RELOAD';
+    const h=document.querySelector('#start .hint');
+    if(h) h.textContent='ప్రశ్నలు లోడ్ కాలేదు — రీలోడ్ చేయండి';
+  }
 })();
 </script>
 </body></html>
