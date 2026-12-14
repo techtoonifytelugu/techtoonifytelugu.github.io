@@ -8474,5 +8474,4607 @@
   ],
   "a": 0,
   "note": "నీడ."
+ },
+ {
+  "id": 327,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో పాశుపతి ఎవరిని చంపాలని చూస్తాడు?",
+  "en": "Whom does Pasupathi target in Arundhati?",
+  "opts": [
+   [
+    "రాజ కుటుంబాన్ని",
+    "The royal family"
+   ],
+   [
+    "గ్రామాన్ని",
+    "The village"
+   ],
+   [
+    "సైన్యాన్ని",
+    "The army"
+   ],
+   [
+    "వ్యాపారులను",
+    "Traders"
+   ]
+  ],
+  "a": 0,
+  "note": "రాజ వంశాన్ని."
+ },
+ {
+  "id": 328,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమదొంగ’ సినిమాలో యముడు రాజాను ఏమి చేయాలని అనుకుంటాడు?",
+  "en": "What does Yama plan for Raja in Yamadonga?",
+  "opts": [
+   [
+    "శిక్షించాలని",
+    "To punish him"
+   ],
+   [
+    "పంపాలని",
+    "To send him back"
+   ],
+   [
+    "క్షమించాలని",
+    "To forgive him"
+   ],
+   [
+    "పంపించేయాలని",
+    "To exile him"
+   ]
+  ],
+  "a": 0,
+  "note": "శిక్షించాలని."
+ },
+ {
+  "id": 329,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో ద్వీపం ఎలా చేరుకుంటారు?",
+  "en": "How is the island reached in Bhairava Dweepam?",
+  "opts": [
+   [
+    "సముద్రం దాటి",
+    "Across the sea"
+   ],
+   [
+    "ఆకాశ మార్గంలో",
+    "Through the sky"
+   ],
+   [
+    "భూగర్భ మార్గంలో",
+    "Underground"
+   ],
+   [
+    "అడవి గుండా",
+    "Through a forest"
+   ]
+  ],
+  "a": 0,
+  "note": "సముద్రం దాటి."
+ },
+ {
+  "id": 330,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘పాతాళ భైరవి’ సినిమాలో మాయా దీపం ఏమి చేస్తుంది?",
+  "en": "What does the magic lamp do in Pathala Bhairavi?",
+  "opts": [
+   [
+    "కోరికలు తీరుస్తుంది",
+    "Grants wishes"
+   ],
+   [
+    "వెలుగు ఇస్తుంది",
+    "Gives light"
+   ],
+   [
+    "భయపెడుతుంది",
+    "Frightens"
+   ],
+   [
+    "దారి చూపుతుంది",
+    "Shows the way"
+   ]
+  ],
+  "a": 0,
+  "note": "కోరికలు తీర్చే దీపం."
+ },
+ {
+  "id": 331,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘మాయాబజార్’ సినిమాలో హాస్యానికి ప్రసిద్ధమైన సన్నివేశం ఎవరిది?",
+  "en": "Which character carries the famous comic scene in Mayabazar?",
+  "opts": [
+   [
+    "గటోత్కచుడు",
+    "Ghatotkacha"
+   ],
+   [
+    "శశిరేఖ",
+    "Sasirekha"
+   ],
+   [
+    "బలరాముడు",
+    "Balarama"
+   ],
+   [
+    "దుర్యోధనుడు",
+    "Duryodhana"
+   ]
+  ],
+  "a": 0,
+  "note": "గటోత్కచుడి మాయలు."
+ },
+ {
+  "id": 332,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అమ్మోరు’ సినిమాలో అమ్మవారి అవతారం ఏమి చూపిస్తుంది?",
+  "en": "What does the goddess's form show in Ammoru?",
+  "opts": [
+   [
+    "శక్తి",
+    "Power"
+   ],
+   [
+    "ధనం",
+    "Wealth"
+   ],
+   [
+    "జ్ఞానం",
+    "Knowledge"
+   ],
+   [
+    "సౌందర్యం",
+    "Beauty"
+   ]
+  ],
+  "a": 0,
+  "note": "శక్తి."
+ },
+ {
+  "id": 333,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అంజి’ సినిమాలో కథానాయకుడు ఏ వస్తువును కాపాడతాడు?",
+  "en": "What object does the hero protect in Anji?",
+  "opts": [
+   [
+    "ఒక పవిత్ర శిల",
+    "A sacred stone"
+   ],
+   [
+    "ఒక కత్తి",
+    "A sword"
+   ],
+   [
+    "ఒక కిరీటం",
+    "A crown"
+   ],
+   [
+    "ఒక పుస్తకం",
+    "A book"
+   ]
+  ],
+  "a": 0,
+  "note": "పవిత్ర శిల."
+ },
+ {
+  "id": 334,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘చంద్రముఖి’ సినిమాలో భయానక శక్తి ఎవరి రూపంలో ఉంటుంది?",
+  "en": "In what form is the haunting force in Chandramukhi?",
+  "opts": [
+   [
+    "ఒక స్త్రీ ఆత్మ",
+    "A woman's spirit"
+   ],
+   [
+    "ఒక రాక్షసుడు",
+    "A demon"
+   ],
+   [
+    "ఒక పాము",
+    "A snake"
+   ],
+   [
+    "ఒక పిశాచి",
+    "A ghoul"
+   ]
+  ],
+  "a": 0,
+  "note": "స్త్రీ ఆత్మ."
+ },
+ {
+  "id": 335,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘కాంచన’ సినిమాలో భూతం ఎవరి శరీరంలోకి వస్తుంది?",
+  "en": "Whose body does the spirit enter in Kanchana?",
+  "opts": [
+   [
+    "కథానాయకుడి",
+    "The hero's"
+   ],
+   [
+    "ఒక డాక్టర్",
+    "A doctor's"
+   ],
+   [
+    "ఒక పోలీసు",
+    "A policeman's"
+   ],
+   [
+    "ఒక గురువు",
+    "A priest's"
+   ]
+  ],
+  "a": 0,
+  "note": "కథానాయకుడి శరీరంలో."
+ },
+ {
+  "id": 336,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘ప్రేమ కథా చిత్రం’ సినిమాలో భయం ఎక్కడి నుంచి మొదలవుతుంది?",
+  "en": "Where does the fear begin in Prema Katha Chitram?",
+  "opts": [
+   [
+    "ఇంట్లో",
+    "In the house"
+   ],
+   [
+    "అడవిలో",
+    "In the forest"
+   ],
+   [
+    "బడిలో",
+    "At school"
+   ],
+   [
+    "నదిలో",
+    "At the river"
+   ]
+  ],
+  "a": 0,
+  "note": "ఇంట్లో."
+ },
+ {
+  "id": 337,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమలీల’ సినిమాలో అలీకి యమలోకంలో ఎవరు సహాయం చేస్తారు?",
+  "en": "Who helps Ali in Yama's world in Yamaleela?",
+  "opts": [
+   [
+    "యముడి సేవకులు",
+    "Yama's attendants"
+   ],
+   [
+    "దేవతలు",
+    "The gods"
+   ],
+   [
+    "రాక్షసులు",
+    "Demons"
+   ],
+   [
+    "మునులు",
+    "Sages"
+   ]
+  ],
+  "a": 0,
+  "note": "యమ లోక సేవకులు."
+ },
+ {
+  "id": 338,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భాగమతి’ సినిమాలో భాగమతి కథ ఏ కాలానికి చెందినది?",
+  "en": "Bhaagamathie's backstory belongs to which period?",
+  "opts": [
+   [
+    "పురాతన రాజ్య కాలం",
+    "An ancient kingdom"
+   ],
+   [
+    "ఆధునిక కాలం",
+    "Modern times"
+   ],
+   [
+    "భవిష్యత్తు",
+    "The future"
+   ],
+   [
+    "స్వాతంత్ర్యానంతరం",
+    "After independence"
+   ]
+  ],
+  "a": 0,
+  "note": "పురాతన రాజ్య కాలం."
+ },
+ {
+  "id": 339,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమగోల’ సినిమాలో యమలోకంలో ఏమి జరుగుతుంది?",
+  "en": "What happens in Yama's world in Yamagola?",
+  "opts": [
+   [
+    "హాస్య సంఘటనలు",
+    "Comic events"
+   ],
+   [
+    "యుద్ధం",
+    "A war"
+   ],
+   [
+    "వివాహం",
+    "A wedding"
+   ],
+   [
+    "పండుగ",
+    "A festival"
+   ]
+  ],
+  "a": 0,
+  "note": "హాస్య సంఘటనలు."
+ },
+ {
+  "id": 340,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో కథానాయకుడిని ఎవరు రక్షిస్తారు?",
+  "en": "Who protects the hero in Bhairava Dweepam?",
+  "opts": [
+   [
+    "ఒక దేవత",
+    "A deity"
+   ],
+   [
+    "ఒక మంత్రగాడు",
+    "A sorcerer"
+   ],
+   [
+    "ఒక రాజు",
+    "A king"
+   ],
+   [
+    "ఒక సైనికుడు",
+    "A soldier"
+   ]
+  ],
+  "a": 0,
+  "note": "దేవత అనుగ్రహం."
+ },
+ {
+  "id": 341,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో భయానక సంగీతం ఎవరు సమకూర్చారు?",
+  "en": "Who composed Arundhati's music?",
+  "opts": [
+   [
+    "మణి శర్మ",
+    "Mani Sharma"
+   ],
+   [
+    "ఎం.ఎం.కీరవాణి",
+    "M.M. Keeravani"
+   ],
+   [
+    "దేవి శ్రీ ప్రసాద్",
+    "Devi Sri Prasad"
+   ],
+   [
+    "తమన్",
+    "Thaman"
+   ]
+  ],
+  "a": 0,
+  "note": "మణి శర్మ."
+ },
+ {
+  "id": 342,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమదొంగ’ సినిమాలో ఎన్టీఆర్ ఏ పాత్రలో నటించాడు?",
+  "en": "What role does Jr NTR play in Yamadonga?",
+  "opts": [
+   [
+    "రాజా",
+    "Raja"
+   ],
+   [
+    "యముడు",
+    "Yama"
+   ],
+   [
+    "చిత్రగుప్తుడు",
+    "Chitragupta"
+   ],
+   [
+    "ఇంద్రుడు",
+    "Indra"
+   ]
+  ],
+  "a": 0,
+  "note": "రాజా."
+ },
+ {
+  "id": 343,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘గ్రామ దేవతకు కోడి బలి’ ఎందుకు ఇస్తారు?",
+  "en": "Why is a rooster offered to a village goddess?",
+  "opts": [
+   [
+    "కోరిక తీర్చమని",
+    "To ask for a wish"
+   ],
+   [
+    "వర్షం కోసం",
+    "For rain"
+   ],
+   [
+    "పంట కోసం",
+    "For crops"
+   ],
+   [
+    "ఆరోగ్యం కోసం",
+    "For health"
+   ]
+  ],
+  "a": 0,
+  "note": "కోరిక నెరవేర్చమని."
+ },
+ {
+  "id": 344,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘మొక్కు’ తీర్చుకోవడం అంటే ఏమిటి?",
+  "en": "What does 'fulfilling a vow' mean?",
+  "opts": [
+   [
+    "దేవుడికి ఇచ్చిన మాట నెరవేర్చడం",
+    "Keeping a promise made to a deity"
+   ],
+   [
+    "కొత్త బట్టలు కొనడం",
+    "Buying new clothes"
+   ],
+   [
+    "పండుగ చేయడం",
+    "Celebrating a festival"
+   ],
+   [
+    "ప్రయాణం చేయడం",
+    "Travelling"
+   ]
+  ],
+  "a": 0,
+  "note": "మొక్కు తీర్చడం."
+ },
+ {
+  "id": 345,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అమ్మవారి గుడిలో కుంకుమ’ ఎందుకు ఇస్తారు?",
+  "en": "Why is kumkum given at a goddess temple?",
+  "opts": [
+   [
+    "శుభ సూచనగా",
+    "As an auspicious sign"
+   ],
+   [
+    "అలంకారంగా",
+    "As decoration"
+   ],
+   [
+    "ఔషధంగా",
+    "As medicine"
+   ],
+   [
+    "ఆహారంగా",
+    "As food"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభ సూచన."
+ },
+ {
+  "id": 346,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘పసుపు’ హిందూ ఆచారాల్లో ఏమి సూచిస్తుంది?",
+  "en": "What does turmeric signify in Hindu custom?",
+  "opts": [
+   [
+    "శుభం, సౌభాగ్యం",
+    "Auspiciousness and well-being"
+   ],
+   [
+    "శోకం",
+    "Grief"
+   ],
+   [
+    "భయం",
+    "Fear"
+   ],
+   [
+    "కోపం",
+    "Anger"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభం."
+ },
+ {
+  "id": 347,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తలంబ్రాలు’ ఏ ఆచారంలో వేస్తారు?",
+  "en": "In which ceremony is talambralu poured?",
+  "opts": [
+   [
+    "వివాహం",
+    "A wedding"
+   ],
+   [
+    "పుట్టినరోజు",
+    "A birthday"
+   ],
+   [
+    "గృహప్రవేశం",
+    "Housewarming"
+   ],
+   [
+    "ఉపనయనం",
+    "Upanayanam"
+   ]
+  ],
+  "a": 0,
+  "note": "వివాహం."
+ },
+ {
+  "id": 348,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘గృహప్రవేశం’ ఎప్పుడు చేస్తారు?",
+  "en": "When is grihapravesham performed?",
+  "opts": [
+   [
+    "కొత్త ఇంటికి మారేటప్పుడు",
+    "When moving into a new house"
+   ],
+   [
+    "పంట కాలంలో",
+    "At harvest"
+   ],
+   [
+    "ప్రయాణానికి ముందు",
+    "Before travel"
+   ],
+   [
+    "పరీక్షలకు ముందు",
+    "Before exams"
+   ]
+  ],
+  "a": 0,
+  "note": "కొత్త ఇంటికి మారేటప్పుడు."
+ },
+ {
+  "id": 349,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ఉపనయనం’ ఎవరికి చేస్తారు?",
+  "en": "Who undergoes upanayanam?",
+  "opts": [
+   [
+    "బాలురకు",
+    "Boys"
+   ],
+   [
+    "బాలికలకు",
+    "Girls"
+   ],
+   [
+    "అందరికీ",
+    "Everyone"
+   ],
+   [
+    "పెద్దలకు",
+    "Elders"
+   ]
+  ],
+  "a": 0,
+  "note": "సాంప్రదాయంగా బాలురకు."
+ },
+ {
+  "id": 350,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘శోభనం’ అంటే ఏమిటి?",
+  "en": "What is 'shobhanam' in Telugu custom?",
+  "opts": [
+   [
+    "శుభ కార్యం",
+    "An auspicious ceremony"
+   ],
+   [
+    "శోక కార్యం",
+    "A mourning rite"
+   ],
+   [
+    "ప్రయాణం",
+    "A journey"
+   ],
+   [
+    "పండుగ",
+    "A festival"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభ కార్యం."
+ },
+ {
+  "id": 351,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘దానం’ ఏమి ఇవ్వడం?",
+  "en": "What is 'danam'?",
+  "opts": [
+   [
+    "ఇతరులకు ఇవ్వడం",
+    "Giving to others"
+   ],
+   [
+    "తీసుకోవడం",
+    "Taking"
+   ],
+   [
+    "దాచడం",
+    "Hiding"
+   ],
+   [
+    "అమ్మడం",
+    "Selling"
+   ]
+  ],
+  "a": 0,
+  "note": "దానం చేయడం."
+ },
+ {
+  "id": 352,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘వ్రతం’ అంటే ఏమిటి?",
+  "en": "What is a vratam?",
+  "opts": [
+   [
+    "నియమంతో పూజ చేయడం",
+    "Worship with a vow"
+   ],
+   [
+    "ప్రయాణం",
+    "A journey"
+   ],
+   [
+    "విందు",
+    "A feast"
+   ],
+   [
+    "ఆట",
+    "A game"
+   ]
+  ],
+  "a": 0,
+  "note": "నియమ పూజ."
+ },
+ {
+  "id": 353,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ప్రాయశ్చిత్తం’ ఎందుకు చేస్తారు?",
+  "en": "Why is prayaschitta performed?",
+  "opts": [
+   [
+    "తప్పు సరిచేసుకోవడానికి",
+    "To atone for a mistake"
+   ],
+   [
+    "పండుగ కోసం",
+    "For a festival"
+   ],
+   [
+    "వర్షం కోసం",
+    "For rain"
+   ],
+   [
+    "పంట కోసం",
+    "For crops"
+   ]
+  ],
+  "a": 0,
+  "note": "పాప పరిహారం."
+ },
+ {
+  "id": 354,
+  "k": "రహస్యం",
+  "ask": "కన్ను లేకుండా ఏడుస్తుంది, నోరు లేకుండా పాడుతుంది. అది ఏమిటి?",
+  "en": "It weeps without eyes and sings without a mouth. What is it?",
+  "opts": [
+   [
+    "గాలి",
+    "The wind"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "మబ్బు",
+    "A cloud"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ]
+  ],
+  "a": 0,
+  "note": "గాలి."
+ },
+ {
+  "id": 355,
+  "k": "రహస్యం",
+  "ask": "తింటే పెరుగుతుంది, తాగితే చనిపోతుంది. అది ఏమిటి?",
+  "en": "Eat it and it grows, drink it and it dies. What is it?",
+  "opts": [
+   [
+    "అగ్ని",
+    "Fire"
+   ],
+   [
+    "మట్టి",
+    "Earth"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ]
+  ],
+  "a": 0,
+  "note": "అగ్ని."
+ },
+ {
+  "id": 356,
+  "k": "రహస్యం",
+  "ask": "ఎంత కాల్చినా బూడిద కాదు. అది ఏమిటి?",
+  "en": "Burn it all you like, it never turns to ash. What is it?",
+  "opts": [
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "కర్ర",
+    "Wood"
+   ],
+   [
+    "బట్ట",
+    "Cloth"
+   ]
+  ],
+  "a": 0,
+  "note": "నీరు."
+ },
+ {
+  "id": 357,
+  "k": "రహస్యం",
+  "ask": "ఎవరూ తినలేని పండు ఏది?",
+  "en": "Which fruit can no one eat?",
+  "opts": [
+   [
+    "పనిపండు",
+    "A task that never finishes"
+   ],
+   [
+    "మామిడి",
+    "Mango"
+   ],
+   [
+    "అరటి",
+    "Banana"
+   ],
+   [
+    "జామ",
+    "Guava"
+   ]
+  ],
+  "a": 0,
+  "note": "‘పని పండు’ అనేది మాట."
+ },
+ {
+  "id": 358,
+  "k": "రహస్యం",
+  "ask": "ఎంత దూరం వెళ్లినా మనల్ని వదలనిది ఏది?",
+  "en": "What never leaves you however far you go?",
+  "opts": [
+   [
+    "నీడ",
+    "Your shadow"
+   ],
+   [
+    "గాలి",
+    "Wind"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "మట్టి",
+    "Earth"
+   ]
+  ],
+  "a": 0,
+  "note": "నీడ."
+ },
+ {
+  "id": 359,
+  "k": "రహస్యం",
+  "ask": "కళ్లు ఉన్నా కనిపించనిది ఏది?",
+  "en": "What has eyes but cannot see?",
+  "opts": [
+   [
+    "బొమ్మ",
+    "A doll"
+   ],
+   [
+    "పిల్లి",
+    "A cat"
+   ],
+   [
+    "గుడ్లగూబ",
+    "An owl"
+   ],
+   [
+    "చేప",
+    "A fish"
+   ]
+  ],
+  "a": 0,
+  "note": "బొమ్మ."
+ },
+ {
+  "id": 360,
+  "k": "రహస్యం",
+  "ask": "నోరు ఉన్నా మాట్లాడనిది ఏది?",
+  "en": "What has a mouth but cannot speak?",
+  "opts": [
+   [
+    "కుండ",
+    "A pot"
+   ],
+   [
+    "పక్షి",
+    "A bird"
+   ],
+   [
+    "మనిషి",
+    "A person"
+   ],
+   [
+    "గుహ",
+    "A cave"
+   ]
+  ],
+  "a": 0,
+  "note": "కుండ."
+ },
+ {
+  "id": 361,
+  "k": "రహస్యం",
+  "ask": "తల ఉన్నా జుట్టు లేనిది ఏది?",
+  "en": "What has a head but no hair?",
+  "opts": [
+   [
+    "మేకు",
+    "A nail"
+   ],
+   [
+    "బొమ్మ",
+    "A doll"
+   ],
+   [
+    "కుండ",
+    "A pot"
+   ],
+   [
+    "పుస్తకం",
+    "A book"
+   ]
+  ],
+  "a": 0,
+  "note": "మేకు."
+ },
+ {
+  "id": 362,
+  "k": "రహస్యం",
+  "ask": "ఎంత నీరు తాగినా దాహం తీరనిది ఏది?",
+  "en": "What never quenches its thirst?",
+  "opts": [
+   [
+    "సముద్రం",
+    "The sea"
+   ],
+   [
+    "నది",
+    "A river"
+   ],
+   [
+    "చెరువు",
+    "A pond"
+   ],
+   [
+    "బావి",
+    "A well"
+   ]
+  ],
+  "a": 0,
+  "note": "సముద్రం."
+ },
+ {
+  "id": 363,
+  "k": "రహస్యం",
+  "ask": "పగలు నిద్రపోయి రాత్రి మేల్కొనేది ఏది?",
+  "en": "What sleeps by day and wakes at night?",
+  "opts": [
+   [
+    "గుడ్లగూబ",
+    "An owl"
+   ],
+   [
+    "కోడి",
+    "A rooster"
+   ],
+   [
+    "పావురం",
+    "A pigeon"
+   ],
+   [
+    "నెమలి",
+    "A peacock"
+   ]
+  ],
+  "a": 0,
+  "note": "గుడ్లగూబ."
+ },
+ {
+  "id": 364,
+  "k": "రహస్యం",
+  "ask": "కాలే కాయలు కాసే చెట్టు ఏది?",
+  "en": "Which tree bears fruit that never ripens?",
+  "opts": [
+   [
+    "కల్పనా చెట్టు",
+    "An imaginary tree"
+   ],
+   [
+    "మామిడి",
+    "Mango"
+   ],
+   [
+    "తేగ",
+    "Palm"
+   ],
+   [
+    "వేప",
+    "Neem"
+   ]
+  ],
+  "a": 0,
+  "note": "కల్పనా వృక్షం."
+ },
+ {
+  "id": 365,
+  "k": "రహస్యం",
+  "ask": "ఎవరికీ కనిపించని రాజ్యం ఏది?",
+  "en": "Which kingdom does no one see?",
+  "opts": [
+   [
+    "కలల రాజ్యం",
+    "The dream kingdom"
+   ],
+   [
+    "పాతాళం",
+    "The netherworld"
+   ],
+   [
+    "స్వర్గం",
+    "Heaven"
+   ],
+   [
+    "అడవి",
+    "The forest"
+   ]
+  ],
+  "a": 0,
+  "note": "కలల లోకం."
+ },
+ {
+  "id": 366,
+  "k": "రహస్యం",
+  "ask": "తాకితే మాయమయ్యేది ఏది?",
+  "en": "What disappears when you touch it?",
+  "opts": [
+   [
+    "నీటి బుడగ",
+    "A bubble"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ],
+   [
+    "మట్టి",
+    "Earth"
+   ]
+  ],
+  "a": 0,
+  "note": "బుడగ."
+ },
+ {
+  "id": 367,
+  "k": "రహస్యం",
+  "ask": "వెలుగులో పుట్టి చీకటిలో చనిపోయేది ఏది?",
+  "en": "What is born in light and dies in darkness?",
+  "opts": [
+   [
+    "నీడ",
+    "A shadow"
+   ],
+   [
+    "పొగ",
+    "Smoke"
+   ],
+   [
+    "అగ్ని",
+    "Fire"
+   ],
+   [
+    "నక్షత్రం",
+    "A star"
+   ]
+  ],
+  "a": 0,
+  "note": "నీడ."
+ },
+ {
+  "id": 368,
+  "k": "రహస్యం",
+  "ask": "ఎంత మాట్లాడినా ఒక్క మాట కూడా వినిపించనిది ఏది?",
+  "en": "What speaks a lot but is never heard?",
+  "opts": [
+   [
+    "ప్రతిధ్వని లేని గది",
+    "A silent room"
+   ],
+   [
+    "మనసు",
+    "The mind"
+   ],
+   [
+    "కల",
+    "A dream"
+   ],
+   [
+    "పుస్తకం",
+    "A book"
+   ]
+  ],
+  "a": 0,
+  "note": "మనసులో మాట."
+ },
+ {
+  "id": 369,
+  "k": "రహస్యం",
+  "ask": "ఒకే కాలు మీద నిలబడేది ఏది?",
+  "en": "What stands on one leg?",
+  "opts": [
+   [
+    "గొడుగు",
+    "An umbrella"
+   ],
+   [
+    "మనిషి",
+    "A person"
+   ],
+   [
+    "కుర్చీ",
+    "A chair"
+   ],
+   [
+    "బల్ల",
+    "A table"
+   ]
+  ],
+  "a": 0,
+  "note": "గొడుగు."
+ },
+ {
+  "id": 370,
+  "k": "రహస్యం",
+  "ask": "రాత్రి వస్తే మాయమయ్యేది ఏది?",
+  "en": "What disappears when night comes?",
+  "opts": [
+   [
+    "సూర్యుడు",
+    "The sun"
+   ],
+   [
+    "నక్షత్రం",
+    "A star"
+   ],
+   [
+    "చంద్రుడు",
+    "The moon"
+   ],
+   [
+    "దీపం",
+    "A lamp"
+   ]
+  ],
+  "a": 0,
+  "note": "సూర్యుడు."
+ },
+ {
+  "id": 371,
+  "k": "రహస్యం",
+  "ask": "ఎంత దాచినా కనిపించేది ఏది?",
+  "en": "What is seen however well it is hidden?",
+  "opts": [
+   [
+    "నిజం",
+    "The truth"
+   ],
+   [
+    "డబ్బు",
+    "Money"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ]
+  ],
+  "a": 0,
+  "note": "నిజం."
+ },
+ {
+  "id": 372,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అపశకునం’ అంటే ఏమిటి?",
+  "en": "What is an apashakunam?",
+  "opts": [
+   [
+    "చెడు సూచన",
+    "A bad omen"
+   ],
+   [
+    "శుభ సూచన",
+    "A good omen"
+   ],
+   [
+    "పండుగ",
+    "A festival"
+   ],
+   [
+    "ప్రార్థన",
+    "A prayer"
+   ]
+  ],
+  "a": 0,
+  "note": "అశుభ సంకేతం."
+ },
+ {
+  "id": 373,
+  "k": "లోక జ్ఞానం",
+  "ask": "ప్రయాణానికి ముందు ఏమి చూస్తారు?",
+  "en": "What is checked before starting a journey in tradition?",
+  "opts": [
+   [
+    "శకునం",
+    "An omen"
+   ],
+   [
+    "రంగు",
+    "A colour"
+   ],
+   [
+    "పాట",
+    "A song"
+   ],
+   [
+    "వస్త్రం",
+    "Clothing"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభ శకునం."
+ },
+ {
+  "id": 374,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ముహూర్తం’ ఎందుకు నిర్ణయిస్తారు?",
+  "en": "Why is a muhurtam fixed?",
+  "opts": [
+   [
+    "శుభ సమయం కోసం",
+    "For an auspicious time"
+   ],
+   [
+    "వర్షం కోసం",
+    "For rain"
+   ],
+   [
+    "పంట కోసం",
+    "For crops"
+   ],
+   [
+    "ప్రయాణం కోసం",
+    "For travel"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభ సమయం."
+ },
+ {
+  "id": 375,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘పంచాంగం’ ఏమి చెబుతుంది?",
+  "en": "What does a panchangam give?",
+  "opts": [
+   [
+    "తిథి, నక్షత్రం",
+    "Tithi and nakshatra"
+   ],
+   [
+    "వాతావరణం",
+    "Weather"
+   ],
+   [
+    "పంట",
+    "Crops"
+   ],
+   [
+    "వార్తలు",
+    "News"
+   ]
+  ],
+  "a": 0,
+  "note": "తిథి, నక్షత్ర, యోగ, కరణ."
+ },
+ {
+  "id": 376,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తిథి’ అంటే ఏమిటి?",
+  "en": "What is a tithi?",
+  "opts": [
+   [
+    "చంద్రుని ఆధారిత రోజు",
+    "A lunar day"
+   ],
+   [
+    "సూర్యుని రోజు",
+    "A solar day"
+   ],
+   [
+    "వారం",
+    "A week"
+   ],
+   [
+    "మాసం",
+    "A month"
+   ]
+  ],
+  "a": 0,
+  "note": "చాంద్రమాన రోజు."
+ },
+ {
+  "id": 377,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘నక్షత్రం’ ఎన్ని ఉన్నాయి?",
+  "en": "How many nakshatras are there?",
+  "opts": [
+   [
+    "ఇరవై ఏడు",
+    "Twenty-seven"
+   ],
+   [
+    "పన్నెండు",
+    "Twelve"
+   ],
+   [
+    "తొమ్మిది",
+    "Nine"
+   ],
+   [
+    "ముప్పై",
+    "Thirty"
+   ]
+  ],
+  "a": 0,
+  "note": "27 నక్షత్రాలు."
+ },
+ {
+  "id": 378,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘రాశులు’ ఎన్ని?",
+  "en": "How many zodiac signs are there?",
+  "opts": [
+   [
+    "పన్నెండు",
+    "Twelve"
+   ],
+   [
+    "ఇరవై ఏడు",
+    "Twenty-seven"
+   ],
+   [
+    "తొమ్మిది",
+    "Nine"
+   ],
+   [
+    "ఏడు",
+    "Seven"
+   ]
+  ],
+  "a": 0,
+  "note": "12 రాశులు."
+ },
+ {
+  "id": 379,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘రాహువు, కేతువు’ ఏమిటి?",
+  "en": "What are Rahu and Ketu?",
+  "opts": [
+   [
+    "ఛాయా గ్రహాలు",
+    "Shadow planets"
+   ],
+   [
+    "నక్షత్రాలు",
+    "Stars"
+   ],
+   [
+    "రాశులు",
+    "Signs"
+   ],
+   [
+    "దేవతలు",
+    "Gods"
+   ]
+  ],
+  "a": 0,
+  "note": "ఛాయా గ్రహాలు."
+ },
+ {
+  "id": 380,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘గోచారం’ అంటే ఏమిటి?",
+  "en": "What is gocharam in astrology?",
+  "opts": [
+   [
+    "గ్రహాల సంచారం",
+    "The movement of planets"
+   ],
+   [
+    "పంట కాలం",
+    "Harvest time"
+   ],
+   [
+    "ప్రయాణం",
+    "Travel"
+   ],
+   [
+    "పూజ",
+    "Worship"
+   ]
+  ],
+  "a": 0,
+  "note": "గ్రహ సంచారం."
+ },
+ {
+  "id": 381,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘జాతకం’ ఏమి చెబుతుంది?",
+  "en": "What does a jatakam record?",
+  "opts": [
+   [
+    "పుట్టిన సమయ వివరాలు",
+    "Birth-time details"
+   ],
+   [
+    "వివాహం",
+    "Marriage"
+   ],
+   [
+    "పంట",
+    "Crops"
+   ],
+   [
+    "ఆరోగ్యం",
+    "Health"
+   ]
+  ],
+  "a": 0,
+  "note": "జనన వివరాలు."
+ },
+ {
+  "id": 382,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘దశ’ అంటే జ్యోతిష్యంలో ఏమిటి?",
+  "en": "What is a dasha in astrology?",
+  "opts": [
+   [
+    "గ్రహ కాలం",
+    "A planetary period"
+   ],
+   [
+    "రోజు",
+    "A day"
+   ],
+   [
+    "వారం",
+    "A week"
+   ],
+   [
+    "సంవత్సరం",
+    "A year"
+   ]
+  ],
+  "a": 0,
+  "note": "గ్రహ ఆధిపత్య కాలం."
+ },
+ {
+  "id": 383,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అష్టమి’ అంటే ఏమిటి?",
+  "en": "What is ashtami?",
+  "opts": [
+   [
+    "ఎనిమిదో తిథి",
+    "The eighth lunar day"
+   ],
+   [
+    "నాలుగో తిథి",
+    "The fourth lunar day"
+   ],
+   [
+    "పదకొండో తిథి",
+    "The eleventh lunar day"
+   ],
+   [
+    "పదిహేనో తిథి",
+    "The fifteenth lunar day"
+   ]
+  ],
+  "a": 0,
+  "note": "ఎనిమిదవ తిథి."
+ },
+ {
+  "id": 384,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అమావాస్య’ తర్వాత వచ్చే తిథి ఏది?",
+  "en": "Which tithi follows amavasya?",
+  "opts": [
+   [
+    "పాడ్యమి",
+    "Padyami"
+   ],
+   [
+    "విదియ",
+    "Vidiya"
+   ],
+   [
+    "తదియ",
+    "Tadiya"
+   ],
+   [
+    "చవితి",
+    "Chavithi"
+   ]
+  ],
+  "a": 0,
+  "note": "పాడ్యమి."
+ },
+ {
+  "id": 385,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘పౌర్ణమి’ ఏమిటి?",
+  "en": "What is pournami?",
+  "opts": [
+   [
+    "పూర్ణ చంద్రుని రోజు",
+    "The full-moon day"
+   ],
+   [
+    "అమావాస్య",
+    "New moon"
+   ],
+   [
+    "అష్టమి",
+    "Eighth day"
+   ],
+   [
+    "నవమి",
+    "Ninth day"
+   ]
+  ],
+  "a": 0,
+  "note": "పూర్ణిమ."
+ },
+ {
+  "id": 386,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘గ్రహణం’ ఎప్పుడు జరుగుతుంది?",
+  "en": "When does an eclipse occur?",
+  "opts": [
+   [
+    "సూర్య, చంద్ర, భూమి వరుసలో వచ్చినప్పుడు",
+    "When sun, moon and earth line up"
+   ],
+   [
+    "వర్షం పడితే",
+    "When it rains"
+   ],
+   [
+    "గాలి వీచితే",
+    "When wind blows"
+   ],
+   [
+    "సముద్రం పొంగితే",
+    "When the sea rises"
+   ]
+  ],
+  "a": 0,
+  "note": "ఖగోళ సరళి."
+ },
+ {
+  "id": 387,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘వేతాళుడు’ ఎక్కడ నివసిస్తాడని కథలు చెబుతాయి?",
+  "en": "Where does a vetala live in the tales?",
+  "opts": [
+   [
+    "శ్మశానంలో",
+    "In a cremation ground"
+   ],
+   [
+    "గుడిలో",
+    "In a temple"
+   ],
+   [
+    "నదిలో",
+    "In a river"
+   ],
+   [
+    "ఇంట్లో",
+    "At home"
+   ]
+  ],
+  "a": 0,
+  "note": "శ్మశానం."
+ },
+ {
+  "id": 388,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘యక్షిణి’ సాధారణంగా ఏ చెట్టుతో ముడిపడి ఉంటుంది?",
+  "en": "Which tree is a yakshini usually linked to?",
+  "opts": [
+   [
+    "మర్రి",
+    "The banyan"
+   ],
+   [
+    "వేప",
+    "Neem"
+   ],
+   [
+    "తేగ",
+    "Palm"
+   ],
+   [
+    "జామ",
+    "Guava"
+   ]
+  ],
+  "a": 0,
+  "note": "మర్రి చెట్టు."
+ },
+ {
+  "id": 389,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘కుల దేవత’ ఎక్కడ ఉంటుంది?",
+  "en": "Where is the kula devata worshipped?",
+  "opts": [
+   [
+    "కుటుంబ గుడిలో",
+    "In the family shrine"
+   ],
+   [
+    "అడవిలో",
+    "In a forest"
+   ],
+   [
+    "నది ఒడ్డున",
+    "At a river"
+   ],
+   [
+    "పొలంలో",
+    "In a field"
+   ]
+  ],
+  "a": 0,
+  "note": "కుటుంబ దేవతా స్థలం."
+ },
+ {
+  "id": 390,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘పోలేరమ్మ’ జాతరలో ఏమి తీసుకెళ్తారు?",
+  "en": "What is carried in a Poleramma jatara?",
+  "opts": [
+   [
+    "పూజా సామగ్రి, బలి",
+    "Offerings and sacrifice"
+   ],
+   [
+    "ఆయుధాలు",
+    "Weapons"
+   ],
+   [
+    "పుస్తకాలు",
+    "Books"
+   ],
+   [
+    "బట్టలు",
+    "Clothes"
+   ]
+  ],
+  "a": 0,
+  "note": "పూజా సామగ్రి."
+ },
+ {
+  "id": 391,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అమ్మవారి ఉత్సవం’లో భక్తులు ఏమి చేస్తారు?",
+  "en": "What do devotees do at a goddess festival?",
+  "opts": [
+   [
+    "మొక్కులు తీర్చుకుంటారు",
+    "Fulfil vows"
+   ],
+   [
+    "ప్రయాణం చేస్తారు",
+    "Travel"
+   ],
+   [
+    "పంట వేస్తారు",
+    "Sow crops"
+   ],
+   [
+    "ఇళ్లు కడతారు",
+    "Build houses"
+   ]
+  ],
+  "a": 0,
+  "note": "మొక్కు తీర్చడం."
+ },
+ {
+  "id": 392,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘భూత ప్రేతాలు’ ఎప్పుడు సంచరిస్తాయని నమ్ముతారు?",
+  "en": "When are ghosts said to roam?",
+  "opts": [
+   [
+    "అర్ధరాత్రి",
+    "Midnight"
+   ],
+   [
+    "ఉదయం",
+    "Morning"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "Noon"
+   ],
+   [
+    "సాయంత్రం",
+    "Dusk"
+   ]
+  ],
+  "a": 0,
+  "note": "అర్ధరాత్రి."
+ },
+ {
+  "id": 393,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘నీడ లేని వ్యక్తి’ కథల్లో ఏమి సూచిస్తుంది?",
+  "en": "What does a person without a shadow signify in tales?",
+  "opts": [
+   [
+    "అతీంద్రియ శక్తి",
+    "A supernatural being"
+   ],
+   [
+    "ధనవంతుడు",
+    "A rich man"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "ముని",
+    "A sage"
+   ]
+  ],
+  "a": 0,
+  "note": "అతీంద్రియత్వం."
+ },
+ {
+  "id": 394,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అద్దంలో కనిపించే ఆత్మ’ కథలు ఎక్కడ జరుగుతాయి?",
+  "en": "Where do mirror-ghost tales usually happen?",
+  "opts": [
+   [
+    "పాత ఇంట్లో",
+    "In an old house"
+   ],
+   [
+    "బడిలో",
+    "At school"
+   ],
+   [
+    "మార్కెట్‌లో",
+    "In a market"
+   ],
+   [
+    "పొలంలో",
+    "In a field"
+   ]
+  ],
+  "a": 0,
+  "note": "పాత భవనంలో."
+ },
+ {
+  "id": 395,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘దెయ్యం పట్టిన ఇల్లు’ జానపదంలో ఏమి చేస్తారు?",
+  "en": "What is done for a haunted house in folk practice?",
+  "opts": [
+   [
+    "పూజ, మంత్రాలు",
+    "Worship and chants"
+   ],
+   [
+    "ఇల్లు అమ్మడం",
+    "Selling it"
+   ],
+   [
+    "కిటికీలు మూయడం",
+    "Closing windows"
+   ],
+   [
+    "కుక్కను పెంచడం",
+    "Keeping a dog"
+   ]
+  ],
+  "a": 0,
+  "note": "శాంతి పూజ."
+ },
+ {
+  "id": 396,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘కాళి’ ఆరాధన ఏ సమయంలో ప్రత్యేకం?",
+  "en": "When is Kali worship especially observed?",
+  "opts": [
+   [
+    "అమావాస్య రాత్రి",
+    "Amavasya night"
+   ],
+   [
+    "పౌర్ణమి",
+    "Full moon"
+   ],
+   [
+    "ఉదయం",
+    "Morning"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "Noon"
+   ]
+  ],
+  "a": 0,
+  "note": "అమావాస్య రాత్రి."
+ },
+ {
+  "id": 397,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘శ్మశాన వాసం’ ఎవరికి సంబంధించినది?",
+  "en": "Whose abode is the cremation ground said to be?",
+  "opts": [
+   [
+    "శివుడు",
+    "Shiva"
+   ],
+   [
+    "విష్ణువు",
+    "Vishnu"
+   ],
+   [
+    "బ్రహ్మ",
+    "Brahma"
+   ],
+   [
+    "ఇంద్రుడు",
+    "Indra"
+   ]
+  ],
+  "a": 0,
+  "note": "శివుడు (భైరవుడు)."
+ },
+ {
+  "id": 398,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘భైరవుడు’ ఎలాంటి దేవుడు?",
+  "en": "What kind of deity is Bhairava?",
+  "opts": [
+   [
+    "భయంకర రూపం",
+    "A fierce form"
+   ],
+   [
+    "శాంత రూపం",
+    "A calm form"
+   ],
+   [
+    "బాల రూపం",
+    "A child form"
+   ],
+   [
+    "స్త్రీ రూపం",
+    "A female form"
+   ]
+  ],
+  "a": 0,
+  "note": "శివుని భైరవ రూపం."
+ },
+ {
+  "id": 399,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘చిరంజీవి’ అంటే ఏమిటి?",
+  "en": "What does chiranjeevi mean?",
+  "opts": [
+   [
+    "చిరకాలం జీవించేవాడు",
+    "One who lives forever"
+   ],
+   [
+    "మహా బలవంతుడు",
+    "A very strong one"
+   ],
+   [
+    "మహా ధనవంతుడు",
+    "A very rich one"
+   ],
+   [
+    "మహా పండితుడు",
+    "A great scholar"
+   ]
+  ],
+  "a": 0,
+  "note": "చిరకాల జీవి."
+ },
+ {
+  "id": 400,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అష్ట సిద్ధులు’ ఎన్ని?",
+  "en": "How many ashta siddhis are there?",
+  "opts": [
+   [
+    "ఎనిమిది",
+    "Eight"
+   ],
+   [
+    "ఏడు",
+    "Seven"
+   ],
+   [
+    "తొమ్మిది",
+    "Nine"
+   ],
+   [
+    "ఐదు",
+    "Five"
+   ]
+  ],
+  "a": 0,
+  "note": "ఎనిమిది సిద్ధులు."
+ },
+ {
+  "id": 401,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘సిద్ధుడు’ ఎలాంటి వ్యక్తి?",
+  "en": "What is a siddha?",
+  "opts": [
+   [
+    "అతీంద్రియ శక్తులు ఉన్నవాడు",
+    "One with supernatural powers"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "వ్యాపారి",
+    "A trader"
+   ],
+   [
+    "సైనికుడు",
+    "A soldier"
+   ]
+  ],
+  "a": 0,
+  "note": "సిద్ధి పొందినవాడు."
+ },
+ {
+  "id": 402,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘మంత్ర సిద్ధి’ ఎలా వస్తుందని నమ్ముతారు?",
+  "en": "How is mantra siddhi believed to come?",
+  "opts": [
+   [
+    "గురు ఉపదేశం, జపం",
+    "Guru's teaching and repetition"
+   ],
+   [
+    "ధనం",
+    "Wealth"
+   ],
+   [
+    "ప్రయాణం",
+    "Travel"
+   ],
+   [
+    "వివాహం",
+    "Marriage"
+   ]
+  ],
+  "a": 0,
+  "note": "గురు ఉపదేశం."
+ },
+ {
+  "id": 403,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తంత్రం’ అంటే ఏమిటి?",
+  "en": "What is tantram?",
+  "opts": [
+   [
+    "మంత్ర, ఆచార విధానం",
+    "A system of mantra and ritual"
+   ],
+   [
+    "ఒక నృత్యం",
+    "A dance"
+   ],
+   [
+    "ఒక పాట",
+    "A song"
+   ],
+   [
+    "ఒక ఆట",
+    "A game"
+   ]
+  ],
+  "a": 0,
+  "note": "తంత్ర శాస్త్రం."
+ },
+ {
+  "id": 404,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘శాపం’ ఎలా తీరుతుందని కథలు చెబుతాయి?",
+  "en": "How is a curse lifted in the stories?",
+  "opts": [
+   [
+    "పరిహారం, పూజతో",
+    "By atonement and worship"
+   ],
+   [
+    "ప్రయాణంతో",
+    "By travel"
+   ],
+   [
+    "ధనంతో",
+    "By wealth"
+   ],
+   [
+    "నిద్రతో",
+    "By sleep"
+   ]
+  ],
+  "a": 0,
+  "note": "పరిహారం."
+ },
+ {
+  "id": 405,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘వరం’ ఇచ్చేవాడు సాధారణంగా ఎవరు?",
+  "en": "Who usually grants a boon in the stories?",
+  "opts": [
+   [
+    "దేవుడు లేదా ముని",
+    "A god or a sage"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "వ్యాపారి",
+    "A trader"
+   ],
+   [
+    "సైనికుడు",
+    "A soldier"
+   ]
+  ],
+  "a": 0,
+  "note": "దేవుడు/ముని."
+ },
+ {
+  "id": 406,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘కామ్య పూజ’ అంటే ఏమిటి?",
+  "en": "What is a kamya puja?",
+  "opts": [
+   [
+    "కోరిక కోసం చేసే పూజ",
+    "Worship for a wish"
+   ],
+   [
+    "ప్రయాణం",
+    "A journey"
+   ],
+   [
+    "పండుగ",
+    "A festival"
+   ],
+   [
+    "విందు",
+    "A feast"
+   ]
+  ],
+  "a": 0,
+  "note": "కోరిక కోసం పూజ."
+ },
+ {
+  "id": 407,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘నిత్య పూజ’ ఎప్పుడు చేస్తారు?",
+  "en": "When is nitya puja done?",
+  "opts": [
+   [
+    "ప్రతిరోజూ",
+    "Every day"
+   ],
+   [
+    "వారానికి ఒకసారి",
+    "Once a week"
+   ],
+   [
+    "నెలకు ఒకసారి",
+    "Once a month"
+   ],
+   [
+    "సంవత్సరానికి ఒకసారి",
+    "Once a year"
+   ]
+  ],
+  "a": 0,
+  "note": "ప్రతిదినం."
+ },
+ {
+  "id": 408,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ఏకాదశి’ ఏమిటి?",
+  "en": "What is Ekadashi?",
+  "opts": [
+   [
+    "పదకొండో తిథి",
+    "The eleventh lunar day"
+   ],
+   [
+    "ఎనిమిదో తిథి",
+    "The eighth lunar day"
+   ],
+   [
+    "పదిహేనో తిథి",
+    "The fifteenth lunar day"
+   ],
+   [
+    "మొదటి తిథి",
+    "The first lunar day"
+   ]
+  ],
+  "a": 0,
+  "note": "ఏకాదశి తిథి."
+ },
+ {
+  "id": 409,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ప్రదోషం’ ఏ సమయం?",
+  "en": "What time is pradosham?",
+  "opts": [
+   [
+    "సాయంత్రం",
+    "Evening"
+   ],
+   [
+    "ఉదయం",
+    "Morning"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "Noon"
+   ],
+   [
+    "అర్ధరాత్రి",
+    "Midnight"
+   ]
+  ],
+  "a": 0,
+  "note": "సాయంత్రం సంధ్య."
+ },
+ {
+  "id": 410,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘శివరాత్రి’ రోజు ఏమి చేస్తారు?",
+  "en": "What is done on Shivaratri?",
+  "opts": [
+   [
+    "ఉపవాసం, జాగారం",
+    "Fasting and night vigil"
+   ],
+   [
+    "ప్రయాణం",
+    "Travel"
+   ],
+   [
+    "విందు",
+    "A feast"
+   ],
+   [
+    "పంట",
+    "Harvest"
+   ]
+  ],
+  "a": 0,
+  "note": "ఉపవాసం, జాగరణ."
+ },
+ {
+  "id": 411,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘వినాయక చవితి’ ఎప్పుడు వస్తుంది?",
+  "en": "When does Vinayaka Chavithi fall?",
+  "opts": [
+   [
+    "భాద్రపద మాసంలో",
+    "In Bhadrapada month"
+   ],
+   [
+    "చైత్రంలో",
+    "In Chaitra"
+   ],
+   [
+    "కార్తీకంలో",
+    "In Karthika"
+   ],
+   [
+    "మాఘంలో",
+    "In Magha"
+   ]
+  ],
+  "a": 0,
+  "note": "భాద్రపద శుద్ధ చవితి."
+ },
+ {
+  "id": 412,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘రంగోలి’ ఎందుకు వేస్తారు?",
+  "en": "Why is rangoli drawn at the entrance?",
+  "opts": [
+   [
+    "శుభానికి, ఆహ్వానానికి",
+    "For auspiciousness and welcome"
+   ],
+   [
+    "వేడి కోసం",
+    "For warmth"
+   ],
+   [
+    "నీడ కోసం",
+    "For shade"
+   ],
+   [
+    "ఆట కోసం",
+    "For play"
+   ]
+  ],
+  "a": 0,
+  "note": "శుభ సంకేతం."
+ },
+ {
+  "id": 413,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘దీపావళి’ రోజు ఏమి తయారు చేస్తారు?",
+  "en": "What is made on Deepavali?",
+  "opts": [
+   [
+    "మిఠాయిలు",
+    "Sweets"
+   ],
+   [
+    "పులిహోర",
+    "Pulihora"
+   ],
+   [
+    "పొంగల్",
+    "Pongal"
+   ],
+   [
+    "లడ్డు మాత్రమే",
+    "Only laddus"
+   ]
+  ],
+  "a": 0,
+  "note": "మిఠాయిలు."
+ },
+ {
+  "id": 414,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ఉగాది పచ్చడి’ ఎన్ని రుచులు కలిపి చేస్తారు?",
+  "en": "How many tastes are combined in Ugadi pachadi?",
+  "opts": [
+   [
+    "ఆరు",
+    "Six"
+   ],
+   [
+    "మూడు",
+    "Three"
+   ],
+   [
+    "నాలుగు",
+    "Four"
+   ],
+   [
+    "ఐదు",
+    "Five"
+   ]
+  ],
+  "a": 0,
+  "note": "షడ్రుచులు."
+ },
+ {
+  "id": 415,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘గొబ్బెమ్మలు’ ఏ పండుగలో పెడతారు?",
+  "en": "In which festival are gobbemma arranged?",
+  "opts": [
+   [
+    "సంక్రాంతి",
+    "Sankranti"
+   ],
+   [
+    "ఉగాది",
+    "Ugadi"
+   ],
+   [
+    "దసరా",
+    "Dasara"
+   ],
+   [
+    "దీపావళి",
+    "Deepavali"
+   ]
+  ],
+  "a": 0,
+  "note": "సంక్రాంతి గొబ్బి."
+ },
+ {
+  "id": 416,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘హరిదాసు’ ఎవరు?",
+  "en": "Who is a haridasu?",
+  "opts": [
+   [
+    "దేవుని కీర్తనలు పాడేవాడు",
+    "One who sings devotional songs"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "వైద్యుడు",
+    "A doctor"
+   ],
+   [
+    "సైనికుడు",
+    "A soldier"
+   ]
+  ],
+  "a": 0,
+  "note": "కీర్తనలు పాడే భక్తుడు."
+ },
+ {
+  "id": 417,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో అరుంధతి ఏ ఊరికి వెళ్తుంది?",
+  "en": "Where does Arundhati go in the film?",
+  "opts": [
+   [
+    "తాతయ్య ఇంటికి",
+    "Her grandfather's house"
+   ],
+   [
+    "స్నేహితురాలి ఇంటికి",
+    "A friend's house"
+   ],
+   [
+    "గుడికి",
+    "A temple"
+   ],
+   [
+    "పరీక్షకు",
+    "An exam"
+   ]
+  ],
+  "a": 0,
+  "note": "పూర్వీకుల ఇంటికి."
+ },
+ {
+  "id": 418,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమదొంగ’ సినిమాలో యమలోకంలో ఎవరు న్యాయం చేస్తారు?",
+  "en": "Who dispenses justice in Yama's world in Yamadonga?",
+  "opts": [
+   [
+    "యముడు",
+    "Yama"
+   ],
+   [
+    "చిత్రగుప్తుడు",
+    "Chitragupta"
+   ],
+   [
+    "ఇంద్రుడు",
+    "Indra"
+   ],
+   [
+    "రాజా",
+    "Raja"
+   ]
+  ],
+  "a": 0,
+  "note": "యముడు."
+ },
+ {
+  "id": 419,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో మాయా శక్తులు ఎవరి చేతుల్లో ఉంటాయి?",
+  "en": "Who wields the magic in Bhairava Dweepam?",
+  "opts": [
+   [
+    "మంత్రగాడు",
+    "The sorcerer"
+   ],
+   [
+    "రాజు",
+    "The king"
+   ],
+   [
+    "కథానాయకుడు",
+    "The hero"
+   ],
+   [
+    "సేనాపతి",
+    "The general"
+   ]
+  ],
+  "a": 0,
+  "note": "మంత్రగాడి చేతుల్లో."
+ },
+ {
+  "id": 420,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘పాతాళ భైరవి’ సినిమాలో కథానాయకుడు ఏ వృత్తి చేస్తాడు?",
+  "en": "What does the hero do in Pathala Bhairavi?",
+  "opts": [
+   [
+    "మంత్రగాడి సహాయకుడు",
+    "He assists a sorcerer"
+   ],
+   [
+    "రాజు",
+    "He is a king"
+   ],
+   [
+    "సైనికుడు",
+    "He is a soldier"
+   ],
+   [
+    "వైద్యుడు",
+    "He is a doctor"
+   ]
+  ],
+  "a": 0,
+  "note": "మంత్రగాడి సహాయకుడు."
+ },
+ {
+  "id": 421,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘మాయాబజార్’ సినిమాలో గటోత్కచుడు ఎవరి కుమారుడు?",
+  "en": "Whose son is Ghatotkacha in Mayabazar?",
+  "opts": [
+   [
+    "భీముడి",
+    "Bhima's"
+   ],
+   [
+    "అర్జునుడి",
+    "Arjuna's"
+   ],
+   [
+    "ధర్మరాజు",
+    "Yudhishthira's"
+   ],
+   [
+    "కృష్ణుడి",
+    "Krishna's"
+   ]
+  ],
+  "a": 0,
+  "note": "భీముడి కుమారుడు."
+ },
+ {
+  "id": 422,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అమ్మోరు’ సినిమాలో అమ్మవారు ఏ రూపంలో ప్రత్యక్షమవుతుంది?",
+  "en": "In what form does the goddess appear in Ammoru?",
+  "opts": [
+   [
+    "అమ్మవారి రూపంలో",
+    "As the goddess herself"
+   ],
+   [
+    "పాము రూపంలో",
+    "As a snake"
+   ],
+   [
+    "పులి రూపంలో",
+    "As a tiger"
+   ],
+   [
+    "ముసలమ్మ రూపంలో",
+    "As an old woman"
+   ]
+  ],
+  "a": 0,
+  "note": "అమ్మవారి రూపం."
+ },
+ {
+  "id": 423,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అంజి’ సినిమాలో అంజి ఏ యుగంలోని మాయను ఎదుర్కొంటాడు?",
+  "en": "What kind of magic does Anji face?",
+  "opts": [
+   [
+    "పురాతన మాయ",
+    "Ancient magic"
+   ],
+   [
+    "ఆధునిక యంత్రం",
+    "Modern machines"
+   ],
+   [
+    "సైనిక శక్తి",
+    "Military power"
+   ],
+   [
+    "వైద్య శక్తి",
+    "Medical power"
+   ]
+  ],
+  "a": 0,
+  "note": "పురాతన మాయ."
+ },
+ {
+  "id": 424,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘చంద్రముఖి’ సినిమాలో భయానక సంఘటనలు ఎక్కడ జరుగుతాయి?",
+  "en": "Where do the eerie events occur in Chandramukhi?",
+  "opts": [
+   [
+    "పాత భవనంలో",
+    "In an old mansion"
+   ],
+   [
+    "అడవిలో",
+    "In a forest"
+   ],
+   [
+    "సముద్రంలో",
+    "At the sea"
+   ],
+   [
+    "బడిలో",
+    "At school"
+   ]
+  ],
+  "a": 0,
+  "note": "పాత భవనం."
+ },
+ {
+  "id": 425,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘కాంచన’ సినిమాలో కథానాయకుడు ఏమి చేస్తాడు?",
+  "en": "What does the hero do in Kanchana?",
+  "opts": [
+   [
+    "భూతాలను ఎదుర్కొంటాడు",
+    "He faces spirits"
+   ],
+   [
+    "రాజు అవుతాడు",
+    "He becomes a king"
+   ],
+   [
+    "పోలీస్ అవుతాడు",
+    "He becomes a policeman"
+   ],
+   [
+    "డాక్టర్ అవుతాడు",
+    "He becomes a doctor"
+   ]
+  ],
+  "a": 0,
+  "note": "భూతాలను ఎదుర్కొంటాడు."
+ },
+ {
+  "id": 426,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘ప్రేమ కథా చిత్రం’ సినిమాలో భయం ఎవరికి కలుగుతుంది?",
+  "en": "Who experiences the fear in Prema Katha Chitram?",
+  "opts": [
+   [
+    "స్నేహితుల బృందానికి",
+    "A group of friends"
+   ],
+   [
+    "ఒక కుటుంబానికి",
+    "A family"
+   ],
+   [
+    "ఒక రాజుకు",
+    "A king"
+   ],
+   [
+    "ఒక సైనికుడికి",
+    "A soldier"
+   ]
+  ],
+  "a": 0,
+  "note": "స్నేహితుల బృందం."
+ },
+ {
+  "id": 427,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమలీల’ సినిమాలో యముడు ఎలాంటి పాత్ర?",
+  "en": "What kind of character is Yama in Yamaleela?",
+  "opts": [
+   [
+    "హాస్య పాత్ర",
+    "A comic character"
+   ],
+   [
+    "భయంకర పాత్ర",
+    "A terrifying one"
+   ],
+   [
+    "విషాద పాత్ర",
+    "A tragic one"
+   ],
+   [
+    "ప్రేమ పాత్ర",
+    "A romantic one"
+   ]
+  ],
+  "a": 0,
+  "note": "హాస్య పాత్ర."
+ },
+ {
+  "id": 428,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భాగమతి’ సినిమాలో భాగమతి ఎవరి ఆత్మ?",
+  "en": "Whose spirit is Bhaagamathie?",
+  "opts": [
+   [
+    "ఒక రాణి ఆత్మ",
+    "A queen's"
+   ],
+   [
+    "ఒక సైనికుడి ఆత్మ",
+    "A soldier's"
+   ],
+   [
+    "ఒక రైతు ఆత్మ",
+    "A farmer's"
+   ],
+   [
+    "ఒక వైద్యుడి ఆత్మ",
+    "A doctor's"
+   ]
+  ],
+  "a": 0,
+  "note": "రాణి ఆత్మ."
+ },
+ {
+  "id": 429,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమగోల’ సినిమాలో యమలోకం ఎలా చూపిస్తారు?",
+  "en": "How is Yama's world portrayed in Yamagola?",
+  "opts": [
+   [
+    "హాస్యంగా",
+    "Comically"
+   ],
+   [
+    "భయంకరంగా",
+    "Terrifyingly"
+   ],
+   [
+    "గంభీరంగా",
+    "Seriously"
+   ],
+   [
+    "విషాదంగా",
+    "Tragically"
+   ]
+  ],
+  "a": 0,
+  "note": "హాస్యంగా."
+ },
+ {
+  "id": 430,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో కథానాయకుడు ఏమి వెతుకుతాడు?",
+  "en": "What does the hero seek in Bhairava Dweepam?",
+  "opts": [
+   [
+    "తన ప్రేమికురాలిని",
+    "His beloved"
+   ],
+   [
+    "నిధిని",
+    "A treasure"
+   ],
+   [
+    "రాజ్యాన్ని",
+    "A kingdom"
+   ],
+   [
+    "కత్తిని",
+    "A sword"
+   ]
+  ],
+  "a": 0,
+  "note": "ప్రేమికురాలిని."
+ },
+ {
+  "id": 431,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో పాశుపతి ఏమి కోరుకుంటాడు?",
+  "en": "What does Pasupathi want in Arundhati?",
+  "opts": [
+   [
+    "అమరత్వం",
+    "Immortality"
+   ],
+   [
+    "ధనం",
+    "Wealth"
+   ],
+   [
+    "రాజ్యం",
+    "A kingdom"
+   ],
+   [
+    "కీర్తి",
+    "Fame"
+   ]
+  ],
+  "a": 0,
+  "note": "అమరత్వం."
+ },
+ {
+  "id": 432,
+  "k": "రహస్యం",
+  "ask": "ఎంత చెప్పినా అర్థం కానిది ఏది?",
+  "en": "What cannot be understood however much it is explained?",
+  "opts": [
+   [
+    "మౌనం",
+    "Silence"
+   ],
+   [
+    "కథ",
+    "A story"
+   ],
+   [
+    "పాట",
+    "A song"
+   ],
+   [
+    "పద్యం",
+    "A verse"
+   ]
+  ],
+  "a": 0,
+  "note": "మౌనం."
+ },
+ {
+  "id": 433,
+  "k": "రహస్యం",
+  "ask": "కనిపించని వస్తువు కానీ అందరూ నమ్ముతారు. అది ఏమిటి?",
+  "en": "What is invisible but everyone believes in?",
+  "opts": [
+   [
+    "గాలి",
+    "Air"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ]
+  ],
+  "a": 0,
+  "note": "గాలి."
+ },
+ {
+  "id": 434,
+  "k": "రహస్యం",
+  "ask": "ఎవరికీ ఇవ్వలేని వస్తువు ఏది?",
+  "en": "What is something no one can give away?",
+  "opts": [
+   [
+    "నీడ",
+    "A shadow"
+   ],
+   [
+    "డబ్బు",
+    "Money"
+   ],
+   [
+    "బట్ట",
+    "Cloth"
+   ],
+   [
+    "అన్నం",
+    "Rice"
+   ]
+  ],
+  "a": 0,
+  "note": "నీడ."
+ },
+ {
+  "id": 435,
+  "k": "రహస్యం",
+  "ask": "తాకకుండా కదిలించగలిగేది ఏది?",
+  "en": "What can be moved without touching it?",
+  "opts": [
+   [
+    "మనసు",
+    "The mind"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "బల్ల",
+    "A table"
+   ],
+   [
+    "గోడ",
+    "A wall"
+   ]
+  ],
+  "a": 0,
+  "note": "మనసు."
+ },
+ {
+  "id": 436,
+  "k": "రహస్యం",
+  "ask": "పగలు తెల్లగా, రాత్రి నల్లగా కనిపించేది ఏది?",
+  "en": "What looks white by day and black by night?",
+  "opts": [
+   [
+    "మబ్బు",
+    "A cloud"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ],
+   [
+    "ఇల్లు",
+    "A house"
+   ],
+   [
+    "బట్ట",
+    "Cloth"
+   ]
+  ],
+  "a": 0,
+  "note": "మబ్బు."
+ },
+ {
+  "id": 437,
+  "k": "రహస్యం",
+  "ask": "ఎప్పుడూ నిండుగా ఉండేది ఏది?",
+  "en": "What is always full?",
+  "opts": [
+   [
+    "ఆకాశం",
+    "The sky"
+   ],
+   [
+    "కుండ",
+    "A pot"
+   ],
+   [
+    "బావి",
+    "A well"
+   ],
+   [
+    "గది",
+    "A room"
+   ]
+  ],
+  "a": 0,
+  "note": "ఆకాశం."
+ },
+ {
+  "id": 438,
+  "k": "రహస్యం",
+  "ask": "పరిగెత్తితే ఆగిపోయేది ఏది?",
+  "en": "What stops when you run?",
+  "opts": [
+   [
+    "కాలం",
+    "Time"
+   ],
+   [
+    "గాలి",
+    "Wind"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ]
+  ],
+  "a": 0,
+  "note": "కాలం."
+ },
+ {
+  "id": 439,
+  "k": "రహస్యం",
+  "ask": "వెలుగు ఇచ్చేది కానీ కళ్లు లేనిది ఏది?",
+  "en": "It gives light but has no eyes. What is it?",
+  "opts": [
+   [
+    "దీపం",
+    "A lamp"
+   ],
+   [
+    "నక్షత్రం",
+    "A star"
+   ],
+   [
+    "చంద్రుడు",
+    "The moon"
+   ],
+   [
+    "సూర్యుడు",
+    "The sun"
+   ]
+  ],
+  "a": 0,
+  "note": "దీపం."
+ },
+ {
+  "id": 440,
+  "k": "రహస్యం",
+  "ask": "నిద్రలో కనిపించే లోకం ఏది?",
+  "en": "Which world appears in sleep?",
+  "opts": [
+   [
+    "కలల లోకం",
+    "The dream world"
+   ],
+   [
+    "పాతాళం",
+    "The netherworld"
+   ],
+   [
+    "స్వర్గం",
+    "Heaven"
+   ],
+   [
+    "అడవి",
+    "The forest"
+   ]
+  ],
+  "a": 0,
+  "note": "కలలు."
+ },
+ {
+  "id": 441,
+  "k": "రహస్యం",
+  "ask": "గాలి లేకుండా కదిలేది ఏది?",
+  "en": "What moves without wind?",
+  "opts": [
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "చెట్టు",
+    "A tree"
+   ],
+   [
+    "రాయి",
+    "A stone"
+   ],
+   [
+    "గోడ",
+    "A wall"
+   ]
+  ],
+  "a": 0,
+  "note": "నీరు."
+ },
+ {
+  "id": 442,
+  "k": "రహస్యం",
+  "ask": "నీడ ఉండని సమయం ఏది?",
+  "en": "When is there no shadow?",
+  "opts": [
+   [
+    "మధ్యాహ్నం",
+    "At noon"
+   ],
+   [
+    "ఉదయం",
+    "Morning"
+   ],
+   [
+    "సాయంత్రం",
+    "Evening"
+   ],
+   [
+    "రాత్రి",
+    "Night"
+   ]
+  ],
+  "a": 0,
+  "note": "సూర్యుడు నేరుగా తలపై ఉన్నప్పుడు."
+ },
+ {
+  "id": 443,
+  "k": "రహస్యం",
+  "ask": "అందరూ పంచుకోగలిగేది కానీ తగ్గనిది ఏది?",
+  "en": "What can everyone share without it shrinking?",
+  "opts": [
+   [
+    "జ్ఞానం",
+    "Knowledge"
+   ],
+   [
+    "అన్నం",
+    "Rice"
+   ],
+   [
+    "డబ్బు",
+    "Money"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ]
+  ],
+  "a": 0,
+  "note": "జ్ఞానం."
+ },
+ {
+  "id": 444,
+  "k": "లోక రహస్యం",
+  "ask": "ప్రపంచంలో ‘భూతాల ఊరు’గా ప్రసిద్ధి చెందిన భారతదేశ స్థలం ఏది?",
+  "en": "Which Indian place is famous as a ghost town?",
+  "opts": [
+   [
+    "భాన్‌గఢ్",
+    "Bhangarh"
+   ],
+   [
+    "జైసల్మేర్",
+    "Jaisalmer"
+   ],
+   [
+    "ఉదయపూర్",
+    "Udaipur"
+   ],
+   [
+    "జోధ్‌పూర్",
+    "Jodhpur"
+   ]
+  ],
+  "a": 0,
+  "note": "భాన్‌గఢ్ కోట — రాజస్థాన్."
+ },
+ {
+  "id": 445,
+  "k": "లోక రహస్యం",
+  "ask": "భాన్‌గఢ్ కోట ఏ రాష్ట్రంలో ఉంది?",
+  "en": "Bhangarh fort is in which state?",
+  "opts": [
+   [
+    "రాజస్థాన్",
+    "Rajasthan"
+   ],
+   [
+    "గుజరాత్",
+    "Gujarat"
+   ],
+   [
+    "మధ్యప్రదేశ్",
+    "Madhya Pradesh"
+   ],
+   [
+    "ఉత్తరప్రదేశ్",
+    "Uttar Pradesh"
+   ]
+  ],
+  "a": 0,
+  "note": "రాజస్థాన్."
+ },
+ {
+  "id": 446,
+  "k": "లోక రహస్యం",
+  "ask": "‘ట్రాన్సిల్వేనియా’ ఏ దేశంలో ఉంది?",
+  "en": "Transylvania is in which country?",
+  "opts": [
+   [
+    "రొమేనియా",
+    "Romania"
+   ],
+   [
+    "హంగేరీ",
+    "Hungary"
+   ],
+   [
+    "బల్గేరియా",
+    "Bulgaria"
+   ],
+   [
+    "పోలండ్",
+    "Poland"
+   ]
+  ],
+  "a": 0,
+  "note": "రొమేనియా."
+ },
+ {
+  "id": 447,
+  "k": "లోక రహస్యం",
+  "ask": "‘డ్రాకులా’ పాత్రను సృష్టించిన రచయిత ఎవరు?",
+  "en": "Who created the character Dracula?",
+  "opts": [
+   [
+    "బ్రామ్ స్టోకర్",
+    "Bram Stoker"
+   ],
+   [
+    "మేరీ షెల్లీ",
+    "Mary Shelley"
+   ],
+   [
+    "ఎడ్గార్ అల్లన్ పో",
+    "Edgar Allan Poe"
+   ],
+   [
+    "జె.ఆర్.ఆర్.టాల్కిన్",
+    "J.R.R. Tolkien"
+   ]
+  ],
+  "a": 0,
+  "note": "బ్రామ్ స్టోకర్."
+ },
+ {
+  "id": 448,
+  "k": "లోక రహస్యం",
+  "ask": "‘ఫ్రాంకెన్‌స్టీన్’ రచయిత ఎవరు?",
+  "en": "Who wrote Frankenstein?",
+  "opts": [
+   [
+    "మేరీ షెల్లీ",
+    "Mary Shelley"
+   ],
+   [
+    "బ్రామ్ స్టోకర్",
+    "Bram Stoker"
+   ],
+   [
+    "చార్లెస్ డికెన్స్",
+    "Charles Dickens"
+   ],
+   [
+    "ఆస్కార్ వైల్డ్",
+    "Oscar Wilde"
+   ]
+  ],
+  "a": 0,
+  "note": "మేరీ షెల్లీ."
+ },
+ {
+  "id": 449,
+  "k": "లోక రహస్యం",
+  "ask": "‘వాంపైర్’ జీవి ఏమి తాగుతుందని కథలు చెబుతాయి?",
+  "en": "What does a vampire drink in the tales?",
+  "opts": [
+   [
+    "రక్తం",
+    "Blood"
+   ],
+   [
+    "నీరు",
+    "Water"
+   ],
+   [
+    "పాలు",
+    "Milk"
+   ],
+   [
+    "తేనె",
+    "Honey"
+   ]
+  ],
+  "a": 0,
+  "note": "రక్తం."
+ },
+ {
+  "id": 450,
+  "k": "లోక రహస్యం",
+  "ask": "‘వేర్‌వుల్ఫ్’ ఎప్పుడు రూపం మారుస్తుందని కథలు చెబుతాయి?",
+  "en": "When does a werewolf change form in the tales?",
+  "opts": [
+   [
+    "పూర్ణ చంద్రుడి రాత్రి",
+    "On a full-moon night"
+   ],
+   [
+    "ఉదయం",
+    "At dawn"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "At noon"
+   ],
+   [
+    "వర్షంలో",
+    "In the rain"
+   ]
+  ],
+  "a": 0,
+  "note": "పూర్ణిమ రాత్రి."
+ },
+ {
+  "id": 451,
+  "k": "లోక రహస్యం",
+  "ask": "‘జాంబీ’ కథలు ఏ దేశం నుంచి ప్రసిద్ధమయ్యాయి?",
+  "en": "Zombie tales became popular from which country's folklore?",
+  "opts": [
+   [
+    "హైతీ",
+    "Haiti"
+   ],
+   [
+    "భారతదేశం",
+    "India"
+   ],
+   [
+    "చైనా",
+    "China"
+   ],
+   [
+    "జపాన్",
+    "Japan"
+   ]
+  ],
+  "a": 0,
+  "note": "హైతీ (కరేబియన్)."
+ },
+ {
+  "id": 452,
+  "k": "లోక రహస్యం",
+  "ask": "‘యురే శాపం’ కథల్లో ఎవరు మారుతారు?",
+  "en": "Who transforms in the 'curse of the wolf' tales?",
+  "opts": [
+   [
+    "మనిషి తోడేలుగా",
+    "A man into a wolf"
+   ],
+   [
+    "పిల్లి",
+    "A cat"
+   ],
+   [
+    "గుర్రం",
+    "A horse"
+   ],
+   [
+    "పక్షి",
+    "A bird"
+   ]
+  ],
+  "a": 0,
+  "note": "మనిషి తోడేలుగా."
+ },
+ {
+  "id": 453,
+  "k": "లోక రహస్యం",
+  "ask": "‘ఎక్సార్సిజం’ అంటే ఏమిటి?",
+  "en": "What is exorcism?",
+  "opts": [
+   [
+    "భూతాన్ని వెళ్లగొట్టే ఆచారం",
+    "A rite to drive out a spirit"
+   ],
+   [
+    "పూజ",
+    "A prayer"
+   ],
+   [
+    "వివాహం",
+    "A wedding"
+   ],
+   [
+    "పండుగ",
+    "A festival"
+   ]
+  ],
+  "a": 0,
+  "note": "భూత నివారణ ఆచారం."
+ },
+ {
+  "id": 454,
+  "k": "లోక రహస్యం",
+  "ask": "‘ఓయిజా బోర్డ్’ ఏమి చేస్తుందని నమ్ముతారు?",
+  "en": "What is an Ouija board believed to do?",
+  "opts": [
+   [
+    "ఆత్మలతో మాట్లాడించడం",
+    "Communicate with spirits"
+   ],
+   [
+    "వర్షం కురిపించడం",
+    "Bring rain"
+   ],
+   [
+    "ధనం ఇవ్వడం",
+    "Give wealth"
+   ],
+   [
+    "కలలు చూపడం",
+    "Show dreams"
+   ]
+  ],
+  "a": 0,
+  "note": "ఆత్మ సంభాషణ."
+ },
+ {
+  "id": 455,
+  "k": "లోక రహస్యం",
+  "ask": "‘పోల్టర్‌గీస్ట్’ అంటే ఏమిటి?",
+  "en": "What is a poltergeist?",
+  "opts": [
+   [
+    "వస్తువులు కదిలించే ఆత్మ",
+    "A spirit that moves objects"
+   ],
+   [
+    "ఒక పక్షి",
+    "A bird"
+   ],
+   [
+    "ఒక గ్రహం",
+    "A planet"
+   ],
+   [
+    "ఒక పండుగ",
+    "A festival"
+   ]
+  ],
+  "a": 0,
+  "note": "శబ్దాలు, కదలికలు చేసే ఆత్మ."
+ },
+ {
+  "id": 456,
+  "k": "లోక రహస్యం",
+  "ask": "‘అప్పరిషన్’ కథల్లో ఆత్మ సాధారణంగా ఎలా కనిపిస్తుంది?",
+  "en": "How does a ghost usually appear in apparition tales?",
+  "opts": [
+   [
+    "తెల్లని రూపంలో",
+    "As a white figure"
+   ],
+   [
+    "నల్లని రూపంలో",
+    "As a black figure"
+   ],
+   [
+    "పక్షి రూపంలో",
+    "As a bird"
+   ],
+   [
+    "పులి రూపంలో",
+    "As a tiger"
+   ]
+  ],
+  "a": 0,
+  "note": "తెల్లని నీడ రూపం."
+ },
+ {
+  "id": 457,
+  "k": "లోక రహస్యం",
+  "ask": "‘మమ్మీ’ కథలు ఏ ప్రాంతానికి చెందినవి?",
+  "en": "Mummy tales belong to which region's lore?",
+  "opts": [
+   [
+    "ఈజిప్ట్",
+    "Egypt"
+   ],
+   [
+    "గ్రీస్",
+    "Greece"
+   ],
+   [
+    "రోమ్",
+    "Rome"
+   ],
+   [
+    "చైనా",
+    "China"
+   ]
+  ],
+  "a": 0,
+  "note": "ఈజిప్ట్."
+ },
+ {
+  "id": 458,
+  "k": "లోక రహస్యం",
+  "ask": "‘పిరమిడ్’ ఎక్కడ ఉన్నాయి?",
+  "en": "Where are the pyramids?",
+  "opts": [
+   [
+    "ఈజిప్ట్",
+    "Egypt"
+   ],
+   [
+    "ఇరాక్",
+    "Iraq"
+   ],
+   [
+    "టర్కీ",
+    "Turkey"
+   ],
+   [
+    "గ్రీస్",
+    "Greece"
+   ]
+  ],
+  "a": 0,
+  "note": "ఈజిప్ట్."
+ },
+ {
+  "id": 459,
+  "k": "లోక రహస్యం",
+  "ask": "‘నెస్సీ’ ఏ సరస్సుకు సంబంధించిన కథ?",
+  "en": "Nessie is a legend of which lake?",
+  "opts": [
+   [
+    "లాక్ నెస్",
+    "Loch Ness"
+   ],
+   [
+    "విక్టోరియా",
+    "Lake Victoria"
+   ],
+   [
+    "బైకల్",
+    "Lake Baikal"
+   ],
+   [
+    "టిటికాకా",
+    "Lake Titicaca"
+   ]
+  ],
+  "a": 0,
+  "note": "లాక్ నెస్ — స్కాట్లాండ్."
+ },
+ {
+  "id": 460,
+  "k": "లోక రహస్యం",
+  "ask": "‘బిగ్‌ఫుట్’ ఏ ప్రాంతపు కథ?",
+  "en": "Bigfoot is a legend of which region?",
+  "opts": [
+   [
+    "ఉత్తర అమెరికా",
+    "North America"
+   ],
+   [
+    "ఆఫ్రికా",
+    "Africa"
+   ],
+   [
+    "ఆస్ట్రేలియా",
+    "Australia"
+   ],
+   [
+    "యూరప్",
+    "Europe"
+   ]
+  ],
+  "a": 0,
+  "note": "ఉత్తర అమెరికా."
+ },
+ {
+  "id": 461,
+  "k": "లోక రహస్యం",
+  "ask": "‘యెటి’ ఏ పర్వత ప్రాంత కథ?",
+  "en": "The yeti belongs to which mountain lore?",
+  "opts": [
+   [
+    "హిమాలయం",
+    "The Himalayas"
+   ],
+   [
+    "ఆల్ప్స్",
+    "The Alps"
+   ],
+   [
+    "ఆండీస్",
+    "The Andes"
+   ],
+   [
+    "రాకీ",
+    "The Rockies"
+   ]
+  ],
+  "a": 0,
+  "note": "హిమాలయాలు."
+ },
+ {
+  "id": 462,
+  "k": "లోక రహస్యం",
+  "ask": "‘చుపకాబ్రా’ కథ ఏ ఖండంలో ప్రసిద్ధం?",
+  "en": "The chupacabra legend is famous on which continent?",
+  "opts": [
+   [
+    "దక్షిణ అమెరికా",
+    "South America"
+   ],
+   [
+    "ఆసియా",
+    "Asia"
+   ],
+   [
+    "యూరప్",
+    "Europe"
+   ],
+   [
+    "ఆఫ్రికా",
+    "Africa"
+   ]
+  ],
+  "a": 0,
+  "note": "లాటిన్ అమెరికా."
+ },
+ {
+  "id": 463,
+  "k": "లోక రహస్యం",
+  "ask": "‘సైరన్’ ఏమిటి?",
+  "en": "What is a siren in legend?",
+  "opts": [
+   [
+    "పాటతో ఆకర్షించే అతీంద్రియ జీవి",
+    "A being that lures with song"
+   ],
+   [
+    "ఒక దేవుడు",
+    "A god"
+   ],
+   [
+    "ఒక పర్వతం",
+    "A mountain"
+   ],
+   [
+    "ఒక నది",
+    "A river"
+   ]
+  ],
+  "a": 0,
+  "note": "పాటతో ఆకర్షించే జీవి."
+ },
+ {
+  "id": 464,
+  "k": "లోక రహస్యం",
+  "ask": "‘మెర్‌మెయిడ్’ ఎలా ఉంటుంది?",
+  "en": "What is a mermaid like?",
+  "opts": [
+   [
+    "సగం మనిషి, సగం చేప",
+    "Half human, half fish"
+   ],
+   [
+    "సగం మనిషి, సగం పక్షి",
+    "Half human, half bird"
+   ],
+   [
+    "పూర్తి చేప",
+    "A full fish"
+   ],
+   [
+    "పూర్తి మనిషి",
+    "A full human"
+   ]
+  ],
+  "a": 0,
+  "note": "మనిషి-చేప రూపం."
+ },
+ {
+  "id": 465,
+  "k": "లోక రహస్యం",
+  "ask": "‘ఫీనిక్స్’ పక్షి ఏమి చేస్తుందని కథలు చెబుతాయి?",
+  "en": "What does the phoenix do in legend?",
+  "opts": [
+   [
+    "బూడిద నుంచి తిరిగి పుడుతుంది",
+    "It rises from its ashes"
+   ],
+   [
+    "వర్షం కురిపిస్తుంది",
+    "It brings rain"
+   ],
+   [
+    "ధనం ఇస్తుంది",
+    "It gives wealth"
+   ],
+   [
+    "కలలు చూపుతుంది",
+    "It shows dreams"
+   ]
+  ],
+  "a": 0,
+  "note": "బూడిద నుంచి పునర్జన్మ."
+ },
+ {
+  "id": 466,
+  "k": "లోక రహస్యం",
+  "ask": "‘యూనికార్న్’ ఎలా ఉంటుంది?",
+  "en": "What is a unicorn?",
+  "opts": [
+   [
+    "ఒక కొమ్ము గుర్రం",
+    "A horse with one horn"
+   ],
+   [
+    "రెండు కొమ్ముల గుర్రం",
+    "A horse with two horns"
+   ],
+   [
+    "ఒక పులి",
+    "A tiger"
+   ],
+   [
+    "ఒక జింక",
+    "A deer"
+   ]
+  ],
+  "a": 0,
+  "note": "ఒక కొమ్ము గుర్రం."
+ },
+ {
+  "id": 467,
+  "k": "లోక రహస్యం",
+  "ask": "‘డ్రాగన్’ కథలు ఎక్కడ ఎక్కువగా ఉన్నాయి?",
+  "en": "Where are dragon tales most common?",
+  "opts": [
+   [
+    "తూర్పు ఆసియా, యూరప్",
+    "East Asia and Europe"
+   ],
+   [
+    "ఆఫ్రికా",
+    "Africa"
+   ],
+   [
+    "దక్షిణ అమెరికా",
+    "South America"
+   ],
+   [
+    "ఆస్ట్రేలియా",
+    "Australia"
+   ]
+  ],
+  "a": 0,
+  "note": "చైనా, యూరప్."
+ },
+ {
+  "id": 468,
+  "k": "లోక రహస్యం",
+  "ask": "‘గార్గోయిల్’ సాధారణంగా ఎక్కడ కనిపిస్తుంది?",
+  "en": "Where is a gargoyle usually seen?",
+  "opts": [
+   [
+    "పాత భవనాల పైన",
+    "On old buildings"
+   ],
+   [
+    "నదిలో",
+    "In a river"
+   ],
+   [
+    "అడవిలో",
+    "In a forest"
+   ],
+   [
+    "పొలంలో",
+    "In a field"
+   ]
+  ],
+  "a": 0,
+  "note": "గోతిక్ భవనాలు."
+ },
+ {
+  "id": 469,
+  "k": "లోక రహస్యం",
+  "ask": "‘హాంటెడ్ కాజిల్’ కథల్లో సాధారణంగా ఏమి ఉంటుంది?",
+  "en": "What is usually in a haunted castle tale?",
+  "opts": [
+   [
+    "మూసిన గది",
+    "A locked room"
+   ],
+   [
+    "ఒక ఉద్యానం",
+    "A garden"
+   ],
+   [
+    "ఒక సరస్సు",
+    "A lake"
+   ],
+   [
+    "ఒక మార్కెట్",
+    "A market"
+   ]
+  ],
+  "a": 0,
+  "note": "మూసిన గది."
+ },
+ {
+  "id": 470,
+  "k": "లోక రహస్యం",
+  "ask": "‘క్రిప్ట్’ అంటే ఏమిటి?",
+  "en": "What is a crypt?",
+  "opts": [
+   [
+    "గుడి కింద గది",
+    "An underground room in a church"
+   ],
+   [
+    "ఒక టవర్",
+    "A tower"
+   ],
+   [
+    "ఒక గోడ",
+    "A wall"
+   ],
+   [
+    "ఒక ద్వారం",
+    "A gate"
+   ]
+  ],
+  "a": 0,
+  "note": "భూగర్భ గది."
+ },
+ {
+  "id": 471,
+  "k": "లోక రహస్యం",
+  "ask": "‘ఆత్మ’ గురించి కథలు ఎక్కువగా ఏ సమయంలో జరుగుతాయి?",
+  "en": "At what time do ghost stories usually take place?",
+  "opts": [
+   [
+    "రాత్రి",
+    "At night"
+   ],
+   [
+    "ఉదయం",
+    "Morning"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "Noon"
+   ],
+   [
+    "సాయంత్రం",
+    "Evening"
+   ]
+  ],
+  "a": 0,
+  "note": "రాత్రి."
+ },
+ {
+  "id": 472,
+  "k": "లోక రహస్యం",
+  "ask": "‘సెకన్స్’ అంటే ఏమిటి?",
+  "en": "What is a séance?",
+  "opts": [
+   [
+    "ఆత్మలను పిలిచే సమావేశం",
+    "A meeting to contact spirits"
+   ],
+   [
+    "ఒక పండుగ",
+    "A festival"
+   ],
+   [
+    "ఒక ఆట",
+    "A game"
+   ],
+   [
+    "ఒక పాట",
+    "A song"
+   ]
+  ],
+  "a": 0,
+  "note": "ఆత్మ సంప్రదింపు సమావేశం."
+ },
+ {
+  "id": 473,
+  "k": "లోక రహస్యం",
+  "ask": "‘టాలిస్మాన్’ ఏమి చేస్తుందని నమ్ముతారు?",
+  "en": "What is a talisman believed to do?",
+  "opts": [
+   [
+    "కాపాడుతుంది",
+    "Protect"
+   ],
+   [
+    "ధనం ఇస్తుంది",
+    "Give wealth"
+   ],
+   [
+    "వర్షం కురిపిస్తుంది",
+    "Bring rain"
+   ],
+   [
+    "నిద్ర పుచ్చుతుంది",
+    "Induce sleep"
+   ]
+  ],
+  "a": 0,
+  "note": "రక్షణ."
+ },
+ {
+  "id": 474,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో భయానక సన్నివేశాలు ఎక్కడ ఎక్కువ?",
+  "en": "Where are Arundhati's scariest scenes set?",
+  "opts": [
+   [
+    "పాత బంగ్లాలో",
+    "In the old mansion"
+   ],
+   [
+    "నగరంలో",
+    "In the city"
+   ],
+   [
+    "బడిలో",
+    "At school"
+   ],
+   [
+    "ఆసుపత్రిలో",
+    "In a hospital"
+   ]
+  ],
+  "a": 0,
+  "note": "పాత బంగ్లా."
+ },
+ {
+  "id": 475,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమదొంగ’ సినిమాలో రాజా ఏమి చేయడానికి యమలోకానికి వెళ్తాడు?",
+  "en": "Why does Raja go to Yama's world in Yamadonga?",
+  "opts": [
+   [
+    "తన ప్రాణం కోసం",
+    "For his life"
+   ],
+   [
+    "ధనం కోసం",
+    "For wealth"
+   ],
+   [
+    "ప్రేమ కోసం",
+    "For love"
+   ],
+   [
+    "కీర్తి కోసం",
+    "For fame"
+   ]
+  ],
+  "a": 0,
+  "note": "ప్రాణం కోసం."
+ },
+ {
+  "id": 476,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో కథానాయకుడికి ఎవరు సహాయం చేస్తారు?",
+  "en": "Who helps the hero in Bhairava Dweepam?",
+  "opts": [
+   [
+    "దేవత",
+    "A deity"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "మంత్రగాడు",
+    "A sorcerer"
+   ],
+   [
+    "సేనాపతి",
+    "A general"
+   ]
+  ],
+  "a": 0,
+  "note": "దేవత అనుగ్రహం."
+ },
+ {
+  "id": 477,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘పాతాళ భైరవి’ సినిమాలో కథ ఎక్కడ జరుగుతుంది?",
+  "en": "Where is Pathala Bhairavi set?",
+  "opts": [
+   [
+    "రాజ్యం, పాతాళం",
+    "A kingdom and the netherworld"
+   ],
+   [
+    "నగరం",
+    "A city"
+   ],
+   [
+    "అడవి",
+    "A forest"
+   ],
+   [
+    "సముద్రం",
+    "The sea"
+   ]
+  ],
+  "a": 0,
+  "note": "రాజ్యం, పాతాళం."
+ },
+ {
+  "id": 478,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘మాయాబజార్’ సినిమాలో శశిరేఖను ఎవరు రక్షిస్తారు?",
+  "en": "Who protects Sasirekha in Mayabazar?",
+  "opts": [
+   [
+    "గటోత్కచుడు",
+    "Ghatotkacha"
+   ],
+   [
+    "అర్జునుడు",
+    "Arjuna"
+   ],
+   [
+    "కృష్ణుడు",
+    "Krishna"
+   ],
+   [
+    "బలరాముడు",
+    "Balarama"
+   ]
+  ],
+  "a": 0,
+  "note": "గటోత్కచుడు."
+ },
+ {
+  "id": 479,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అమ్మోరు’ సినిమాలో భక్తురాలి పేరు ఏమిటి?",
+  "en": "What is the devotee's name in Ammoru?",
+  "opts": [
+   [
+    "బావని",
+    "Bhavani"
+   ],
+   [
+    "లక్ష్మి",
+    "Lakshmi"
+   ],
+   [
+    "సీత",
+    "Sita"
+   ],
+   [
+    "గౌరి",
+    "Gauri"
+   ]
+  ],
+  "a": 0,
+  "note": "బావని."
+ },
+ {
+  "id": 480,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అంజి’ సినిమాలో కథానాయకుడు ఏమి కాపాడాలని ప్రయత్నిస్తాడు?",
+  "en": "What does the hero try to protect in Anji?",
+  "opts": [
+   [
+    "ఒక పవిత్ర శక్తి",
+    "A sacred power"
+   ],
+   [
+    "ఒక నగరం",
+    "A city"
+   ],
+   [
+    "ఒక రాజ్యం",
+    "A kingdom"
+   ],
+   [
+    "ఒక కుటుంబం",
+    "A family"
+   ]
+  ],
+  "a": 0,
+  "note": "పవిత్ర శక్తి."
+ },
+ {
+  "id": 481,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘చంద్రముఖి’ సినిమాలో భయానక శక్తిని ఎవరు ఎదుర్కొంటారు?",
+  "en": "Who confronts the haunting force in Chandramukhi?",
+  "opts": [
+   [
+    "కథానాయకుడు",
+    "The hero"
+   ],
+   [
+    "రాజు",
+    "A king"
+   ],
+   [
+    "సైనికుడు",
+    "A soldier"
+   ],
+   [
+    "వైద్యుడు",
+    "A doctor"
+   ]
+  ],
+  "a": 0,
+  "note": "కథానాయకుడు."
+ },
+ {
+  "id": 482,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘కాంచన’ సినిమాలో భూతం ఎందుకు ప్రతీకారం తీర్చుకుంటుంది?",
+  "en": "Why does the spirit seek revenge in Kanchana?",
+  "opts": [
+   [
+    "అన్యాయం జరిగింది",
+    "Injustice was done"
+   ],
+   [
+    "ధనం కావాలి",
+    "It wants money"
+   ],
+   [
+    "ప్రేమ కావాలి",
+    "It wants love"
+   ],
+   [
+    "కీర్తి కావాలి",
+    "It wants fame"
+   ]
+  ],
+  "a": 0,
+  "note": "అన్యాయానికి ప్రతీకారం."
+ },
+ {
+  "id": 483,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘ప్రేమ కథా చిత్రం’ సినిమాలో భయానక సంఘటనలు ఎప్పుడు జరుగుతాయి?",
+  "en": "When do the eerie events happen in Prema Katha Chitram?",
+  "opts": [
+   [
+    "రాత్రిపూట",
+    "At night"
+   ],
+   [
+    "పగలు",
+    "By day"
+   ],
+   [
+    "ఉదయం",
+    "At dawn"
+   ],
+   [
+    "మధ్యాహ్నం",
+    "At noon"
+   ]
+  ],
+  "a": 0,
+  "note": "రాత్రిపూట."
+ },
+ {
+  "id": 484,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమలీల’ సినిమాలో అలీ ఏమి చేయాలని ప్రయత్నిస్తాడు?",
+  "en": "What does Ali try to do in Yamaleela?",
+  "opts": [
+   [
+    "తిరిగి రావాలని",
+    "Return to life"
+   ],
+   [
+    "రాజు కావాలని",
+    "Become a king"
+   ],
+   [
+    "ధనం సంపాదించాలని",
+    "Earn wealth"
+   ],
+   [
+    "ప్రయాణం చేయాలని",
+    "Travel"
+   ]
+  ],
+  "a": 0,
+  "note": "తిరిగి బతకాలని."
+ },
+ {
+  "id": 485,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భాగమతి’ సినిమాలో భాగమతి ఆత్మ ఎందుకు ప్రతీకారం తీర్చుకుంటుంది?",
+  "en": "Why does Bhaagamathie's spirit take revenge?",
+  "opts": [
+   [
+    "మోసం జరిగింది",
+    "She was betrayed"
+   ],
+   [
+    "ధనం కావాలి",
+    "It wants money"
+   ],
+   [
+    "ప్రేమ కావాలి",
+    "It wants love"
+   ],
+   [
+    "కీర్తి కావాలి",
+    "It wants fame"
+   ]
+  ],
+  "a": 0,
+  "note": "మోసానికి ప్రతీకారం."
+ },
+ {
+  "id": 486,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘యమగోల’ సినిమాలో కథానాయకుడు ఏమి చేస్తాడు?",
+  "en": "What does the hero do in Yamagola?",
+  "opts": [
+   [
+    "యమలోకంలో గొడవ చేస్తాడు",
+    "He creates trouble in Yama's world"
+   ],
+   [
+    "రాజ్యం పాలిస్తాడు",
+    "He rules a kingdom"
+   ],
+   [
+    "ప్రయాణం చేస్తాడు",
+    "He travels"
+   ],
+   [
+    "పండుగ చేస్తాడు",
+    "He celebrates"
+   ]
+  ],
+  "a": 0,
+  "note": "యమలోకంలో గొడవ."
+ },
+ {
+  "id": 487,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘భైరవ ద్వీపం’ సినిమాలో ద్వీపంలో ఏమి ఉంటుంది?",
+  "en": "What is on the island in Bhairava Dweepam?",
+  "opts": [
+   [
+    "మాయా శక్తులు",
+    "Magical forces"
+   ],
+   [
+    "ఒక నగరం",
+    "A city"
+   ],
+   [
+    "ఒక గుడి",
+    "A temple"
+   ],
+   [
+    "ఒక మార్కెట్",
+    "A market"
+   ]
+  ],
+  "a": 0,
+  "note": "మాయా శక్తులు."
+ },
+ {
+  "id": 488,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అరుంధతి’ సినిమాలో పాశుపతి శక్తి ఎక్కడ నుంచి వస్తుంది?",
+  "en": "Where does Pasupathi's power come from in Arundhati?",
+  "opts": [
+   [
+    "ఒక పాత దేవాలయం",
+    "An old temple"
+   ],
+   [
+    "ఒక నది",
+    "A river"
+   ],
+   [
+    "ఒక కోట",
+    "A fort"
+   ],
+   [
+    "ఒక అడవి",
+    "A forest"
+   ]
+  ],
+  "a": 0,
+  "note": "పాత దేవాలయం."
+ },
+ {
+  "id": 489,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తెలుగు’ భాషను ఏ భాషా కుటుంబంలో లెక్కిస్తారు?",
+  "en": "Telugu belongs to which language family?",
+  "opts": [
+   [
+    "ద్రావిడ",
+    "Dravidian"
+   ],
+   [
+    "ఇండో-ఆర్యన్",
+    "Indo-Aryan"
+   ],
+   [
+    "ఆస్ట్రో-ఏషియాటిక్",
+    "Austro-Asiatic"
+   ],
+   [
+    "టిబెటో-బర్మన్",
+    "Tibeto-Burman"
+   ]
+  ],
+  "a": 0,
+  "note": "ద్రావిడ భాషా కుటుంబం."
+ },
+ {
+  "id": 490,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తెలుగు’ లిపిని ఏ లిపి నుంచి అభివృద్ధి చేశారు?",
+  "en": "Telugu script evolved from which script?",
+  "opts": [
+   [
+    "బ్రాహ్మీ",
+    "Brahmi"
+   ],
+   [
+    "దేవనాగరి",
+    "Devanagari"
+   ],
+   [
+    "తమిళ",
+    "Tamil"
+   ],
+   [
+    "గ్రంథ",
+    "Grantha"
+   ]
+  ],
+  "a": 0,
+  "note": "బ్రాహ్మీ లిపి నుంచి."
+ },
+ {
+  "id": 491,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తెలుగు’లో ఎన్ని అచ్చులు ఉన్నాయి?",
+  "en": "How many vowels are there in Telugu?",
+  "opts": [
+   [
+    "పదహారు",
+    "Sixteen"
+   ],
+   [
+    "పది",
+    "Ten"
+   ],
+   [
+    "పన్నెండు",
+    "Twelve"
+   ],
+   [
+    "పద్దెనిమిది",
+    "Eighteen"
+   ]
+  ],
+  "a": 0,
+  "note": "16 అచ్చులు."
+ },
+ {
+  "id": 492,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘తెలుగు’లో ఎన్ని హల్లులు ఉన్నాయి?",
+  "en": "How many consonants are there in Telugu?",
+  "opts": [
+   [
+    "ముప్పై ఎనిమిది",
+    "Thirty-eight"
+   ],
+   [
+    "ముప్పై",
+    "Thirty"
+   ],
+   [
+    "నలభై",
+    "Forty"
+   ],
+   [
+    "ఇరవై ఎనిమిది",
+    "Twenty-eight"
+   ]
+  ],
+  "a": 0,
+  "note": "38 హల్లులు."
+ },
+ {
+  "id": 493,
+  "k": "సినిమా రహస్యం",
+  "ask": "‘మహానటి’ సినిమాలో సావిత్రి భర్త పాత్రలో ఎవరు నటించారు?",
+  "en": "Who plays Savitri's husband in Mahanati?",
+  "opts": [
+   [
+    "దుల్కర్ సల్మాన్",
+    "Dulquer Salmaan"
+   ],
+   [
+    "విజయ్ దేవరకొండ",
+    "Vijay Deverakonda"
+   ],
+   [
+    "నాని",
+    "Nani"
+   ],
+   [
+    "శర్వానంద్",
+    "Sharwanand"
+   ]
+  ],
+  "a": 0,
+  "note": "దుల్కర్ సల్మాన్."
+ },
+ {
+  "id": 494,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘పోతన’ రచించిన గ్రంథం ఏది?",
+  "en": "Which work did Potana write?",
+  "opts": [
+   [
+    "భాగవతం",
+    "Bhagavata"
+   ],
+   [
+    "రామాయణం",
+    "Ramayana"
+   ],
+   [
+    "మహాభారతం",
+    "Mahabharata"
+   ],
+   [
+    "వసుచరిత్ర",
+    "Vasucharitra"
+   ]
+  ],
+  "a": 0,
+  "note": "శ్రీమదాంధ్ర భాగవతం."
+ },
+ {
+  "id": 495,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘శ్రీనాథుడు’ ఏ కవి?",
+  "en": "What kind of poet was Srinatha?",
+  "opts": [
+   [
+    "తెలుగు కవి",
+    "A Telugu poet"
+   ],
+   [
+    "సంస్కృత కవి",
+    "A Sanskrit poet"
+   ],
+   [
+    "తమిళ కవి",
+    "A Tamil poet"
+   ],
+   [
+    "కన్నడ కవి",
+    "A Kannada poet"
+   ]
+  ],
+  "a": 0,
+  "note": "తెలుగు కవి."
+ },
+ {
+  "id": 496,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘వేమన’ శతకం ఎన్ని పద్యాలు?",
+  "en": "How many verses are in Vemana's satakam (as commonly compiled)?",
+  "opts": [
+   [
+    "వందకు పైగా",
+    "Over a hundred"
+   ],
+   [
+    "యాభై",
+    "Fifty"
+   ],
+   [
+    "రెండు వందలు",
+    "Two hundred"
+   ],
+   [
+    "ముప్పై",
+    "Thirty"
+   ]
+  ],
+  "a": 0,
+  "note": "వందల సంఖ్యలో పద్యాలు."
+ },
+ {
+  "id": 497,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘సుమతీ శతకం’ ఎవరు రచించారు?",
+  "en": "Who wrote the Sumati Satakam?",
+  "opts": [
+   [
+    "బద్దెన",
+    "Baddena"
+   ],
+   [
+    "వేమన",
+    "Vemana"
+   ],
+   [
+    "పోతన",
+    "Potana"
+   ],
+   [
+    "శ్రీనాథుడు",
+    "Srinatha"
+   ]
+  ],
+  "a": 0,
+  "note": "బద్దెన."
+ },
+ {
+  "id": 498,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘దాశరథీ శతకం’ ఎవరు రచించారు?",
+  "en": "Who wrote the Dasarathi Satakam?",
+  "opts": [
+   [
+    "రామదాసు",
+    "Ramadasu"
+   ],
+   [
+    "వేమన",
+    "Vemana"
+   ],
+   [
+    "బద్దెన",
+    "Baddena"
+   ],
+   [
+    "కూర్మనాథుడు",
+    "Kurmanathudu"
+   ]
+  ],
+  "a": 0,
+  "note": "కంచెర్ల గోపన్న (రామదాసు)."
+ },
+ {
+  "id": 499,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘అన్నమయ్య’ ఎక్కడి సంకీర్తన కర్త?",
+  "en": "Where was Annamayya from?",
+  "opts": [
+   [
+    "తాళ్లపాక",
+    "Tallapaka"
+   ],
+   [
+    "తిరుపతి",
+    "Tirupati"
+   ],
+   [
+    "కడప",
+    "Kadapa"
+   ],
+   [
+    "రాజమండ్రి",
+    "Rajahmundry"
+   ]
+  ],
+  "a": 0,
+  "note": "తాళ్లపాక."
+ },
+ {
+  "id": 500,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘క్షేత్రయ్య’ పదాలు ఏ రకం?",
+  "en": "What kind of compositions are Kshetrayya's padams?",
+  "opts": [
+   [
+    "భక్తి, శృంగార పదాలు",
+    "Devotional and sringara padams"
+   ],
+   [
+    "పద్యాలు",
+    "Verses"
+   ],
+   [
+    "శతకాలు",
+    "Satakams"
+   ],
+   [
+    "ప్రబంధాలు",
+    "Prabandhas"
+   ]
+  ],
+  "a": 0,
+  "note": "పదాలు."
+ },
+ {
+  "id": 501,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘త్యాగరాజ కీర్తనలు’ ఎవరి కొలువులో పాడతారు?",
+  "en": "Tyagaraja's kritis are sung in whose praise?",
+  "opts": [
+   [
+    "రాముడు",
+    "Rama"
+   ],
+   [
+    "కృష్ణుడు",
+    "Krishna"
+   ],
+   [
+    "శివుడు",
+    "Shiva"
+   ],
+   [
+    "దేవి",
+    "The goddess"
+   ]
+  ],
+  "a": 0,
+  "note": "శ్రీరాముడు."
+ },
+ {
+  "id": 502,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘కూచిపూడి’ నృత్యం ప్రధానంగా ఏ భక్తిని చూపిస్తుంది?",
+  "en": "Kuchipudi dance mainly depicts devotion to whom?",
+  "opts": [
+   [
+    "కృష్ణుడు",
+    "Krishna"
+   ],
+   [
+    "శివుడు",
+    "Shiva"
+   ],
+   [
+    "గణేశుడు",
+    "Ganesha"
+   ],
+   [
+    "హనుమంతుడు",
+    "Hanuman"
+   ]
+  ],
+  "a": 0,
+  "note": "కృష్ణుడు."
+ },
+ {
+  "id": 503,
+  "k": "లోక జ్ఞానం",
+  "ask": "‘భామా కలాపం’ ఎవరి రచన?",
+  "en": "Who wrote Bhama Kalapam?",
+  "opts": [
+   [
+    "సిద్ధేంద్ర యోగి",
+    "Siddhendra Yogi"
+   ],
+   [
+    "క్షేత్రయ్య",
+    "Kshetrayya"
+   ],
+   [
+    "త్యాగరాజు",
+    "Tyagaraja"
+   ],
+   [
+    "అన్నమయ్య",
+    "Annamayya"
+   ]
+  ],
+  "a": 0,
+  "note": "సిద్ధేంద్ర యోగి."
  }
 ]
