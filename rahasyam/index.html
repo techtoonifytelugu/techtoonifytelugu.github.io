@@ -46,10 +46,19 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #ring{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(6,12,16,.92),rgba(6,12,16,.55));border:3px solid rgba(143,227,214,.35);box-shadow:0 0 50px rgba(80,200,190,.25),inset 0 0 40px rgba(0,0,0,.7)}
 #tnum{font-family:'Cinzel',serif;font-size:74px;font-weight:700;color:#fff3d6;text-shadow:0 0 26px rgba(255,210,122,.55)}
 #ring.hot{border-color:#ff9a7a;box-shadow:0 0 60px rgba(255,120,90,.5)}
-#host{position:absolute;left:40px;bottom:190px;width:300px;height:300px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
-#bub{position:absolute;left:250px;bottom:360px;max-width:560px;z-index:9;background:rgba(250,248,240,.96);color:#14181c;border-radius:26px;padding:18px 24px;font-size:28px;font-weight:700;line-height:1.3;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+#host{position:absolute;left:30px;bottom:140px;width:250px;height:250px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
+#bub{position:absolute;left:270px;bottom:170px;max-width:700px;z-index:9;background:rgba(22,24,28,.93);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:14px 24px 16px;font-size:27px;font-weight:700;line-height:1.3;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+#bub .nm{display:block;font-size:18px;letter-spacing:1px;color:#ffd77a;font-weight:800;margin-bottom:5px}
+.bbtag{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#ffd77a;color:#20160a;font-size:19px;font-weight:800;padding:5px 14px;border-radius:999px}
 #bub.show{opacity:1;transform:translateY(0)}
-#bub:after{content:"";position:absolute;left:-16px;bottom:26px;border:14px solid transparent;border-right-color:rgba(250,248,240,.96)}
+#bub:after{content:"";position:absolute;left:-15px;bottom:26px;border:14px solid transparent;border-right-color:rgba(22,24,28,.93)}
+#expwrap{position:absolute;left:370px;right:64px;bottom:196px;z-index:8;background:linear-gradient(160deg,rgba(8,16,20,.95),rgba(4,8,12,.97));border:1px solid rgba(143,227,214,.35);border-radius:26px;padding:24px 28px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+#expwrap.show{opacity:1;transform:translateY(0)}
+#explbl{font-family:'Cinzel',serif;font-size:19px;letter-spacing:3px;color:#8fe3d6;margin-bottom:8px}
+#exptxt{font-family:'Noto Serif Telugu',serif;font-size:29px;line-height:1.42;color:#eef6f4}
+#conf{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+#conf i{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(1980px) rotate(540deg);opacity:.9}}
 #sub{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:linear-gradient(180deg,rgba(120,16,24,.0),rgba(132,18,26,.96) 40%,#8d1119 100%);border-top:1px solid rgba(255,210,122,.35)}
 #sub .l{display:flex;align-items:center;gap:16px;color:#fff;font-size:34px;font-weight:800}
 #sub .bell{width:52px;height:52px;border-radius:12px;background:#e33;display:flex;align-items:center;justify-content:center;font-size:30px}
@@ -85,6 +94,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 
   <div id="opts"></div>
   <div id="timer"><div id="ring"><div id="tnum">15</div></div></div>
+  <div id="expwrap"><div id="explbl">వివరణ</div><div id="exptxt"></div></div>
 
   <div id="host"></div>
   <div id="bub"></div>
@@ -125,7 +135,7 @@ let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'bubu_think.png',h:'bubu_happy.png',s:'bubu_sad.png',n:'bubu_neutral.png'};
+const HOST={t:'bubu_t.webp',h:'bubu_h.webp',s:'bubu_s.webp',n:'bubu_n.webp'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
 function hostImg(k){$('host').style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';}
 
@@ -138,6 +148,7 @@ function heartbeat(){tone(52,0,0.22,'sine',0.25);tone(44,0.24,0.26,'sine',0.18)}
 function sting(){tone(220,0,0.9,'sawtooth',0.10);tone(110,0.02,1.2,'sine',0.16)}
 function win(){tone(660,0,0.18,'triangle',0.16);tone(880,0.14,0.18,'triangle',0.14);tone(1320,0.28,0.4,'triangle',0.12)}
 function lose(){tone(300,0,0.3,'sawtooth',0.12);tone(200,0.26,0.5,'sawtooth',0.1)}
+function confetti(){ try{ const c=document.createElement('div'); c.id='conf'; document.getElementById('stage').appendChild(c); const cols=['#ffd77a','#8fe3d6','#ff9a7a','#c7a8ff','#ffffff']; for(let i=0;i<40;i++){ const p=document.createElement('i'); p.style.left=(6+Math.random()*88)+'%'; p.style.background=cols[i%cols.length]; p.style.animationDelay=(Math.random()*0.6)+'s'; p.style.animationDuration=(1.6+Math.random()*1.3)+'s'; c.appendChild(p);} setTimeout(()=>{try{c.remove()}catch(e){}},3400);}catch(e){} }
 function thunder(){ try{const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*1.4,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2);}const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=0.16;s.connect(g);g.connect(c.destination);s.start();}catch(e){} 
   $('flash').animate([{opacity:0},{opacity:.85},{opacity:0},{opacity:.5},{opacity:0}],{duration:900,easing:'ease-out'}); }
 
@@ -151,7 +162,7 @@ function hush(){ try{speechSynthesis.cancel()}catch(e){} }
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
 const GUESS=15;
-function bub(t,ms){ const b=$('bub'); b.textContent=t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
+function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
 function pool(){ return Q.filter(q=>!SEEN.has(q.id)); }
 
@@ -191,8 +202,16 @@ async function nextQuestion(){
   setBg(Math.floor(Math.random()*3));
   if(Math.random()<0.25) thunder();
   hostImg('t');
+  $('expwrap').classList.remove('show');
+  $('timer').style.visibility='';
   await sleep(900);
   await say(q.ask);
+  for(let i=0;i<opts.length;i++){
+    const L='ABCD'[i];
+    bub('ఆప్షన్ '+L+': '+opts[i].o[0],2400);
+    await say('ఆప్షన్ '+L+'. '+opts[i].o[0]);
+  }
+  bub('మీరు చెప్పండి… 🤔',2200);
   return {right:right, q:q, opts:opts};
 }
 
@@ -202,12 +221,12 @@ async function askCycle(){
   const st=await nextQuestion();
   if(!st) return;
   const {right,q}=st;
-  const bp = (q.bp!=null? q.bp : Math.floor(Math.random()*4));
-  let picked=false; const pickAt=2500+Math.random()*3500;
+  let bp=-1;
+  let picked=false; const pickAt=3000+Math.random()*5000;
   const t0=performance.now(); const D=GUESS*1000; let lastS=-1;
   while(performance.now()-t0<D){
     const el=performance.now()-t0;
-    if(!picked && el>=pickAt){ picked=true; const pe=$('o'+bp); if(pe)pe.classList.add('pick'); bub('నా సమాధానం: '+'ABCD'[bp]+' 🤔',2600); tone(700,0,0.12,'triangle',0.1); }
+    if(!picked && el>=pickAt){ picked=true; bp=Math.floor(Math.random()*4); const pe=$('o'+bp); if(pe){pe.classList.add('pick'); const tg=document.createElement('span'); tg.className='bbtag'; tg.textContent='బుబు'; pe.appendChild(tg);} bub('నా ఊహ: '+'ABCD'[bp]+'! · My guess: '+'ABCD'[bp]+'!',3200); tone(700,0,0.12,'triangle',0.1); }
     const s=Math.ceil((D-el)/1000);
     if(s!==lastS){ lastS=s; $('tnum').textContent=s; if(s<=5){ $('ring').classList.add('hot'); tick(); } else { $('ring').classList.remove('hot'); } }
     if(s===8) heartbeat();
@@ -220,10 +239,13 @@ async function askCycle(){
   $('o'+right).classList.add('ok');
   for(let i=0;i<4;i++){ if(i!==right) $('o'+i).classList.add('bad'); }
   const won = bp===right;
-  if(won){ score++; $('sc').textContent=score; hostImg('h'); win(); bub('అభినందనలు బుబు! 🎉',3000); }
-  else { hostImg('s'); lose(); bub('హుహూ… ఈసారి కాదు 😢',3000); }
-  if(q.note){ await sleep(700); $('asken').textContent=q.note; }
-  await sleep(5200);
+  $('timer').style.visibility='hidden';
+  if(won){ score++; $('sc').textContent=score; hostImg('h'); win(); confetti(); bub('Congratulations బుబు! 👏',4200); await say('Congratulations! బుబు సరైన సమాధానం చెప్పింది.'); }
+  else { hostImg('s'); lose(); bub('ఈ సారి కాదు 😢',4200); await say('ఈ సారి కాదు.'); }
+  await sleep(900);
+  const exp=(q.exp||q.note||'').trim();
+  if(exp){ $('exptxt').textContent=exp; $('expwrap').classList.add('show'); await say(exp); await sleep(1700); $('expwrap').classList.remove('show'); }
+  await sleep(500);
 }
 
 async function run(){
