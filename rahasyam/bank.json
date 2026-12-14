@@ -12792,30 +12792,30 @@
   "note": "38 హల్లులు."
  },
  {
-  "id": 493,
-  "k": "సినిమా రహస్యం",
-  "ask": "‘మహానటి’ సినిమాలో సావిత్రి భర్త పాత్రలో ఎవరు నటించారు?",
-  "en": "Who plays Savitri's husband in Mahanati?",
+  "k": "సాహిత్య రహస్యం",
+  "ask": "‘శృంగార నైషధం’ రచించిన తెలుగు కవి ఎవరు?",
+  "en": "Who wrote Sringara Naishadham in Telugu?",
   "opts": [
    [
-    "దుల్కర్ సల్మాన్",
-    "Dulquer Salmaan"
+    "శ్రీనాథుడు",
+    "Srinatha"
    ],
    [
-    "విజయ్ దేవరకొండ",
-    "Vijay Deverakonda"
+    "పెద్దన",
+    "Peddana"
    ],
    [
-    "నాని",
-    "Nani"
+    "తెనాలి రామకృష్ణుడు",
+    "Tenali Ramakrishna"
    ],
    [
-    "శర్వానంద్",
-    "Sharwanand"
+    "నన్నయ",
+    "Nannaya"
    ]
   ],
   "a": 0,
-  "note": "దుల్కర్ సల్మాన్."
+  "note": "శ్రీనాథుడు.",
+  "id": 493
  },
  {
   "id": 494,
@@ -13076,5 +13076,811 @@
   ],
   "a": 0,
   "note": "సిద్ధేంద్ర యోగి."
+ },
+ {
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అమ్మోరు’ (1995) చిత్రంలో అమ్మవారి పాత్రలో నటించినది ఎవరు?",
+  "en": "Who played the goddess in Ammoru (1995)?",
+  "opts": [
+   [
+    "రమ్యకృష్ణ",
+    "Ramya Krishna"
+   ],
+   [
+    "సౌందర్య",
+    "Soundarya"
+   ],
+   [
+    "రోజా",
+    "Roja"
+   ],
+   [
+    "మీనా",
+    "Meena"
+   ]
+  ],
+  "a": 0,
+  "note": "రమ్యకృష్ణ.",
+  "id": 504
+ },
+ {
+  "k": "సినిమా రహస్యం",
+  "ask": "‘మగధీర’లో భైరవుడి పాత్రలో నటించినది ఎవరు?",
+  "en": "Who plays Bhairava in Magadheera?",
+  "opts": [
+   [
+    "దేవ్ గిల్",
+    "Dev Gill"
+   ],
+   [
+    "శ్రీహరి",
+    "Srihari"
+   ],
+   [
+    "సుమన్",
+    "Suman"
+   ],
+   [
+    "రవి వర్మ",
+    "Ravi Varma"
+   ]
+  ],
+  "a": 0,
+  "note": "దేవ్ గిల్.",
+  "id": 505
+ },
+ {
+  "k": "సినిమా రహస్యం",
+  "ask": "‘అంజి’ చిత్రానికి దర్శకత్వం వహించినది ఎవరు?",
+  "en": "Who directed Anji (2004)?",
+  "opts": [
+   [
+    "కోడి రామకృష్ణ",
+    "Kodi Ramakrishna"
+   ],
+   [
+    "రాజమౌళి",
+    "Rajamouli"
+   ],
+   [
+    "గుణశేఖర్",
+    "Gunasekhar"
+   ],
+   [
+    "కృష్ణవంశీ",
+    "Krishna Vamsi"
+   ]
+  ],
+  "a": 0,
+  "note": "కోడి రామకృష్ణ.",
+  "id": 506
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘కౌంట్ డ్రాకులా’ ఏ ప్రాంతానికి చెందినవాడు?",
+  "en": "Count Dracula comes from which region?",
+  "opts": [
+   [
+    "ట్రాన్సిల్వేనియా",
+    "Transylvania"
+   ],
+   [
+    "టస్కనీ",
+    "Tuscany"
+   ],
+   [
+    "బవేరియా",
+    "Bavaria"
+   ],
+   [
+    "నార్మండీ",
+    "Normandy"
+   ]
+  ],
+  "a": 0,
+  "note": "ట్రాన్సిల్వేనియా.",
+  "id": 507
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "పాశ్చాత్య జానపదంలో వాంపైర్‌ను చంపడానికి ఏమి వాడతారు?",
+  "en": "In Western folklore, what kills a vampire?",
+  "opts": [
+   [
+    "గుండెలో చెక్క స్టేక్",
+    "A wooden stake through the heart"
+   ],
+   [
+    "వెండి బుల్లెట్",
+    "A silver bullet"
+   ],
+   [
+    "ఉప్పు వేయడం",
+    "Throwing salt"
+   ],
+   [
+    "అద్దం చూపడం",
+    "Showing a mirror"
+   ]
+  ],
+  "a": 0,
+  "note": "గుండెలో చెక్క స్టేక్.",
+  "id": 508
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "గ్రీకు పురాణాల్లో పాతాళ లోకానికి అధిపతి ఎవరు?",
+  "en": "In Greek myth, who rules the underworld?",
+  "opts": [
+   [
+    "హేడిస్",
+    "Hades"
+   ],
+   [
+    "జ్యూస్",
+    "Zeus"
+   ],
+   [
+    "పొసైడన్",
+    "Poseidon"
+   ],
+   [
+    "అపోలో",
+    "Apollo"
+   ]
+  ],
+  "a": 0,
+  "note": "హేడిస్.",
+  "id": 509
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "నార్స్ పురాణాల్లో మరణ లోకాన్ని ఏమని పిలుస్తారు?",
+  "en": "What is the Norse realm of the dead called?",
+  "opts": [
+   [
+    "హెల్‌హీమ్",
+    "Helheim"
+   ],
+   [
+    "అస్‌గార్డ్",
+    "Asgard"
+   ],
+   [
+    "మిడ్‌గార్డ్",
+    "Midgard"
+   ],
+   [
+    "జొటెన్‌హీమ్",
+    "Jotunheim"
+   ]
+  ],
+  "a": 0,
+  "note": "హెల్‌హీమ్.",
+  "id": 510
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ది ఎక్సార్సిస్ట్’ (1973)లో భూత వైద్యం చేసే పాత్ర ఎవరు?",
+  "en": "Who performs the exorcism in The Exorcist (1973)?",
+  "opts": [
+   [
+    "ఫాదర్ మెరిన్",
+    "Father Merrin"
+   ],
+   [
+    "ఫాదర్ కరాస్",
+    "Father Karras"
+   ],
+   [
+    "ఫాదర్ డామియన్",
+    "Father Damien"
+   ],
+   [
+    "ఫాదర్ లోగన్",
+    "Father Logan"
+   ]
+  ],
+  "a": 0,
+  "note": "ఫాదర్ మెరిన్, మాక్స్ వాన్ సిడో నటించారు.",
+  "id": 511
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ది షైనింగ్’ నవల రచయిత ఎవరు?",
+  "en": "Who wrote The Shining?",
+  "opts": [
+   [
+    "స్టీఫెన్ కింగ్",
+    "Stephen King"
+   ],
+   [
+    "డీన్ కూంట్జ్",
+    "Dean Koontz"
+   ],
+   [
+    "క్లైవ్ బార్కర్",
+    "Clive Barker"
+   ],
+   [
+    "పీటర్ స్ట్రాబ్",
+    "Peter Straub"
+   ]
+  ],
+  "a": 0,
+  "note": "స్టీఫెన్ కింగ్.",
+  "id": 512
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "స్టీఫెన్ కింగ్ ‘ఇట్’ నవలలో క్లౌన్ పేరు ఏమిటి?",
+  "en": "What is the clown's name in Stephen King's It?",
+  "opts": [
+   [
+    "పెన్నీవైజ్",
+    "Pennywise"
+   ],
+   [
+    "జోకర్",
+    "Joker"
+   ],
+   [
+    "బోజో",
+    "Bozo"
+   ],
+   [
+    "క్లౌన్ బాబో",
+    "Clown Bebo"
+   ]
+  ],
+  "a": 0,
+  "note": "పెన్నీవైజ్.",
+  "id": 513
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "మహిషాసురుడిని సంహరించిన దేవి ఎవరు?",
+  "en": "Which goddess slays Mahishasura?",
+  "opts": [
+   [
+    "దుర్గ",
+    "Durga"
+   ],
+   [
+    "లక్ష్మి",
+    "Lakshmi"
+   ],
+   [
+    "సరస్వతి",
+    "Saraswati"
+   ],
+   [
+    "గంగ",
+    "Ganga"
+   ]
+  ],
+  "a": 0,
+  "note": "దుర్గ — మహిషాసురమర్దిని.",
+  "id": 514
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "సప్త మాతృకలు ఎంతమంది?",
+  "en": "How many are the Sapta Matrikas?",
+  "opts": [
+   [
+    "ఏడుగురు",
+    "Seven"
+   ],
+   [
+    "ఐదుగురు",
+    "Five"
+   ],
+   [
+    "ఎనిమిది మంది",
+    "Eight"
+   ],
+   [
+    "తొమ్మిది మంది",
+    "Nine"
+   ]
+  ],
+  "a": 0,
+  "note": "ఏడుగురు.",
+  "id": 515
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "దశావతారాల్లో పరశురాముడు ఎన్నవ అవతారం?",
+  "en": "Parashurama is which avatara in the Dashavatara?",
+  "opts": [
+   [
+    "ఆరవ",
+    "Sixth"
+   ],
+   [
+    "నాలుగవ",
+    "Fourth"
+   ],
+   [
+    "ఏడవ",
+    "Seventh"
+   ],
+   [
+    "తొమ్మిదవ",
+    "Ninth"
+   ]
+  ],
+  "a": 0,
+  "note": "ఆరవ అవతారం.",
+  "id": 516
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "వామనావతారంలో వామనుడు ఎవరి ముందు మూడు అడుగులు అడిగాడు?",
+  "en": "From whom did Vamana ask three steps of land?",
+  "opts": [
+   [
+    "బలి చక్రవర్తి",
+    "King Bali"
+   ],
+   [
+    "హిరణ్యకశిపుడు",
+    "Hiranyakashipu"
+   ],
+   [
+    "రావణుడు",
+    "Ravana"
+   ],
+   [
+    "కంసుడు",
+    "Kamsa"
+   ]
+  ],
+  "a": 0,
+  "note": "బలి చక్రవర్తి.",
+  "id": 517
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "‘విక్రమార్కుడు-వేతాళుడు’ కథలు ఎన్ని?",
+  "en": "How many tales are there in the Vikram-Vetala cycle?",
+  "opts": [
+   [
+    "ఇరవై ఐదు",
+    "Twenty-five"
+   ],
+   [
+    "పన్నెండు",
+    "Twelve"
+   ],
+   [
+    "నలభై",
+    "Forty"
+   ],
+   [
+    "ఇరవై",
+    "Twenty"
+   ]
+  ],
+  "a": 0,
+  "note": "వేతాళ పంచవింశతి — ఇరవై ఐదు కథలు.",
+  "id": 518
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "‘పంచతంత్ర’ కథలను సంస్కృతంలో రాసినది ఎవరు?",
+  "en": "Who composed the Panchatantra in Sanskrit?",
+  "opts": [
+   [
+    "విష్ణుశర్మ",
+    "Vishnu Sharma"
+   ],
+   [
+    "వాల్మీకి",
+    "Valmiki"
+   ],
+   [
+    "వ్యాసుడు",
+    "Vyasa"
+   ],
+   [
+    "కాళిదాసు",
+    "Kalidasa"
+   ]
+  ],
+  "a": 0,
+  "note": "విష్ణుశర్మ.",
+  "id": 519
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "రామాయణంలో సీతను రావణుడు ఎక్కడ బంధించాడు?",
+  "en": "Where did Ravana keep Sita captive?",
+  "opts": [
+   [
+    "అశోక వనం",
+    "Ashoka Vana"
+   ],
+   [
+    "దండకారణ్యం",
+    "Dandaka forest"
+   ],
+   [
+    "కిష్కింధ",
+    "Kishkindha"
+   ],
+   [
+    "పంచవటి",
+    "Panchavati"
+   ]
+  ],
+  "a": 0,
+  "note": "అశోక వనం, లంకలో.",
+  "id": 520
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "మహాభారత యుద్ధంలో కౌరవుల సేనాపతిగా మొదట నియమితుడు ఎవరు?",
+  "en": "Who was the first commander of the Kaurava army?",
+  "opts": [
+   [
+    "భీష్ముడు",
+    "Bhishma"
+   ],
+   [
+    "ద్రోణుడు",
+    "Drona"
+   ],
+   [
+    "కర్ణుడు",
+    "Karna"
+   ],
+   [
+    "శల్యుడు",
+    "Shalya"
+   ]
+  ],
+  "a": 0,
+  "note": "భీష్ముడు.",
+  "id": 521
+ },
+ {
+  "k": "పురాణ రహస్యం",
+  "ask": "‘గరుడ పురాణం’ ఎవరి మధ్య సంభాషణగా ఉంటుంది?",
+  "en": "The Garuda Purana is a conversation between whom?",
+  "opts": [
+   [
+    "గరుడుడు, విష్ణువు",
+    "Garuda and Vishnu"
+   ],
+   [
+    "శివుడు, పార్వతి",
+    "Shiva and Parvati"
+   ],
+   [
+    "వ్యాసుడు, జనమేజయుడు",
+    "Vyasa and Janamejaya"
+   ],
+   [
+    "యముడు, గరుడుడు",
+    "Yama and Garuda"
+   ]
+  ],
+  "a": 0,
+  "note": "గరుడుడు, విష్ణువు మధ్య.",
+  "id": 522
+ },
+ {
+  "k": "జానపద రహస్యం",
+  "ask": "తెలుగు జానపద కథల్లో యక్షిణి సాధారణంగా ఏ చెట్టుపై ఉంటుందని నమ్ముతారు?",
+  "en": "In Telugu folk belief, a yakshini usually haunts which tree?",
+  "opts": [
+   [
+    "మర్రిచెట్టు",
+    "Banyan tree"
+   ],
+   [
+    "తాటిచెట్టు",
+    "Palm tree"
+   ],
+   [
+    "వేపచెట్టు",
+    "Neem tree"
+   ],
+   [
+    "జామచెట్టు",
+    "Guava tree"
+   ]
+  ],
+  "a": 0,
+  "note": "మర్రిచెట్టు.",
+  "id": 523
+ },
+ {
+  "k": "జానపద రహస్యం",
+  "ask": "గ్రామ దేవత పోలేరమ్మను ఎక్కువగా ఏ రూపంలో పూజిస్తారు?",
+  "en": "Goddess Poleramma is usually worshipped as what?",
+  "opts": [
+   [
+    "రాతి విగ్రహం",
+    "A stone image"
+   ],
+   [
+    "బంగారు విగ్రహం",
+    "A golden idol"
+   ],
+   [
+    "కొయ్య విగ్రహం",
+    "A wooden idol"
+   ],
+   [
+    "మట్టి విగ్రహం",
+    "A clay idol"
+   ]
+  ],
+  "a": 0,
+  "note": "గ్రామ గుడిలో రాతి రూపం.",
+  "id": 524
+ },
+ {
+  "k": "జానపద రహస్యం",
+  "ask": "తెలుగు జానపద కథల్లో ‘బేతాళుడు’ ఎలా కనిపిస్తాడు?",
+  "en": "How does a betala appear in Telugu folk tales?",
+  "opts": [
+   [
+    "తల వేరు, ఒంటికి వేరుగా ఉన్న శరీరం",
+    "A body with a detached head"
+   ],
+   [
+    "తెల్లని గుర్రం మీద",
+    "On a white horse"
+   ],
+   [
+    "ఏడు తలల పాము",
+    "A seven-headed snake"
+   ],
+   [
+    "మంచు రూపంలో",
+    "As mist"
+   ]
+  ],
+  "a": 0,
+  "note": "తల, ఒంటికి వేరుగా ఉన్న భూత రూపం.",
+  "id": 525
+ },
+ {
+  "k": "జానపద రహస్యం",
+  "ask": "‘బతుకమ్మ’ పండుగను ఏ రాష్ట్రంలో ఎక్కువగా జరుపుకుంటారు?",
+  "en": "Batukamma is celebrated mainly in which state?",
+  "opts": [
+   [
+    "తెలంగాణ",
+    "Telangana"
+   ],
+   [
+    "కేరళ",
+    "Kerala"
+   ],
+   [
+    "పంజాబ్",
+    "Punjab"
+   ],
+   [
+    "ఒడిశా",
+    "Odisha"
+   ]
+  ],
+  "a": 0,
+  "note": "తెలంగాణ.",
+  "id": 526
+ },
+ {
+  "k": "జానపద రహస్యం",
+  "ask": "సంక్రాంతి పండుగలో ‘గొబ్బెమ్మ’ను ఎక్కడ పెడతారు?",
+  "en": "Where is Gobemmalu arranged during Sankranti?",
+  "opts": [
+   [
+    "ఇంటి ముందు ఆవరణలో",
+    "In the front yard"
+   ],
+   [
+    "బావిలో",
+    "In the well"
+   ],
+   [
+    "గుడి లోపల",
+    "Inside the temple"
+   ],
+   [
+    "పైకప్పు మీద",
+    "On the roof"
+   ]
+  ],
+  "a": 0,
+  "note": "ఆవరణలో గొబ్బిళ్ల మీద.",
+  "id": 527
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "జపాన్ జానపద కథల్లో అడవిలో కనిపించే దెయ్యాన్ని ఏమని పిలుస్తారు?",
+  "en": "What is a Japanese forest spirit or ghost called?",
+  "opts": [
+   [
+    "యోకై",
+    "Yokai"
+   ],
+   [
+    "కామి",
+    "Kami"
+   ],
+   [
+    "నింజా",
+    "Ninja"
+   ],
+   [
+    "సమురాయ్",
+    "Samurai"
+   ]
+  ],
+  "a": 0,
+  "note": "యోకై.",
+  "id": 528
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "ఐర్లాండ్ జానపదాల్లో ‘బాన్షీ’ అరుపు వినిపిస్తే ఏమి జరుగుతుందని నమ్ముతారు?",
+  "en": "In Irish folklore, a banshee's wail is an omen of what?",
+  "opts": [
+   [
+    "ఒకరి మరణం",
+    "Someone's death"
+   ],
+   [
+    "వర్షం",
+    "Rain"
+   ],
+   [
+    "పంట పండటం",
+    "A good harvest"
+   ],
+   [
+    "రాజు రాక",
+    "A king's arrival"
+   ]
+  ],
+  "a": 0,
+  "note": "మరణ సూచన.",
+  "id": 529
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘లాచ్ నెస్’ అనే జల జీవి ఏ దేశ జానపదంలో ప్రసిద్ధి?",
+  "en": "The Loch Ness monster belongs to the folklore of which country?",
+  "opts": [
+   [
+    "స్కాట్లాండ్",
+    "Scotland"
+   ],
+   [
+    "ఐర్లాండ్",
+    "Ireland"
+   ],
+   [
+    "నార్వే",
+    "Norway"
+   ],
+   [
+    "ఐస్లాండ్",
+    "Iceland"
+   ]
+  ],
+  "a": 0,
+  "note": "స్కాట్లాండ్.",
+  "id": 530
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "పాశ్చాత్య జానపదంలో ‘వెర్‌వోల్ఫ్’ పూర్ణ చంద్రుడికి ఏమవుతుంది?",
+  "en": "In Western folklore, what happens to a werewolf at full moon?",
+  "opts": [
+   [
+    "తోడేలుగా మారుతాడు",
+    "Turns into a wolf"
+   ],
+   [
+    "నిద్రపోతాడు",
+    "Falls asleep"
+   ],
+   [
+    "రాతిగా మారుతాడు",
+    "Turns to stone"
+   ],
+   [
+    "అదృశ్యమవుతాడు",
+    "Becomes invisible"
+   ]
+  ],
+  "a": 0,
+  "note": "తోడేలు రూపం.",
+  "id": 531
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘ఫ్రాంకెన్‌స్టైన్’ శరీరాన్ని కలిపిన శాస్త్రవేత్త పేరు ఏమిటి?",
+  "en": "What is the name of the scientist who assembles Frankenstein's creature?",
+  "opts": [
+   [
+    "విక్టర్ ఫ్రాంకెన్‌స్టైన్",
+    "Victor Frankenstein"
+   ],
+   [
+    "హెన్రీ జెకిల్",
+    "Henry Jekyll"
+   ],
+   [
+    "ఆల్బర్ట్ ఐన్‌స్టీన్",
+    "Albert Einstein"
+   ],
+   [
+    "కౌంట్ డ్రాకులా",
+    "Count Dracula"
+   ]
+  ],
+  "a": 0,
+  "note": "విక్టర్ ఫ్రాంకెన్‌స్టైన్.",
+  "id": 532
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "హాలీవుడ్ ‘ది మమ్మీ’ (1999)లో మమ్మీని శాపగ్రస్తుడు చేసిన దేవుడు ఎవరు?",
+  "en": "In The Mummy (1999), which deity's curse creates the mummy?",
+  "opts": [
+   [
+    "అనుబిస్",
+    "Anubis"
+   ],
+   [
+    "రా",
+    "Ra"
+   ],
+   [
+    "ఓసిరిస్",
+    "Osiris"
+   ],
+   [
+    "హోరస్",
+    "Horus"
+   ]
+  ],
+  "a": 0,
+  "note": "అనుబిస్ — ఇమ్హోటెప్ శాపం.",
+  "id": 533
+ },
+ {
+  "k": "లోక జ్ఞానం",
+  "ask": "‘బ్లడీ మేరీ’ అనే భయానక కథ ఎక్కడ ప్రచారంలో ఉంది?",
+  "en": "The Bloody Mary legend is a popular horror ritual where?",
+  "opts": [
+   [
+    "అద్దం ముందు పేరు పిలవడం",
+    "Chanting before a mirror"
+   ],
+   [
+    "బావి మీద",
+    "At a well"
+   ],
+   [
+    "అడవిలో",
+    "In a forest"
+   ],
+   [
+    "సముద్ర తీరంలో",
+    "At a seashore"
+   ]
+  ],
+  "a": 0,
+  "note": "అద్దం ముందు పేరు మూడుసార్లు పిలవడం.",
+  "id": 534
  }
 ]
