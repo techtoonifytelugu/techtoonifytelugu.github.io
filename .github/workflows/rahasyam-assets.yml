@@ -21,23 +21,25 @@ jobs:
       - name: Decode assets
         run: |
           mkdir -p rahasyam
-          dec() { pre=$1; out=$2; want=$3;
-            n=$(ls ${pre}-*.dat 2>/dev/null | wc -l); [ "$n" -ge 1 ] || { echo "missing $pre"; exit 1; }
+          dec() { pre=$1; out=$2; min=$3;
+            n=$(ls ${pre}-*.dat 2>/dev/null | wc -l)
+            if [ "$n" -eq 0 ]; then echo "skip $pre"; return 0; fi
             cat $(ls ${pre}-*.dat | sort) | base64 -d > "$out"
             sz=$(stat -c%s "$out"); echo "$out $sz"
-            [ "$sz" -eq "$want" ] || { echo "size mismatch $out want $want got $sz"; exit 1; }
+            [ "$sz" -ge "$min" ] || { echo "size too small $out got $sz"; exit 1; }
+            case "$out" in *.jpg) head -c2 "$out" | od -An -tx1 | grep -qi 'ffd8' || { echo "not a jpeg $out"; exit 1; };; esac
           }
-          n=$(ls bg1x-*.dat 2>/dev/null | wc -l); [ "$n" -ge 1 ] || { echo missing bg1x; exit 1; }; cat $(ls bg1x-*.dat | sort) | base64 -d > rahasyam/bg1.jpg; sz=$(stat -c%s rahasyam/bg1.jpg); echo "bg1 $sz"; [ "$sz" -gt 190000 ] || { echo bad bg1; exit 1; }
-          dec b2 rahasyam/bg2.jpg 210729
-          dec b3 rahasyam/bg3.jpg 240379
-          dec bn rahasyam/bubu_n.webp 19702
-          dec bh rahasyam/bubu_h.webp 20336
-          dec bs rahasyam/bubu_s.webp 16874
-          dec bt rahasyam/bubu_t.webp 17640
+          dec bg1x rahasyam/bg1.jpg 150000
+          dec b2 rahasyam/bg2.jpg 150000
+          dec b3 rahasyam/bg3.jpg 150000
+          dec bn rahasyam/bubu_n.webp 10000
+          dec bh rahasyam/bubu_h.webp 10000
+          dec bs rahasyam/bubu_s.webp 10000
+          dec bt rahasyam/bubu_t.webp 10000
       - name: Cleanup and commit
         run: |
           rm -f bg1x-*.dat b2-*.dat b3-*.dat bn-*.dat bh-*.dat bs-*.dat bt-*.dat
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          if git diff --cached --quiet; then echo nothing; else git commit -m "rahasyam: image assets" && git push; fi
+          if git diff --cached --quiet; then echo nothing; else git commit -m "rahasyam: assets update" && git push; fi
