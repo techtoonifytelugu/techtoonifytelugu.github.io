@@ -1,0 +1,28 @@
+name: rahasyam-bank
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bkj-*.dat'
+      - '.github/workflows/rahasyam-bank.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode bank
+        run: |
+          n=$(ls bkj-*.dat 2>/dev/null | wc -l); echo "parts=$n"; [ "$n" -ge 1 ] || exit 1
+          mkdir -p rahasyam
+          cat $(ls bkj-*.dat | sort) | base64 -d > rahasyam/bank.json
+          sz=$(stat -c%s rahasyam/bank.json); echo "bank $sz"
+          python3 -c "import json;d=json.load(open('rahasyam/bank.json'));print('questions',len(d));assert len(d)>250"
+      - name: Cleanup and commit
+        run: |
+          rm -f bkj-*.dat
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "rahasyam: restore bank" && git push; fi
