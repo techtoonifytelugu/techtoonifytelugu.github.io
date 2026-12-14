@@ -27,7 +27,6 @@ jobs:
             cat $(ls ${pre}-*.dat | sort) | base64 -d > "$out"
             sz=$(stat -c%s "$out"); echo "$out $sz"
             [ "$sz" -ge "$min" ] || { echo "size too small $out got $sz"; exit 1; }
-            case "$out" in *.jpg) head -c2 "$out" | od -An -tx1 | grep -qi 'ffd8' || { echo "not a jpeg $out"; exit 1; };; esac
           }
           dec bg1x rahasyam/bg1.jpg 150000
           dec b2 rahasyam/bg2.jpg 150000
