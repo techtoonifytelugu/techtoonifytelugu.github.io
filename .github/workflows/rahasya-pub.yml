@@ -1,0 +1,35 @@
+name: rahasya-pub
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'idx-*.dat'
+      - '.github/workflows/rahasya-pub.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check parts
+        run: |
+          n=$(ls idx-*.dat 2>/dev/null | wc -l)
+          echo "parts=$n"
+          if [ "$n" -lt 6 ]; then echo "need at least 6 parts"; exit 1; fi
+      - name: Decode
+        run: |
+          mkdir -p rahasyam
+          cat $(ls idx-*.dat | sort) | base64 -d > rahasyam/index.html
+          sz=$(stat -c%s rahasyam/index.html)
+          head -c 20 rahasyam/index.html; echo
+          echo "rahasyam/index.html $sz"
+          if [ "$sz" -lt 900000 ]; then echo "too small"; exit 1; fi
+          case "$(head -c 15 rahasyam/index.html)" in "<!DOCTYPE html"*) echo "html ok";; *) echo "not html"; exit 1;; esac
+      - name: Cleanup and commit
+        run: |
+          rm -f idx-*.dat
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing"; else git commit -m "rahasyam: fantasy quiz page" && git push; fi
