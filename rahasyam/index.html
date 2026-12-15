@@ -2,6 +2,7 @@
 <html lang="te"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>రహస్య లోకం · Fantasy &amp; Supernatural Quiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;900&family=Anek+Telugu:wght@500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -203,7 +204,7 @@ async function nextQuestion(){
   if(Math.random()<0.25) thunder();
   hostImg('t');
   $('expwrap').classList.remove('show');
-  $('timer').style.visibility='';
+  $('timer').style.visibility='hidden';
   await sleep(900);
   await say(q.ask);
   for(let i=0;i<opts.length;i++){
@@ -221,6 +222,8 @@ async function askCycle(){
   const st=await nextQuestion();
   if(!st) return;
   const {right,q}=st;
+  $('timer').style.visibility='';
+  $('tnum').textContent=GUESS;
   let bp=-1;
   let picked=false; const pickAt=3000+Math.random()*5000;
   const t0=performance.now(); const D=GUESS*1000; let lastS=-1;
