@@ -159,6 +159,33 @@ function pickVoice(){ try{const vs=speechSynthesis.getVoices();spVoice=vs.find(v
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}catch(e){}
 function say(txt){ return new Promise(r=>{ try{ if(!txt){return r();} const u=new SpeechSynthesisUtterance(txt); if(spVoice)u.voice=spVoice; u.lang='te-IN'; u.rate=.92; u.pitch=.95; let done=false; const fin=()=>{if(!done){done=true;r()}}; u.onend=fin;u.onerror=fin; speechSynthesis.speak(u); setTimeout(fin,11000);}catch(e){r()} }); }
 function hush(){ try{speechSynthesis.cancel()}catch(e){} }
+let VMAP=null;
+async function loadVoiceMap(){
+  try{
+    const r=await fetch('voice/manifest.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return null;
+    const m=await r.json();
+    if(!m||typeof m!=='object') return null;
+    VMAP=m;
+  }catch(e){ VMAP=null; }
+  return VMAP;
+}
+function playClip(name,maxMs){
+  return new Promise(res=>{
+    try{
+      if(!name) return res(false);
+      const a=new Audio('voice/'+name);
+      a.preload='auto';
+      let done=false;
+      const fin=ok=>{ if(done) return; done=true; try{a.pause()}catch(e){} res(ok); };
+      a.onended=()=>fin(true);
+      a.onerror=()=>fin(false);
+      a.play().then(()=>{}).catch(()=>fin(false));
+      setTimeout(()=>fin(false), maxMs||45000);
+    }catch(e){ res(false); }
+  });
+}
+function clipFor(map,id){ try{ return (map&&map[id])?map[id]:null; }catch(e){ return null; } }
 
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
@@ -206,11 +233,17 @@ async function nextQuestion(){
   $('expwrap').classList.remove('show');
   $('timer').style.visibility='hidden';
   await sleep(900);
-  await say(q.ask);
-  for(let i=0;i<opts.length;i++){
-    const L='ABCD'[i];
-    bub('ఆప్షన్ '+L+': '+opts[i].o[0],2400);
-    await say('ఆప్షన్ '+L+'. '+opts[i].o[0]);
+  const rc=clipFor(VMAP&&VMAP.readout,q.id);
+  if(rc){
+    bub('ప్రశ్న, ఆప్షన్లు వినండి…',3000);
+    await playClip(rc);
+  }else{
+    await say(q.ask);
+    for(let i=0;i<opts.length;i++){
+      const L='ABCD'[i];
+      bub('ఆప్షన్ '+L+': '+opts[i].o[0],2400);
+      await say('ఆప్షన్ '+L+'. '+opts[i].o[0]);
+    }
   }
   bub('మీరు చెప్పండి… 🤔',2200);
   return {right:right, q:q, opts:opts};
@@ -243,11 +276,21 @@ async function askCycle(){
   for(let i=0;i<4;i++){ if(i!==right) $('o'+i).classList.add('bad'); }
   const won = bp===right;
   $('timer').style.visibility='hidden';
-  if(won){ score++; $('sc').textContent=score; hostImg('h'); win(); confetti(); bub('Congratulations బుబు! 👏',4200); await say('Congratulations! బుబు సరైన సమాధానం చెప్పింది.'); }
-  else { hostImg('s'); lose(); bub('ఈ సారి కాదు 😢',4200); await say('ఈ సారి కాదు.'); }
+  if(won){
+    score++; $('sc').textContent=score; hostImg('h'); win(); confetti(); bub('Congratulations బుబు! 👏',4200);
+    if(!(VMAP&&VMAP.ok&&await playClip(VMAP.ok))) await say('Congratulations! బుబు సరైన సమాధానం చెప్పింది.');
+  } else {
+    hostImg('s'); lose(); bub('ఈ సారి కాదు 😢',4200);
+    if(!(VMAP&&VMAP.no&&await playClip(VMAP.no))) await say('ఈ సారి కాదు.');
+  }
   await sleep(900);
   const exp=(q.exp||q.note||'').trim();
-  if(exp){ $('exptxt').textContent=exp; $('expwrap').classList.add('show'); await say(exp); await sleep(3800); $('expwrap').classList.remove('show'); }
+  if(exp){
+    $('exptxt').textContent=exp; $('expwrap').classList.add('show');
+    const ec=clipFor(VMAP&&VMAP.explain,q.id);
+    if(!(ec&&await playClip(ec))) await say(exp);
+    await sleep(3800); $('expwrap').classList.remove('show');
+  }
   await sleep(500);
 }
 
@@ -279,6 +322,7 @@ document.addEventListener('keydown',e=>{
 setBg(0);
 (async()=>{
   const n=await loadBank();
+  if(n) await loadVoiceMap();
   $('go').disabled=false;
   if(n){
     $('go').textContent='▶ START';
