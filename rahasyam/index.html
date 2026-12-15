@@ -185,7 +185,9 @@ function playClip(name,maxMs){
     }catch(e){ res(false); }
   });
 }
-function clipFor(map,id){ try{ return (map&&map[id])?map[id]:null; }catch(e){ return null; } }
+function pad3(n){ return String(n).padStart(3,'0'); }
+function clipReadout(id){ try{ if(!VMAP||!VMAP.readout_max||id>VMAP.readout_max) return null; return 'q'+pad3(id)+'.wav'; }catch(e){ return null; } }
+function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max) return null; return 'e'+pad3(id)+'.wav'; }catch(e){ return null; } }
 
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
@@ -224,7 +226,7 @@ async function nextQuestion(){
   $('kind').textContent=q.k||'రహస్యం';
   $('ask').textContent=q.ask;
   $('asken').textContent=q.en||'';
-  const opts=shuffle(q.opts.map((o,i)=>({o,a:i===q.a})));
+  const opts=q.opts.map((o,i)=>({o,a:i===q.a}));
   const right=opts.findIndex(x=>x.a);
   $('opts').innerHTML=opts.map((x,i)=>'<div class="opt" id="o'+i+'"><small>'+'ABCD'[i]+'</small><b>'+x.o[0]+'</b>'+(x.o[1]?'<em>'+x.o[1]+'</em>':'')+'</div>').join('');
   setBg(Math.floor(Math.random()*3));
@@ -233,11 +235,10 @@ async function nextQuestion(){
   $('expwrap').classList.remove('show');
   $('timer').style.visibility='hidden';
   await sleep(900);
-  const rc=clipFor(VMAP&&VMAP.readout,q.id);
-  if(rc){
-    bub('ప్రశ్న, ఆప్షన్లు వినండి…',3000);
-    await playClip(rc);
-  }else{
+  const rc=clipReadout(q.id);
+  let spoke=false;
+  if(rc){ bub('ప్రశ్న, ఆప్షన్లు వినండి…',3000); spoke=await playClip(rc); }
+  if(!spoke){
     await say(q.ask);
     for(let i=0;i<opts.length;i++){
       const L='ABCD'[i];
@@ -287,7 +288,7 @@ async function askCycle(){
   const exp=(q.exp||q.note||'').trim();
   if(exp){
     $('exptxt').textContent=exp; $('expwrap').classList.add('show');
-    const ec=clipFor(VMAP&&VMAP.explain,q.id);
+    const ec=clipExplain(q.id);
     if(!(ec&&await playClip(ec))) await say(exp);
     await sleep(3800); $('expwrap').classList.remove('show');
   }
