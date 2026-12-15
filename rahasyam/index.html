@@ -170,11 +170,10 @@ async function loadVoiceMap(){
   }catch(e){ VMAP=null; }
   return VMAP;
 }
-function playClip(name,maxMs){
+function playOne(src,maxMs){
   return new Promise(res=>{
     try{
-      if(!name) return res(false);
-      const a=new Audio('voice/'+name);
+      const a=new Audio(src);
       a.preload='auto';
       let done=false;
       const fin=ok=>{ if(done) return; done=true; try{a.pause()}catch(e){} res(ok); };
@@ -185,9 +184,15 @@ function playClip(name,maxMs){
     }catch(e){ res(false); }
   });
 }
+async function playClip(name,maxMs){
+  if(!name) return false;
+  const base='voice/'+name;
+  if(await playOne(base+'.mp3',maxMs)) return true;
+  return await playOne(base+'.wav',maxMs);
+}
 function pad3(n){ return String(n).padStart(3,'0'); }
-function clipReadout(id){ try{ if(!VMAP||!VMAP.readout_max||id>VMAP.readout_max) return null; return 'q'+pad3(id)+'.wav'; }catch(e){ return null; } }
-function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max) return null; return 'e'+pad3(id)+'.wav'; }catch(e){ return null; } }
+function clipReadout(id){ try{ if(!VMAP||!VMAP.readout_max||id>VMAP.readout_max) return null; return 'q'+pad3(id); }catch(e){ return null; } }
+function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max) return null; return 'e'+pad3(id); }catch(e){ return null; } }
 
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
