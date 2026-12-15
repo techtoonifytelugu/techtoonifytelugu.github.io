@@ -11,24 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check parts
+      - name: Check bundle
         id: chk
         run: |
           echo "go=0" >> $GITHUB_OUTPUT
           n=$(ls pv-*.dat 2>/dev/null | wc -l); echo "parts=$n"
-          if [ "$n" -ne 107 ]; then echo "need 107 parts, have $n - nothing to do"; exit 0; fi
-          bad=$(find . -maxdepth 1 -name 'pv-*.dat' -size -200k | wc -l); echo "short=$bad"
-          if [ "$bad" -ne 0 ]; then echo "short parts present - nothing to do"; exit 0; fi
+          [ "$n" -ge 1 ] || { echo "no parts"; exit 0; }
+          cat $(ls pv-*.dat | sort) | base64 -d > /tmp/voice.tgz
+          sz=$(stat -c%s /tmp/voice.tgz); echo "bundle=$sz"
+          [ "$sz" -eq 20057501 ] || { echo "bundle incomplete - waiting"; exit 0; }
           echo "go=1" >> $GITHUB_OUTPUT
-      - name: Decode voice bundle
+      - name: Unpack voice clips
         if: steps.chk.outputs.go == '1'
         run: |
-          cat $(ls pv-*.dat | sort) | base64 -d > /tmp/voice.tgz
-          sz=$(stat -c%s /tmp/voice.tgz); echo "bundle $sz"
-          [ "$sz" -eq 20057501 ] || { echo "wrong bundle size"; exit 1; }
           mkdir -p rahasyam/voice
           tar xzf /tmp/voice.tgz -C rahasyam/voice
-          c=$(ls rahasyam/voice/*.mp3 | wc -l); echo "files $c"
+          c=$(ls rahasyam/voice/*.mp3 | wc -l); echo "files=$c"
           [ "$c" -ge 862 ] || { echo "expected 862 clips"; exit 1; }
       - name: Commit
         if: steps.chk.outputs.go == '1'
