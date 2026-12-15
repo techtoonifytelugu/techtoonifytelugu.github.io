@@ -1,0 +1,30 @@
+name: rahasyam-voice
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'vv-*.dat'
+      - '.github/workflows/rahasyam-voice.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode voice bundle
+        run: |
+          n=$(ls vv-*.dat 2>/dev/null | wc -l); echo "parts=$n"; [ "$n" -ge 1 ] || exit 1
+          cat $(ls vv-*.dat | sort) | base64 -d > /tmp/voice.tgz
+          sz=$(stat -c%s /tmp/voice.tgz); echo "bundle $sz"
+          mkdir -p rahasyam/voice
+          tar xzf /tmp/voice.tgz -C rahasyam/voice
+          ls rahasyam/voice | head -5
+          c=$(ls rahasyam/voice | wc -l); echo "files $c"; [ "$c" -ge 1 ] || exit 1
+      - name: Cleanup and commit
+        run: |
+          rm -f vv-*.dat
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "rahasyam: voice clips" && git push; fi
