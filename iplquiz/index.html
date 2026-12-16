@@ -97,7 +97,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
   </div></div>
 
   <div id="opts"></div>
-  <div id="timer"><div id="ring"><div id="tnum">15</div></div></div>
+  <div id="timer"><div id="ring"><div id="tnum">20</div></div></div>
   <div id="expwrap"><div id="explbl">వివరణ</div><div id="exptxt"></div></div>
 
   <div id="host"></div>
@@ -200,7 +200,7 @@ function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max)
 
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
-const GUESS=15;
+const GUESS=20;
 function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
 function pool(){ const un=Q.filter(q=>!SEEN.has(q.id)); const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; if(rm){ const v=un.filter(q=>q.id<=rm); if(v.length) return v; } return un; }
