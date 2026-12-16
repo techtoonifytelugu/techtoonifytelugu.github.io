@@ -41,8 +41,16 @@ jobs:
           [ -n "$dest" ] || dest=myth/voice
           echo "url=$url want=$want dest=$dest"
           case "$dest" in myth|myth/*) ;; *) echo "dest must be myth or myth/*"; exit 1;; esac
-          case "$url" in https://*) ;; *) echo "bad url"; exit 1;; esac
-          curl -sSL -m 600 -o /tmp/b.tgz "$url"
+          if [ "$url" = "parts" ]; then
+            ls mvpart-*.bin > /tmp/parts.lst 2>/dev/null || true
+            n=$(wc -l < /tmp/parts.lst)
+            echo "parts=$n"
+            [ "$n" -ge 1 ] || { echo "no mvpart-*.bin parts committed"; exit 1; }
+            cat $(cat /tmp/parts.lst) > /tmp/b.tgz
+          else
+            case "$url" in https://*) ;; *) echo "bad url"; exit 1;; esac
+            curl -sSL -m 600 -o /tmp/b.tgz "$url"
+          fi
           got=$(stat -c%s /tmp/b.tgz); echo "got=$got want=$want"
           [ "$got" -eq "$want" ] || { echo "size mismatch"; exit 1; }
           if tar tzf /tmp/b.tgz | grep -E '^/|(^|/)\.\./'; then echo "unsafe paths in archive"; exit 1; fi
@@ -58,7 +66,7 @@ jobs:
           set -e
           git config user.name github-actions
           git config user.email actions@github.com
-          git rm -q --ignore-unmatch mv-*.tgz || true
+          git rm -q --ignore-unmatch mvpart-*.bin mv-*.tgz || true
           git add -A myth
           if git diff --cached --quiet; then echo nothing; exit 0; fi
           git commit -m "myth: deploy bundle"
