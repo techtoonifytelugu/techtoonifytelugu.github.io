@@ -1,0 +1,25 @@
+name: fixextract
+on:
+  push:
+    paths:
+      - "iplfix7.tar.gz"
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          test -f iplfix7.tar.gz
+          rm -rf /tmp/f && mkdir -p /tmp/f
+          tar xzf iplfix7.tar.gz -C /tmp/f
+          ls -l /tmp/f
+          cp -f /tmp/f/*.mp3 iplquiz/voice/
+          git config user.name "techtoonifytelugu"
+          git config user.email "techtoonifytelugu@users.noreply.github.com"
+          git rm --quiet iplfix7.tar.gz
+          git add iplquiz/voice
+          git commit -m "IPL: 7 replacement clips"
+          git push
