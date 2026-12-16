@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <radialGradient id="w" cx="42%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#fdfbfa"/>
+      <stop offset="100%" stop-color="#e9e2df"/>
+    </radialGradient>
+  </defs>
+  <!-- legs -->
+  <rect x="118" y="232" width="26" height="46" rx="13" fill="#4a1c1c"/>
+  <rect x="156" y="232" width="26" height="46" rx="13" fill="#4a1c1c"/>
+  <!-- arms -->
+  <ellipse cx="96" cy="214" rx="16" ry="26" fill="#4a1c1c" transform="rotate(-14 96 214)"/>
+  <ellipse cx="204" cy="214" rx="16" ry="26" fill="#4a1c1c" transform="rotate(14 204 214)"/>
+  <!-- body -->
+  <path d="M150 168 c34 0 54 24 54 52 c0 20 -24 26 -54 26 c-30 0 -54 -6 -54 -26 c0 -28 20 -52 54 -52 z" fill="url(#w)"/>
+  <!-- head -->
+  <ellipse cx="150" cy="128" rx="76" ry="72" fill="url(#w)"/>
+  <path d="M80 104 q70 -46 140 0" stroke="#3a1a1a" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <ellipse cx="104" cy="150" rx="13" ry="9" fill="#ffb9c4" opacity=".75"/>
+  <ellipse cx="196" cy="150" rx="13" ry="9" fill="#ffb9c4" opacity=".75"/>
+  <path d="M106 134 q12 -14 24 0" stroke="#1d1d1d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M170 134 q12 -14 24 0" stroke="#1d1d1d" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M132 154 q18 26 36 0 q-18 8 -36 0" fill="#3a1414"/><path d="M136 158 q14 12 28 0" fill="#ff8f8f"/>
+  
+</svg>
