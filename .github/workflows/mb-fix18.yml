@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replace clips
         run: |
-          curl -sSL -m 180 -o /tmp/fix.tgz 'https://tmpfiles.org/dl/wrAf2IgMg6G8/fix18.tgz'
+          curl -sSL -m 180 -o /tmp/fix.tgz 'https://tmpfiles.org/dl/1797391877.7eb1ed16974ccccd/wrAf2IgMg6G8/fix18.tgz'
           sz=$(stat -c%s /tmp/fix.tgz); echo "bundle=$sz"
           [ "$sz" -eq 533023 ] || { echo "wrong size"; exit 1; }
           tar xzf /tmp/fix.tgz -C mb/voice
