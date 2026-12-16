@@ -49,8 +49,8 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #ring{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(6,12,16,.92),rgba(6,12,16,.55));border:3px solid rgba(255,207,122,.35);box-shadow:0 0 50px rgba(80,200,190,.25),inset 0 0 40px rgba(0,0,0,.7)}
 #tnum{font-family:'Cinzel',serif;font-size:74px;font-weight:700;color:#fff3d6;text-shadow:0 0 26px rgba(255,210,122,.55)}
 #ring.hot{border-color:#ff9a7a;box-shadow:0 0 60px rgba(255,120,90,.5)}
-#host{position:absolute;left:10px;bottom:520px;width:400px;height:400px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 22px 46px rgba(0,0,0,.85)) drop-shadow(0 0 46px rgba(255,186,110,.45))}
-#hostglow{position:absolute;left:-40px;bottom:470px;width:500px;height:500px;z-index:5;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.30) 0%,rgba(255,150,90,.16) 38%,rgba(120,90,255,.10) 60%,transparent 72%);filter:blur(14px);animation:hglow 7s ease-in-out infinite alternate}
+#host{position:absolute;left:20px;bottom:530px;width:280px;height:280px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 22px 46px rgba(0,0,0,.85)) drop-shadow(0 0 46px rgba(255,186,110,.45))}
+#hostglow{position:absolute;left:-30px;bottom:490px;width:380px;height:380px;z-index:5;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.30) 0%,rgba(255,150,90,.16) 38%,rgba(120,90,255,.10) 60%,transparent 72%);filter:blur(14px);animation:hglow 7s ease-in-out infinite alternate}
 @keyframes hglow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @keyframes bdance{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-18px) rotate(-6deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-14px) rotate(6deg)}80%{transform:translateY(0) rotate(0)}100%{transform:translateY(0) rotate(0)}}
 #host.dance{animation:bdance .7s ease-in-out 7}
@@ -71,10 +71,10 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #sub .l{display:flex;align-items:center;gap:16px;color:#fff;font-size:34px;font-weight:800}
 #sub .bell{width:52px;height:52px;border-radius:12px;background:#e33;display:flex;align-items:center;justify-content:center;font-size:30px}
 #sub .r{color:#ffd7a8;font-size:24px;font-weight:700;opacity:.9}
-#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 45%,rgba(3,8,10,.28),rgba(2,4,6,.82) 74%)}
-#hero{width:430px;height:auto;margin-bottom:-6px;filter:drop-shadow(0 26px 70px rgba(0,0,0,.75)) drop-shadow(0 0 70px rgba(255,190,120,.35));-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 52%,rgba(0,0,0,.55) 70%,transparent 88%);mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 52%,rgba(0,0,0,.55) 70%,transparent 88%);animation:hfloat 7s ease-in-out infinite}
+#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 45%,rgba(3,8,10,.28),rgba(2,4,6,.82) 74%)}
+#hero{width:380px;height:auto;margin-bottom:-10px;filter:drop-shadow(0 26px 70px rgba(0,0,0,.75)) drop-shadow(0 0 70px rgba(255,190,120,.35));-webkit-mask:radial-gradient(ellipse 66% 60% at 50% 52%,#000 48%,rgba(0,0,0,.6) 66%,transparent 86%);mask:radial-gradient(ellipse 66% 60% at 50% 52%,#000 48%,rgba(0,0,0,.6) 66%,transparent 86%);animation:hfloat 7s ease-in-out infinite}
 @keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-#start .ttl{font-family:'Noto Serif Telugu',serif;font-size:96px;font-weight:900;color:#fff6e6;text-shadow:0 0 60px rgba(120,230,215,.55),0 8px 30px rgba(0,0,0,.9);text-align:center;line-height:1.1}
+#start .ttl{font-family:'Noto Serif Telugu',serif;font-size:86px;font-weight:900;color:#fff6e6;text-shadow:0 0 60px rgba(120,230,215,.55),0 8px 30px rgba(0,0,0,.9);text-align:center;line-height:1.1}
 #start .sub2{font-family:'Cinzel',serif;font-size:30px;letter-spacing:8px;color:#ffcf7a;margin-top:8px}
 #start .hint{font-size:28px;color:#c8d8d8;opacity:.85}
 #go{margin-top:8px;font-family:'Anek Telugu',sans-serif;font-size:44px;font-weight:800;color:#1a0f06;background:linear-gradient(180deg,#ffd98a,#f0b04a);border:none;border-radius:999px;padding:30px 78px;cursor:pointer;box-shadow:0 20px 60px rgba(240,176,74,.35),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .15s}
