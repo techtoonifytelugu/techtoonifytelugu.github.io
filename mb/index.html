@@ -140,7 +140,7 @@ let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'bubu_t.webp',h:'bubu_h.webp',s:'bubu_s.webp',n:'bubu_n.webp'};
+const HOST={t:'char_t.svg',h:'char_h.svg',s:'char_s.svg',n:'char_n.svg'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
 function hostImg(k){$('host').style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';}
 
