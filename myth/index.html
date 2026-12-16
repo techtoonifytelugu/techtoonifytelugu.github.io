@@ -141,14 +141,14 @@ function fit(){
 addEventListener('resize',fit);fit();
 
 // ---- backgrounds
-const BGS=['../iplquiz/bg1.jpg','../iplquiz/bg2.jpg','../iplquiz/bg3.jpg'];
+const BGS=['../mb/bg1.jpg','../mb/bg2.jpg','../mb/bg3.jpg'];
 const layers=[$('L1'),$('L2'),$('L3')];
 BGS.forEach((src,i)=>{layers[i].style.backgroundImage='url("'+src+'")';});
 let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'../iplquiz/bubu_v2.png',h:'../iplquiz/bubu_v2.png',s:'../iplquiz/bubu_v2.png',n:'../iplquiz/bubu_v2.png'};
+const HOST={t:'../mb/bubu_t.webp',h:'../mb/bubu_h.webp',s:'../mb/bubu_s.webp',n:'../mb/bubu_n.webp'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
 function hostImg(k){const h=$('host');h.style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';h.classList.toggle('sad',k==='s');}
 
