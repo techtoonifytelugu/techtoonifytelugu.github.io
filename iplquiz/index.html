@@ -14,7 +14,9 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 .layer.on{opacity:1;animation:kb 42s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
 #grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,10,.55) 0%,rgba(2,6,10,.05) 30%,rgba(2,6,10,.12) 62%,rgba(2,6,10,.86) 88%,#030507 100%);pointer-events:none}
-#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 38%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.9) 100%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(4,6,12,.42) 62%,rgba(0,0,0,.72) 84%,rgba(0,0,0,.94) 100%)}
+#aurora{position:absolute;inset:-12%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.62;background:radial-gradient(ellipse at 18% 22%,rgba(255,168,76,.34),transparent 52%),radial-gradient(ellipse at 84% 18%,rgba(96,196,255,.28),transparent 55%),radial-gradient(ellipse at 70% 78%,rgba(226,86,140,.26),transparent 55%),radial-gradient(ellipse at 26% 84%,rgba(90,232,196,.22),transparent 55%);animation:aur 34s ease-in-out infinite alternate}
+@keyframes aur{0%{transform:translate3d(-2%,1%,0) scale(1.06) rotate(-1.5deg)}50%{opacity:.5}100%{transform:translate3d(3%,-2%,0) scale(1.16) rotate(1.5deg)}}
 #fog{position:absolute;inset:-10%;pointer-events:none;opacity:.5;background:
  radial-gradient(ellipse at 20% 70%,rgba(120,190,200,.10),transparent 60%),
  radial-gradient(ellipse at 80% 60%,rgba(150,180,220,.09),transparent 60%),
@@ -47,7 +49,9 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #ring{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(6,12,16,.92),rgba(6,12,16,.55));border:3px solid rgba(255,207,122,.35);box-shadow:0 0 50px rgba(80,200,190,.25),inset 0 0 40px rgba(0,0,0,.7)}
 #tnum{font-family:'Cinzel',serif;font-size:74px;font-weight:700;color:#fff3d6;text-shadow:0 0 26px rgba(255,210,122,.55)}
 #ring.hot{border-color:#ff9a7a;box-shadow:0 0 60px rgba(255,120,90,.5)}
-#host{position:absolute;left:24px;bottom:540px;width:260px;height:260px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
+#host{position:absolute;left:10px;bottom:520px;width:400px;height:400px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 22px 46px rgba(0,0,0,.85)) drop-shadow(0 0 46px rgba(255,186,110,.45))}
+#hostglow{position:absolute;left:-40px;bottom:470px;width:500px;height:500px;z-index:5;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.30) 0%,rgba(255,150,90,.16) 38%,rgba(120,90,255,.10) 60%,transparent 72%);filter:blur(14px);animation:hglow 7s ease-in-out infinite alternate}
+@keyframes hglow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
 @keyframes bdance{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-18px) rotate(-6deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-14px) rotate(6deg)}80%{transform:translateY(0) rotate(0)}100%{transform:translateY(0) rotate(0)}}
 #host.dance{animation:bdance .7s ease-in-out 7}
 #host.sad{animation:none;transform:rotate(-7deg) translateY(8px) scale(.96);filter:brightness(.68) saturate(.8) drop-shadow(0 14px 30px rgba(0,0,0,.85));transition:transform .45s ease,filter .45s ease}
@@ -67,7 +71,9 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #sub .l{display:flex;align-items:center;gap:16px;color:#fff;font-size:34px;font-weight:800}
 #sub .bell{width:52px;height:52px;border-radius:12px;background:#e33;display:flex;align-items:center;justify-content:center;font-size:30px}
 #sub .r{color:#ffd7a8;font-size:24px;font-weight:700;opacity:.9}
-#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 45%,rgba(3,8,10,.28),rgba(2,4,6,.82) 74%)}
+#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:radial-gradient(circle at 50% 45%,rgba(3,8,10,.28),rgba(2,4,6,.82) 74%)}
+#hero{width:520px;height:auto;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px rgba(255,190,120,.28);animation:hfloat 7s ease-in-out infinite}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 #start .ttl{font-family:'Noto Serif Telugu',serif;font-size:96px;font-weight:900;color:#fff6e6;text-shadow:0 0 60px rgba(120,230,215,.55),0 8px 30px rgba(0,0,0,.9);text-align:center;line-height:1.1}
 #start .sub2{font-family:'Cinzel',serif;font-size:30px;letter-spacing:8px;color:#ffcf7a;margin-top:8px}
 #start .hint{font-size:28px;color:#c8d8d8;opacity:.85}
@@ -82,7 +88,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 <body class="pre">
 <div id="viewport"><div id="stage">
   <div class="layer" id="L1"></div><div class="layer" id="L2"></div><div class="layer" id="L3"></div>
-  <div id="grade"></div><div id="vig"></div><div id="fog"></div><div id="flash"></div>
+  <div id="grade"></div><div id="aurora"></div><div id="vig"></div><div id="fog"></div><div id="flash"></div>
 
   <div id="top">
     <div class="chip">ప్రశ్న <b id="qi">1</b> / <span id="qn">0</span></div>
@@ -100,12 +106,14 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
   <div id="timer"><div id="ring"><div id="tnum">15</div></div></div>
   <div id="expwrap"><div id="explbl">వివరణ</div><div id="exptxt"></div></div>
 
+  <div id="hostglow"></div>
   <div id="host"></div>
   <div id="bub"></div>
 
   <div id="sub"><div class="l"><span class="bell">🔔</span> Subscribe చేయండి</div><div class="r">IPL మహా క్విజ్</div></div>
 
   <div id="start">
+    <img id="hero" src="bubu_v3.jpg" alt="">
     <div>
       <div class="ttl">IPL మహా క్విజ్</div>
       <div class="sub2">IPL · 2008 → 2025</div>
@@ -140,7 +148,7 @@ let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'../mb/char.png',h:'../mb/char.png',s:'../mb/char.png',n:'../mb/char.png'};
+const HOST={t:'bubu_v2.png',h:'bubu_v2.png',s:'bubu_v2.png',n:'bubu_v2.png'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
 function hostImg(k){const h=$('host');h.style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';h.classList.toggle('sad',k==='s');}
 
