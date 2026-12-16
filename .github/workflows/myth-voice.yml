@@ -1,0 +1,62 @@
+name: myth-voice
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'bundle URL (https)'
+        required: false
+      size:
+        description: 'exact byte size of the bundle'
+        required: false
+      dest:
+        description: 'destination folder, e.g. myth/voice or myth'
+        required: false
+        default: 'myth/voice'
+  push:
+    paths:
+      - 'mythvoice.txt'
+permissions:
+  contents: write
+concurrency:
+  group: myth-voice
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      IN_URL: ${{ inputs.url }}
+      IN_SIZE: ${{ inputs.size }}
+      IN_DEST: ${{ inputs.dest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack bundle
+        run: |
+          set -euo pipefail
+          url="$IN_URL"; want="$IN_SIZE"; dest="$IN_DEST"
+          if [ -z "$url" ] && [ -f mythvoice.txt ]; then
+            url=$(sed -n '1p' mythvoice.txt | tr -d '\r')
+            want=$(sed -n '2p' mythvoice.txt | tr -d '\r')
+            dest=$(sed -n '3p' mythvoice.txt | tr -d '\r')
+          fi
+          [ -n "$dest" ] || dest=myth/voice
+          echo "url=$url want=$want dest=$dest"
+          case "$dest" in myth|myth/*) ;; *) echo "dest must be myth or myth/*"; exit 1;; esac
+          case "$url" in https://*) ;; *) echo "bad url"; exit 1;; esac
+          curl -sSL -m 600 -o /tmp/b.tgz "$url"
+          got=$(stat -c%s /tmp/b.tgz); echo "got=$got want=$want"
+          [ "$got" -eq "$want" ] || { echo "size mismatch"; exit 1; }
+          if tar tzf /tmp/b.tgz | grep -E '^/|(^|/)\.\./'; then echo "unsafe paths in archive"; exit 1; fi
+          mkdir -p "$dest"
+          tar xzf /tmp/b.tgz -C "$dest"
+          echo "extracted:"; ls "$dest" | head -5
+          mp3=$(ls "$dest"/*.mp3 2>/dev/null | wc -l); echo "mp3=$mp3"
+          if [ "$mp3" -eq 0 ] && [ ! -f "$dest/index.html" ]; then echo "nothing usable extracted"; exit 1; fi
+      - name: Commit
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A myth
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "myth: deploy bundle"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
