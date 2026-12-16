@@ -13,19 +13,19 @@ jobs:
       - run: |
           set -e
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-          PAGE=$(curl -sSL -A "$UA" "https://tmpfiles.org/wiAO27y6LpHi/fix7.tar.gz")
-          URL=$(printf "%s" "$PAGE" | grep -oE "https://tmpfiles.org/dl/[^\"]+fix7[.]tar[.]gz" | head -1)
+          PAGE=$(curl -sSL -A "$UA" "https://tmpfiles.org/wQAV23y95LKX/x26.tar.gz")
+          URL=$(printf "%s" "$PAGE" | grep -oE "https://tmpfiles.org/dl/[^\"]+x26[.]tar[.]gz" | head -1)
           echo "URL=$URL"
           test -n "$URL"
-          curl -sSL -A "$UA" -o /tmp/f.tar.gz "$URL"
-          ls -l /tmp/f.tar.gz
-          echo "bfc35c7f979f4d12f53121467aba3442  /tmp/f.tar.gz" | md5sum -c -
-          rm -rf /tmp/f && mkdir -p /tmp/f
-          tar xzf /tmp/f.tar.gz -C /tmp/f
-          ls -l /tmp/f
-          cp -f /tmp/f/*.mp3 iplquiz/voice/
+          curl -sSL -A "$UA" -o /tmp/x.tar.gz "$URL"
+          ls -l /tmp/x.tar.gz
+          echo "a55c51096d0bb94bbab1463cf97fb28d  /tmp/x.tar.gz" | md5sum -c -
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          tar xzf /tmp/x.tar.gz -C /tmp/x
+          echo "count: $(ls /tmp/x/*.mp3 | wc -l)"
+          cp -f /tmp/x/*.mp3 iplquiz/voice/
           git config user.name "techtoonifytelugu"
           git config user.email "techtoonifytelugu@users.noreply.github.com"
           git add iplquiz/voice
-          git commit -m "IPL: 7 replacement clips"
+          git commit -m "IPL: clips for questions 292-317"
           git push
