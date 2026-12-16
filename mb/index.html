@@ -120,6 +120,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 <script>
 const $=id=>document.getElementById(id);
 const KEY='mb_seen_v1';
+const SKIP=new Set([65,94,113,121,178,199,207,216,253,256]);
 const SEEN=new Set();
 try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.forEach(x=>SEEN.add(x));}catch(e){}
 function saveSeen(){try{localStorage.setItem(KEY,JSON.stringify([...SEEN].slice(-4000)));}catch(e){}}
@@ -214,7 +215,7 @@ async function loadBank(){
       if(!r.ok) throw new Error('HTTP '+r.status);
       const d=await r.json();
       if(!Array.isArray(d)||!d.length) throw new Error('empty bank');
-      Q=d; BANK_OK=true; $('qn').textContent=Q.length;
+      Q=d.filter(q=>!SKIP.has(q.id)); BANK_OK=true; $('qn').textContent=Q.length;
       return Q.length;
     }catch(e){}
   }
