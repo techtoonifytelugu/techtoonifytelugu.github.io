@@ -1,0 +1,29 @@
+name: ipl-bg
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ipl-bg.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch backgrounds
+        run: |
+          curl -sSL -m 180 -o /tmp/bg.tgz 'https://tmpfiles.org/dl/1797413316.dfa48817f1dba20c/wvAT29W90wV2/iplbg.tgz'
+          sz=$(stat -c%s /tmp/bg.tgz); echo "bundle=$sz"
+          [ "$sz" -eq 1632917 ] || { echo "wrong size"; exit 1; }
+          mkdir -p iplquiz
+          tar xzf /tmp/bg.tgz -C iplquiz
+          ls -l iplquiz/bg1.jpg iplquiz/bg2.jpg iplquiz/bg3.jpg
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "ipl: supernatural backgrounds"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
