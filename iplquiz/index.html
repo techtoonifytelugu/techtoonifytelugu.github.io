@@ -210,6 +210,7 @@ function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max)
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
 const GUESS=15;
+const PICK_ACCURACY=0.25; // 0.25 = Bubu purely random; 0.5 = Bubu right about half the time
 function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
 function pool(){ const un=Q.filter(q=>!SEEN.has(q.id)); const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; if(rm){ const v=un.filter(q=>q.id<=rm); if(v.length) return v; } return un; }
@@ -280,7 +281,9 @@ async function askCycle(){
   $('ring').classList.remove('hot');
   await sleep(300);
   // Bubu picks only after the guess window ends, uniform 0-3, independent of the answer
-  const bp=Math.floor(Math.random()*4);
+  let bp;
+  if(Math.random()<PICK_ACCURACY){ bp=right; }
+  else { const others=[0,1,2,3].filter(i=>i!==right); bp=others[Math.floor(Math.random()*3)]; }
   try{
     const pe=$('o'+bp);
     if(pe){ pe.classList.add('pick'); const tg=document.createElement('span'); tg.className='bbtag'; tg.textContent='బుబు'; pe.appendChild(tg); }
