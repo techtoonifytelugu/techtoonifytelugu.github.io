@@ -113,7 +113,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
   <div id="sub"><div class="l"><span class="bell">🔔</span> Subscribe చేయండి</div><div class="r">పురాణ మహా క్విజ్</div></div>
 
   <div id="start">
-    <img id="hero" src="../iplquiz/bubu_v3.jpg" alt="">
+    <img id="hero" src="../mb/char.png" alt="">
     <div>
       <div class="ttl">పురాణ మహా క్విజ్</div>
       <div class="sub2">రామాయణం · భాగవతం · పురాణాలు · దేవుళ్లు</div>
@@ -148,7 +148,7 @@ let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'../mb/bubu_t.webp',h:'../mb/bubu_h.webp',s:'../mb/bubu_s.webp',n:'../mb/bubu_n.webp'};
+const HOST={t:'../mb/char.png',h:'../mb/char.png',s:'../mb/char.png',n:'../mb/char.png'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
 function hostImg(k){const h=$('host');h.style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';h.classList.toggle('sad',k==='s');}
 
