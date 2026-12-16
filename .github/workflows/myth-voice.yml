@@ -58,6 +58,7 @@ jobs:
           set -e
           git config user.name github-actions
           git config user.email actions@github.com
+          git rm -q --ignore-unmatch mv-*.tgz || true
           git add -A myth
           if git diff --cached --quiet; then echo nothing; exit 0; fi
           git commit -m "myth: deploy bundle"
