@@ -1,0 +1,20 @@
+name: cleanup
+on:
+  push:
+    paths:
+      - "cleanup.trigger"
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          git config user.name "techtoonifytelugu"
+          git config user.email "techtoonifytelugu@users.noreply.github.com"
+          git rm --quiet iplbg.part* iplbundle.part* probe2m.bin tiny.txt .github/workflows/iplbundle.yml 2>/dev/null || true
+          git status --short | head
+          git commit -m "cleanup: remove upload parts and probe files" || exit 0
+          git push
