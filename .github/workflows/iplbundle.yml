@@ -11,14 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract bundle
-        if: hashFiles('iplbundle.part0') != ''
         run: |
           set -e
-          ls -l iplbundle.part*
-          if [ ! -f iplbundle.part0 ] || [ ! -f iplbundle.part1 ] || [ ! -f iplbundle.part2 ]; then
-            echo "waiting for all parts"; exit 0
-          fi
-          cat iplbundle.part0 iplbundle.part1 iplbundle.part2 > /tmp/b.tgz
+          ls -l iplbundle.part* || true
+          if [ ! -f iplbundle.part4 ]; then echo "waiting for all parts"; exit 0; fi
+          cat $(ls iplbundle.part* | sort) > /tmp/b.tgz
           ls -l /tmp/b.tgz
           echo "8cf0a0f4110495c25d30cb0eabd5eef2  /tmp/b.tgz" | md5sum -c -
           rm -rf /tmp/b && mkdir -p /tmp/b
@@ -31,13 +28,12 @@ jobs:
           echo "mp3 count: $(ls iplquiz/voice/*.mp3 | wc -l)"
           cat iplquiz/voice/manifest.json
       - name: Commit
-        if: hashFiles('iplbundle.part0') != '' && hashFiles('iplbundle.part2') != ''
         run: |
           set -e
-          if [ ! -f iplbundle.part2 ]; then echo "not all parts"; exit 0; fi
+          if [ ! -f iplbundle.part4 ]; then echo "not all parts"; exit 0; fi
           git config user.name "techtoonifytelugu"
           git config user.email "techtoonifytelugu@users.noreply.github.com"
-          git rm --quiet iplbundle.part0 iplbundle.part1 iplbundle.part2
+          git rm --quiet iplbundle.part* tiny.txt || true
           git add iplquiz
           git commit -m "IPL: voice clips + supernatural backgrounds"
           git push
