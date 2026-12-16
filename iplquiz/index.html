@@ -161,7 +161,7 @@ function thunder(){ try{const c=ac();if(!c)return;const b=c.createBuffer(1,c.sam
 let spVoice=null;
 function pickVoice(){ try{const vs=speechSynthesis.getVoices();spVoice=vs.find(v=>/te[-_]IN/i.test(v.lang))||vs.find(v=>/^te/i.test(v.lang))||null;}catch(e){} }
 try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}catch(e){}
-function say(txt){ return new Promise(r=>{ try{ if(!txt){return r();} const u=new SpeechSynthesisUtterance(txt); if(spVoice)u.voice=spVoice; u.lang='te-IN'; u.rate=.92; u.pitch=.95; let done=false; const fin=()=>{if(!done){done=true;r()}}; u.onend=fin;u.onerror=fin; speechSynthesis.speak(u); setTimeout(fin,11000);}catch(e){r()} }); }
+function say(txt){ return new Promise(r=>{ try{ if(!txt){return r();} const u=new SpeechSynthesisUtterance(txt); if(spVoice)u.voice=spVoice; u.lang='te-IN'; u.rate=.92; u.pitch=.95; let done=false; const fin=()=>{if(!done){done=true;r()}}; u.onend=fin;u.onerror=fin; speechSynthesis.speak(u); const cap=Math.min(30000,Math.max(6000,txt.length*200)); setTimeout(fin,cap);}catch(e){r()} }); }
 function hush(){ try{speechSynthesis.cancel()}catch(e){} }
 let VMAP=null;
 async function loadVoiceMap(){
@@ -174,17 +174,20 @@ async function loadVoiceMap(){
   }catch(e){ VMAP=null; }
   return VMAP;
 }
+let CUR=null;
 function playOne(src,maxMs){
   return new Promise(res=>{
     try{
+      if(CUR){ try{CUR.pause();}catch(e){} CUR=null; }
       const a=new Audio(src);
-      a.preload='auto';
-      let done=false;
-      const fin=ok=>{ if(done) return; done=true; try{a.pause()}catch(e){} res(ok); };
+      CUR=a; a.preload='auto';
+      let done=false, t1=null, t2=null;
+      const fin=ok=>{ if(done) return; done=true; try{a.pause();}catch(e){} if(CUR===a) CUR=null; clearTimeout(t1); clearTimeout(t2); res(ok); };
       a.onended=()=>fin(true);
       a.onerror=()=>fin(false);
+      a.onloadedmetadata=()=>{ clearTimeout(t1); const d=(isFinite(a.duration)&&a.duration>0)?a.duration*1000:0; if(!maxMs&&d) t2=setTimeout(()=>fin(false), d+6000); };
       a.play().then(()=>{}).catch(()=>fin(false));
-      setTimeout(()=>fin(false), maxMs||45000);
+      t1=setTimeout(()=>fin(false), maxMs||90000);
     }catch(e){ res(false); }
   });
 }
@@ -268,12 +271,9 @@ async function askCycle(){
   const {right,q}=st;
   $('timer').style.visibility='';
   $('tnum').textContent=GUESS;
-  let bp=-1;
-  let picked=false; const pickAt=3000+Math.random()*5000;
   const t0=performance.now(); const D=GUESS*1000; let lastS=-1;
   while(performance.now()-t0<D){
     const el=performance.now()-t0;
-    if(!picked && el>=pickAt){ picked=true; bp=Math.floor(Math.random()*4); const pe=$('o'+bp); if(pe){pe.classList.add('pick'); const tg=document.createElement('span'); tg.className='bbtag'; tg.textContent='బుబు'; pe.appendChild(tg);} bub('నా ఊహ: '+'ABCD'[bp]+'! · My guess: '+'ABCD'[bp]+'!',3200); tone(700,0,0.12,'triangle',0.1); }
     const s=Math.ceil((D-el)/1000);
     if(s!==lastS){ lastS=s; $('tnum').textContent=s; if(s<=5){ $('ring').classList.add('hot'); tick(); } else { $('ring').classList.remove('hot'); } }
     if(s===8) heartbeat();
@@ -281,7 +281,16 @@ async function askCycle(){
   }
   $('tnum').textContent='0';
   $('ring').classList.remove('hot');
-  await sleep(400);
+  await sleep(300);
+  // Bubu picks only after the guess window ends, uniform 0-3, independent of the answer
+  const bp=Math.floor(Math.random()*4);
+  try{
+    const pe=$('o'+bp);
+    if(pe){ pe.classList.add('pick'); const tg=document.createElement('span'); tg.className='bbtag'; tg.textContent='బుబు'; pe.appendChild(tg); }
+    bub('నా ఊహ: '+'ABCD'[bp]+'! · My guess: '+'ABCD'[bp]+'!',3200); tone(700,0,0.12,'triangle',0.1);
+  }catch(e){}
+  window.__lastPick={bp:bp, right:right, t:Date.now()};
+  await sleep(700);
   // reveal
   $('o'+right).classList.add('ok');
   for(let i=0;i<4;i++){ if(i!==right) $('o'+i).classList.add('bad'); }
