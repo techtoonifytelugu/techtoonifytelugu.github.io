@@ -4,10 +4,10 @@
 <title>మహాభారతం · Epic Quiz</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;900&family=Anek+Telugu:wght@500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;900&family=Noto+Sans+Telugu:wght@500;600;700;800&family=Anek+Telugu:wght@500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telugu',system-ui,sans-serif}
+html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telugu',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#0b1418,#030507 70%)}
 #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;background:#05070a}
 .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;will-change:opacity,transform}
@@ -29,41 +29,41 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #titlebar{position:absolute;top:104px;left:0;right:0;text-align:center;z-index:5;opacity:.92}
 #titlebar .t{font-family:'Noto Serif Telugu',serif;font-weight:900;font-size:40px;color:#f6efe0;text-shadow:0 3px 18px rgba(0,0,0,.9),0 0 34px rgba(255,200,120,.35);letter-spacing:.5px}
 #titlebar .s{font-family:'Cinzel',serif;font-size:20px;letter-spacing:4px;color:#ffcf7a;opacity:.85;margin-top:2px}
-#cardwrap{position:absolute;left:56px;right:56px;top:190px;z-index:7}
-#card{position:relative;border-radius:34px;padding:40px 38px 34px;background:linear-gradient(165deg,rgba(12,20,26,.9),rgba(6,10,14,.94));border:1px solid rgba(230,200,150,.28);box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+#cardwrap{position:absolute;left:44px;right:44px;top:164px;z-index:7}
+#card{position:relative;border-radius:34px;padding:42px 40px 38px;background:linear-gradient(165deg,rgba(12,20,26,.9),rgba(6,10,14,.94));border:1px solid rgba(230,200,150,.28);box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
 #card:before{content:"";position:absolute;inset:-2px;border-radius:36px;background:linear-gradient(120deg,rgba(255,207,122,.35),transparent 35%,transparent 65%,rgba(255,210,122,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;pointer-events:none}
 #kind{font-size:22px;letter-spacing:3px;color:#ffcf7a;font-weight:800;text-transform:uppercase;opacity:.9;margin-bottom:14px}
-#ask{font-family:'Noto Serif Telugu',serif;font-weight:700;font-size:46px;line-height:1.28;color:#fff8ea;text-shadow:0 2px 16px rgba(0,0,0,.8)}
-#asken{margin-top:12px;font-size:23px;color:#b9cdd0;line-height:1.35;font-weight:500}
-#opts{position:absolute;left:56px;right:56px;top:790px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.opt{position:relative;min-height:150px;border-radius:26px;padding:24px 24px 22px;background:linear-gradient(160deg,rgba(14,22,28,.88),rgba(7,11,15,.92));border:1px solid rgba(220,195,150,.22);color:#eef6f4;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,background .35s,border-color .35s,box-shadow .35s}
-.opt small{position:absolute;top:14px;left:20px;font-family:'Cinzel',serif;font-size:20px;letter-spacing:2px;color:#ffcf7a;opacity:.9}
-.opt b{font-family:'Noto Serif Telugu',serif;font-size:33px;font-weight:700;line-height:1.2;margin-top:16px}
-.opt em{font-style:normal;font-size:20px;color:#a9c0c4;margin-top:6px}
+#ask{font-family:'Noto Sans Telugu',sans-serif;font-weight:800;font-size:60px;line-height:1.24;letter-spacing:-.2px;color:#fffdf6;text-shadow:0 2px 4px rgba(0,0,0,.95),0 6px 26px rgba(0,0,0,.9)}
+#asken{margin-top:12px;font-size:24px;color:#b9cdd0;line-height:1.35;font-weight:500}
+#opts{position:absolute;left:44px;right:44px;top:600px;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.opt{position:relative;min-height:230px;border-radius:28px;padding:28px 26px 24px;background:linear-gradient(160deg,rgba(14,22,28,.88),rgba(7,11,15,.92));border:1px solid rgba(220,195,150,.22);color:#eef6f4;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,background .35s,border-color .35s,box-shadow .35s}
+.opt small{position:absolute;top:16px;left:22px;font-family:'Cinzel',serif;font-size:22px;letter-spacing:2px;color:#ffcf7a;opacity:.9}
+.opt b{font-family:'Noto Sans Telugu',sans-serif;font-size:42px;font-weight:700;line-height:1.22;letter-spacing:-.2px;margin-top:14px;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.opt em{font-style:normal;font-size:21px;color:#a9c0c4;margin-top:6px}
 .opt.ok{background:linear-gradient(160deg,rgba(22,64,48,.95),rgba(10,30,24,.96));border-color:#4ce0a4;box-shadow:0 0 40px rgba(76,224,164,.35);transform:translateY(-4px)}
 .opt.bad{background:linear-gradient(160deg,rgba(64,18,22,.9),rgba(26,8,10,.94));border-color:#e05a6a;opacity:.85}
 .opt.pick{outline:3px solid rgba(255,210,122,.9);outline-offset:2px}
-#timer{position:absolute;left:0;right:0;bottom:390px;display:flex;justify-content:center;z-index:8}
+#timer{position:absolute;left:0;right:0;bottom:640px;display:flex;justify-content:center;z-index:8}
 #ring{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(6,12,16,.92),rgba(6,12,16,.55));border:3px solid rgba(255,207,122,.35);box-shadow:0 0 50px rgba(80,200,190,.25),inset 0 0 40px rgba(0,0,0,.7)}
 #tnum{font-family:'Cinzel',serif;font-size:74px;font-weight:700;color:#fff3d6;text-shadow:0 0 26px rgba(255,210,122,.55)}
 #ring.hot{border-color:#ff9a7a;box-shadow:0 0 60px rgba(255,120,90,.5)}
-#host{position:absolute;left:24px;bottom:150px;width:300px;height:300px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
+#host{position:absolute;left:24px;bottom:600px;width:300px;height:300px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
 @keyframes bdance{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-18px) rotate(-6deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-14px) rotate(6deg)}80%{transform:translateY(0) rotate(0)}100%{transform:translateY(0) rotate(0)}}
 #host.dance{animation:bdance .7s ease-in-out 7}
 #host.sad{animation:none;transform:rotate(-7deg) translateY(8px) scale(.96);filter:brightness(.68) saturate(.8) drop-shadow(0 14px 30px rgba(0,0,0,.85));transition:transform .45s ease,filter .45s ease}
-#bub{position:absolute;left:305px;bottom:300px;max-width:620px;z-index:9;background:rgba(22,24,28,.93);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:14px 24px 16px;font-size:27px;font-weight:700;line-height:1.3;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+#bub{position:absolute;left:305px;bottom:700px;max-width:620px;z-index:9;background:rgba(22,24,28,.95);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:14px 24px 16px;font-family:'Noto Sans Telugu',sans-serif;font-size:29px;font-weight:700;line-height:1.3;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 #bub .nm{display:block;font-size:18px;letter-spacing:1px;color:#ffd77a;font-weight:800;margin-bottom:5px}
 .bbtag{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#ffd77a;color:#20160a;font-size:19px;font-weight:800;padding:5px 14px;border-radius:999px}
 #bub.show{opacity:1;transform:translateY(0)}
 #bub:after{content:"";position:absolute;left:-15px;bottom:26px;border:14px solid transparent;border-right-color:rgba(22,24,28,.93)}
-#expwrap{position:absolute;left:56px;right:56px;bottom:470px;z-index:8;background:linear-gradient(160deg,rgba(8,16,20,.95),rgba(4,8,12,.97));border:1px solid rgba(255,207,122,.35);border-radius:26px;padding:24px 28px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+#expwrap{position:absolute;left:360px;right:44px;bottom:560px;z-index:8;background:linear-gradient(160deg,rgba(8,16,20,.95),rgba(4,8,12,.97));border:1px solid rgba(255,207,122,.35);border-radius:26px;padding:24px 28px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
 #expwrap.show{opacity:1;transform:translateY(0)}
 #explbl{font-family:'Cinzel',serif;font-size:19px;letter-spacing:3px;color:#ffcf7a;margin-bottom:8px}
-#exptxt{font-family:'Noto Serif Telugu',serif;font-size:29px;line-height:1.42;color:#eef6f4}
+#exptxt{font-family:'Noto Sans Telugu',sans-serif;font-weight:600;font-size:32px;line-height:1.45;color:#f2fbf8;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 #conf{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
 #conf i{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(1980px) rotate(540deg);opacity:.9}}
-#sub{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:linear-gradient(180deg,rgba(120,16,24,.0),rgba(132,18,26,.96) 40%,#8d1119 100%);border-top:1px solid rgba(255,210,122,.35)}
+#sub{position:absolute;left:0;right:0;bottom:400px;height:140px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:linear-gradient(180deg,rgba(120,16,24,.0),rgba(132,18,26,.96) 40%,#8d1119 100%);border-top:1px solid rgba(255,210,122,.35)}
 #sub .l{display:flex;align-items:center;gap:16px;color:#fff;font-size:34px;font-weight:800}
 #sub .bell{width:52px;height:52px;border-radius:12px;background:#e33;display:flex;align-items:center;justify-content:center;font-size:30px}
 #sub .r{color:#ffd7a8;font-size:24px;font-weight:700;opacity:.9}
