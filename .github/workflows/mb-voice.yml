@@ -1,0 +1,30 @@
+name: mb-voice
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mb-voice.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack voice
+        run: |
+          curl -sSL -m 300 -o /tmp/voice.tgz 'https://tmpfiles.org/dl/1797390878.2ce786583ff54473/wQAq25lgvUXX/mb_voice.tgz'
+          sz=$(stat -c%s /tmp/voice.tgz); echo "bundle=$sz"
+          [ "$sz" -eq 13027182 ] || { echo "wrong bundle size"; exit 1; }
+          mkdir -p mb/voice
+          tar xzf /tmp/voice.tgz -C mb/voice
+          c=$(ls mb/voice/*.mp3 | wc -l); echo "files=$c"
+          [ "$c" -ge 514 ] || { echo "expected 514 clips"; exit 1; }
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "mb: voice clips"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
