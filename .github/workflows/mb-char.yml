@@ -1,0 +1,27 @@
+name: mb-char
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mb-char.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch character
+        run: |
+          curl -sSL -m 120 -o mb/char.png 'https://tmpfiles.org/dl/1797394253.832c9bfe6a82bc1d/wMA12A699unJ/char.png'
+          sz=$(stat -c%s mb/char.png); echo "char=$sz"
+          [ "$sz" -eq 159281 ] || { echo "wrong size"; exit 1; }
+          md5sum mb/char.png
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "mb: real white Bubu character image"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
