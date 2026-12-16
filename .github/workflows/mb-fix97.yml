@@ -1,0 +1,28 @@
+name: mb-fix97
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mb-fix97.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace clips
+        run: |
+          curl -sSL -m 120 -o /tmp/fix.tgz 'https://tmpfiles.org/dl/1797391277.f45375171e0ff46b/wOAF2Hl32Fm9/fix97.tgz'
+          sz=$(stat -c%s /tmp/fix.tgz); echo "bundle=$sz"
+          [ "$sz" -eq 52523 ] || { echo "wrong size"; exit 1; }
+          tar xzf /tmp/fix.tgz -C mb/voice
+          ls -l mb/voice/q097.mp3 mb/voice/e097.mp3
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "mb: corrected q097 clips"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
