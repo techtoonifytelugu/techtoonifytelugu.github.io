@@ -1,8 +1,10 @@
-name: ipl bundle
+name: ipl deploy
 on:
   push:
     paths:
-      - 'iplbundle.part*'
+      - "iplbundle.part*"
+      - ".github/workflows/iplbundle.yml"
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,14 +12,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract bundle
+      - name: Check
+        id: chk
+        run: |
+          if [ -f iplquiz/voice/q291.mp3 ] && [ -f iplquiz/bg1.jpg ]; then echo "done=true" >> $GITHUB_OUTPUT; else echo "done=false" >> $GITHUB_OUTPUT; fi
+      - name: Fetch and extract
+        if: steps.chk.outputs.done != "true"
         run: |
           set -e
-          ls -l iplbundle.part* || true
-          missing=0
-          for i in 0 1 2 3 4 5 6 7 8; do [ -f iplbundle.part$i ] || missing=1; done
-          if [ "$missing" = "1" ]; then echo "waiting for all parts"; exit 0; fi
-          cat $(ls iplbundle.part* | sort) > /tmp/b.tgz
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          PAGE=$(curl -sSL -A "$UA" "https://tmpfiles.org/wRAi2l0CBFTt/iplbundle.tgz")
+          URL=$(printf "%s" "$PAGE" | grep -oE "https://tmpfiles.org/dl/[^\"]+iplbundle[.]tgz" | head -1)
+          echo "URL=$URL"
+          test -n "$URL"
+          curl -sSL -A "$UA" -o /tmp/b.tgz "$URL"
           ls -l /tmp/b.tgz
           echo "8cf0a0f4110495c25d30cb0eabd5eef2  /tmp/b.tgz" | md5sum -c -
           rm -rf /tmp/b && mkdir -p /tmp/b
@@ -27,14 +35,11 @@ jobs:
           cp -f /tmp/b/voice/*.mp3 iplquiz/voice/
           cp -f /tmp/b/voice/manifest.json iplquiz/voice/manifest.json
           cp -f /tmp/b/bg1.jpg /tmp/b/bg2.jpg /tmp/b/bg3.jpg iplquiz/
-          echo "mp3 count: $(ls iplquiz/voice/*.mp3 | wc -l)"
-          cat iplquiz/voice/manifest.json
+          echo "mp3: $(ls iplquiz/voice/*.mp3 | wc -l)"
       - name: Commit
+        if: steps.chk.outputs.done != "true"
         run: |
           set -e
-          missing=0
-          for i in 0 1 2 3 4 5 6 7 8; do [ -f iplbundle.part$i ] || missing=1; done
-          if [ "$missing" = "1" ]; then echo "not all parts"; exit 0; fi
           git config user.name "techtoonifytelugu"
           git config user.email "techtoonifytelugu@users.noreply.github.com"
           git rm --quiet iplbundle.part* tiny.txt probe*.bin probe*.txt 2>/dev/null || true
