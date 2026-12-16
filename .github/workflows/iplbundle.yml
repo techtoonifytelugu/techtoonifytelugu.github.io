@@ -14,7 +14,9 @@ jobs:
         run: |
           set -e
           ls -l iplbundle.part* || true
-          if [ ! -f iplbundle.part4 ]; then echo "waiting for all parts"; exit 0; fi
+          missing=0
+          for i in 0 1 2 3 4 5 6 7 8; do [ -f iplbundle.part$i ] || missing=1; done
+          if [ "$missing" = "1" ]; then echo "waiting for all parts"; exit 0; fi
           cat $(ls iplbundle.part* | sort) > /tmp/b.tgz
           ls -l /tmp/b.tgz
           echo "8cf0a0f4110495c25d30cb0eabd5eef2  /tmp/b.tgz" | md5sum -c -
@@ -30,10 +32,12 @@ jobs:
       - name: Commit
         run: |
           set -e
-          if [ ! -f iplbundle.part4 ]; then echo "not all parts"; exit 0; fi
+          missing=0
+          for i in 0 1 2 3 4 5 6 7 8; do [ -f iplbundle.part$i ] || missing=1; done
+          if [ "$missing" = "1" ]; then echo "not all parts"; exit 0; fi
           git config user.name "techtoonifytelugu"
           git config user.email "techtoonifytelugu@users.noreply.github.com"
-          git rm --quiet iplbundle.part* tiny.txt || true
+          git rm --quiet iplbundle.part* tiny.txt probe*.bin probe*.txt 2>/dev/null || true
           git add iplquiz
           git commit -m "IPL: voice clips + supernatural backgrounds"
           git push
