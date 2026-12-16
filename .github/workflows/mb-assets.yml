@@ -1,0 +1,39 @@
+name: mb-assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mbv-*.dat'
+      - '.github/workflows/mb-assets.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check parts
+        id: chk
+        run: |
+          echo "go=0" >> $GITHUB_OUTPUT
+          n=$(ls mbv-*.dat 2>/dev/null | wc -l); echo "parts=$n"
+          [ "$n" -ge 6 ] || { echo "waiting for all parts"; exit 0; }
+          cat $(ls mbv-*.dat | sort) | base64 -d > /tmp/assets.tgz
+          sz=$(stat -c%s /tmp/assets.tgz); echo "bundle=$sz"
+          [ "$sz" -eq 1004308 ] || { echo "bundle size mismatch"; exit 1; }
+          echo "go=1" >> $GITHUB_OUTPUT
+      - name: Unpack
+        if: steps.chk.outputs.go == '1'
+        run: |
+          mkdir -p mb
+          tar xzf /tmp/assets.tgz -C mb
+          ls -l mb
+          [ -f mb/bg1.jpg ] && [ -f mb/bg3.jpg ] && [ -f mb/bubu_h.webp ] || { echo "missing files"; exit 1; }
+      - name: Commit
+        if: steps.chk.outputs.go == '1'
+        run: |
+          rm -f mbv-*.dat
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo nothing; else git commit -m "mb: backgrounds and bubu" && git push; fi
