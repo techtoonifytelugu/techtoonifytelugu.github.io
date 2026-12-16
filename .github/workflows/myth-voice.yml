@@ -41,11 +41,14 @@ jobs:
           [ -n "$dest" ] || dest=myth/voice
           echo "url=$url want=$want dest=$dest"
           case "$dest" in myth|myth/*) ;; *) echo "dest must be myth or myth/*"; exit 1;; esac
-          if [ "$url" = "parts" ]; then
-            ls mvpart-*.bin > /tmp/parts.lst 2>/dev/null || true
+          if [ "${url#parts}" != "$url" ]; then
+            prefix="${url#parts:}"
+            if [ "$prefix" = "parts" ]; then prefix="mvpart-"; fi
+            ls ${prefix}*.bin > /tmp/parts.lst 2>/dev/null || true
             n=$(wc -l < /tmp/parts.lst)
-            echo "parts=$n"
-            [ "$n" -ge 1 ] || { echo "no mvpart-*.bin parts committed"; exit 1; }
+            echo "prefix=$prefix parts=$n"
+            cat /tmp/parts.lst
+            [ "$n" -ge 1 ] || { echo "no parts committed for prefix $prefix"; exit 1; }
             cat $(cat /tmp/parts.lst) > /tmp/b.tgz
           else
             case "$url" in https://*) ;; *) echo "bad url"; exit 1;; esac
