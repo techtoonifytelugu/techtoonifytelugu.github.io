@@ -175,14 +175,17 @@ async function loadVoiceMap(){
   return VMAP;
 }
 let CUR=null;
+const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function getA(){ if(!CUR){ CUR=new Audio(); CUR.preload='auto'; } return CUR; }
 function playOne(src,maxMs){
   return new Promise(res=>{
     try{
-      if(CUR){ try{CUR.pause();}catch(e){} CUR=null; }
-      const a=new Audio(src);
-      CUR=a; a.preload='auto';
+      const a=getA();
+      a.onended=null; a.onerror=null; a.onloadedmetadata=null;
+      try{ a.pause(); }catch(e){}
+      a.src=src;
       let done=false, t1=null, t2=null;
-      const fin=ok=>{ if(done) return; done=true; try{a.pause();}catch(e){} if(CUR===a) CUR=null; clearTimeout(t1); clearTimeout(t2); res(ok); };
+      const fin=ok=>{ if(done) return; done=true; try{a.pause();}catch(e){} clearTimeout(t1); clearTimeout(t2); res(ok); };
       a.onended=()=>fin(true);
       a.onerror=()=>fin(false);
       a.onloadedmetadata=()=>{ clearTimeout(t1); const d=(isFinite(a.duration)&&a.duration>0)?a.duration*1000:0; if(!maxMs&&d) t2=setTimeout(()=>fin(false), d+6000); };
@@ -194,8 +197,11 @@ function playOne(src,maxMs){
 async function playClip(name,maxMs){
   if(!name) return false;
   const base='voice/'+name;
-  if(await playOne(base+'.mp3',maxMs)) return true;
-  return await playOne(base+'.wav',maxMs);
+  for(let i=0;i<2;i++){
+    if(await playOne(base+'.mp3',maxMs)) return true;
+    await new Promise(r=>setTimeout(r,200));
+  }
+  return false;
 }
 function pad3(n){ return String(n).padStart(3,'0'); }
 function clipReadout(id){ try{ if(!VMAP||!VMAP.readout_max||id>VMAP.readout_max) return null; return 'q'+pad3(id); }catch(e){ return null; } }
@@ -249,16 +255,7 @@ async function nextQuestion(){
   $('timer').style.visibility='hidden';
   await sleep(900);
   const rc=clipReadout(q.id);
-  let spoke=false;
-  if(rc){ bub('ప్రశ్న, ఆప్షన్లు వినండి…',3000); spoke=await playClip(rc); }
-  if(!spoke){
-    await say(q.ask);
-    for(let i=0;i<opts.length;i++){
-      const L='ABCD'[i];
-      bub('ఆప్షన్ '+L+': '+opts[i].o[0],2400);
-      await say('ఆప్షన్ '+L+'. '+opts[i].o[0]);
-    }
-  }
+  if(rc){ bub('ప్రశ్న, ఆప్షన్లు వినండి…',3000); const ok=await playClip(rc); if(!ok) await sleep(1500); }
   bub('మీరు చెప్పండి… 🤔',2200);
   return {right:right, q:q, opts:opts};
 }
@@ -290,6 +287,7 @@ async function askCycle(){
     bub('నా ఊహ: '+'ABCD'[bp]+'! · My guess: '+'ABCD'[bp]+'!',3200); tone(700,0,0.12,'triangle',0.1);
   }catch(e){}
   window.__lastPick={bp:bp, right:right, t:Date.now()};
+  try{ window.__picks=window.__picks||[]; window.__picks.push({bp:bp,right:right,t:Date.now(),id:q.id}); }catch(e){}
   await sleep(700);
   // reveal
   $('o'+right).classList.add('ok');
@@ -298,17 +296,17 @@ async function askCycle(){
   $('timer').style.visibility='hidden';
   if(won){
     score++; $('sc').textContent=score; hostImg('h'); win(); confetti(); $('host').classList.add('dance'); setTimeout(()=>{try{$('host').classList.remove('dance')}catch(e){}},5200); bub('Congratulations బుబు! 👏',4200);
-    if(!(VMAP&&VMAP.ok&&await playClip(VMAP.ok))) await say('Congratulations! బుబు సరైన సమాధానం చెప్పింది.');
+    if(VMAP&&VMAP.ok) await playClip(VMAP.ok);
   } else {
     hostImg('s'); lose(); $('host').classList.remove('dance'); bub('ఈ సారి కాదు 😢',4200);
-    if(!(VMAP&&VMAP.no&&await playClip(VMAP.no))) await say('ఈ సారి కాదు.');
+    if(VMAP&&VMAP.no) await playClip(VMAP.no);
   }
   await sleep(900);
   const exp=(q.exp||q.note||'').trim();
   if(exp){
     $('exptxt').textContent=exp; $('expwrap').classList.add('show');
     const ec=clipExplain(q.id);
-    if(!(ec&&await playClip(ec))) await say(exp);
+    if(ec) await playClip(ec);
     await sleep(3800); $('expwrap').classList.remove('show');
   }
   await sleep(500);
@@ -330,6 +328,7 @@ function endGame(){
 $('go').onclick=async()=>{
   if(!BANK_OK){ location.reload(); return; }
   try{ ac(); if(AC && AC.state!=='running') await AC.resume(); }catch(e){}
+  try{ const a=getA(); a.muted=true; a.src=SILENT; await a.play().catch(()=>{}); a.pause(); a.currentTime=0; a.muted=false; a.src=''; }catch(e){}
   $('start').style.display='none';
   document.body.classList.remove('pre');
   run();
