@@ -1,0 +1,30 @@
+name: qswap
+on:
+  push:
+    paths:
+      - "qswap.trigger"
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+          PAGE=$(curl -sSL -A "$UA" "https://tmpfiles.org/wWAZ2ebsFkSG/qswap.tar.gz")
+          URL=$(printf "%s" "$PAGE" | grep -oE "https://tmpfiles.org/dl/[^\"]+qswap[.]tar[.]gz" | head -1)
+          echo "URL=$URL"
+          test -n "$URL"
+          curl -sSL -A "$UA" -o /tmp/qswap.tar.gz "$URL"
+          echo "8c524d4ca40a56b4eea6d907ceeeb0ee  /tmp/qswap.tar.gz" | md5sum -c -
+          rm -rf /tmp/q && mkdir -p /tmp/q
+          tar xzf /tmp/qswap.tar.gz -C /tmp/q
+          echo "count: $(ls /tmp/q/*.mp3 | wc -l)"
+          cp -f /tmp/q/*.mp3 iplquiz/voice/
+          git config user.name "techtoonifytelugu"
+          git config user.email "techtoonifytelugu@users.noreply.github.com"
+          git add iplquiz/voice
+          git commit -m "IPL: shuffled read-out clips (335)" || true
+          git push
