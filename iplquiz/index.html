@@ -210,7 +210,7 @@ function clipExplain(id){ try{ if(!VMAP||!VMAP.explain_max||id>VMAP.explain_max)
 // ---- bank
 let Q=[],qi=0,score=0,running=false;
 const GUESS=15;
-const PICK_ACCURACY=0.25; // 0.25 = Bubu purely random; 0.5 = Bubu right about half the time
+const PICK_ACCURACY=0.5; // 0.25 = Bubu purely random; 0.5 = Bubu right about half the time
 function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
 function pool(){ const un=Q.filter(q=>!SEEN.has(q.id)); const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; if(rm){ const v=un.filter(q=>q.id<=rm); if(v.length) return v; } return un; }
