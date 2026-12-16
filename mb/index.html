@@ -120,7 +120,7 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 <script>
 const $=id=>document.getElementById(id);
 const KEY='mb_seen_v1';
-const SKIP=new Set([65,94,113,121,178,199,207,216,253,256]);
+const SKIP=new Set([]);
 const SEEN=new Set();
 try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.forEach(x=>SEEN.add(x));}catch(e){}
 function saveSeen(){try{localStorage.setItem(KEY,JSON.stringify([...SEEN].slice(-4000)));}catch(e){}}
