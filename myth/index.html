@@ -318,6 +318,7 @@ async function askCycle(){
   await sleep(900);
   const exp=(q.exp||q.note||'').trim();
   if(exp){
+    try{ $('bub').classList.remove('show'); }catch(e){}
     $('exptxt').textContent=exp; $('expwrap').classList.add('show');
     const ec=clipExplain(q);
     if(ec) await playClip(ec);
