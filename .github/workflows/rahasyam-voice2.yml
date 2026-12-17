@@ -1,0 +1,33 @@
+name: rahasyam-voice2
+on:
+  push:
+    paths:
+      - 'rv-voice.tgz'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle into rahasyam/voice
+        run: |
+          set -euo pipefail
+          [ -f rv-voice.tgz ] || { echo "no bundle at repo root"; exit 1; }
+          sz=$(stat -c%s rv-voice.tgz); echo "bundle=$sz"
+          if tar tzf rv-voice.tgz | grep -E '^/|(^|/)\.\./'; then echo "unsafe paths in archive"; exit 1; fi
+          mkdir -p rahasyam/voice
+          tar xzf rv-voice.tgz -C rahasyam/voice
+          n=$(find rahasyam/voice -maxdepth 1 -type f -name '*.mp3' | wc -l); echo "mp3_total=$n"
+          [ "$n" -ge 431 ] || { echo "expected at least 431 clips total"; exit 1; }
+      - name: Commit and drop the bundle
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm -f rv-voice.tgz
+          git add -A rahasyam/voice rv-voice.tgz
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "rahasyam: voice clips 431-614"
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; echo retry $i; sleep 6; done
