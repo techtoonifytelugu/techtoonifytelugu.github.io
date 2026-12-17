@@ -130,9 +130,17 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 #card{background:linear-gradient(165deg,rgba(9,13,17,.93),rgba(4,6,9,.955));border:1px solid rgba(196,214,220,.26);
  box-shadow:0 30px 90px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07)}
 #card:before{background:linear-gradient(120deg,rgba(255,196,120,.42),transparent 38%,transparent 62%,rgba(140,200,210,.34))}
-.opt{background:linear-gradient(160deg,rgba(10,15,19,.9),rgba(5,7,10,.94));border:1px solid rgba(190,208,214,.22);
- box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
-.opt small{color:#f0c98a}
+.opt{background:linear-gradient(160deg,rgba(42,51,59,.84),rgba(18,24,30,.90));border:1px solid rgba(224,237,241,.40);
+ box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+.opt small{color:#f4d49a}
+/* start screen reads like a film poster, not an empty black frame */
+body.pre #start{background:radial-gradient(circle at 50% 42%,rgba(3,8,10,.05),rgba(2,4,6,.50) 80%)}
+body.pre #grade{background:linear-gradient(180deg,rgba(2,5,9,.34) 0%,rgba(2,5,9,.05) 30%,rgba(2,5,9,.05) 62%,rgba(2,5,9,.48) 88%,#02050a 100%)}
+body.pre #vig{background:radial-gradient(ellipse at 50% 46%,transparent 46%,rgba(0,0,0,.22) 80%,rgba(0,0,0,.64) 100%)}
+body.pre .layer.on{filter:brightness(1.32) contrast(1.03) saturate(1.06)}
+#start .ttl{text-shadow:0 0 54px rgba(255,206,140,.30),0 6px 26px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+#start .sub2{text-shadow:0 2px 14px rgba(0,0,0,.9)}
+#start .hint{text-shadow:0 2px 12px rgba(0,0,0,.9)}
 #kind{color:#f0c98a}
 #titlebar .s{color:#cfe3e6}
 /* expressive faces in the comment band */
@@ -495,7 +503,7 @@ document.addEventListener('keydown',e=>{
   if((e.key===' '||e.key==='s'||e.key==='S') && $('start').style.display!=='none'){ e.preventDefault(); $('go').click(); }
 });
 
-setBg(0);
+setBg(2);
 (async()=>{
   const n=await loadBank();
   if(n) await loadVoiceMap();
