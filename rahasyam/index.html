@@ -209,7 +209,8 @@ let Q=[],qi=0,score=0,running=false;
 const GUESS=15;
 function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
-function pool(){ const un=Q.filter(q=>!SEEN.has(q.id)); const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; if(rm){ const v=un.filter(q=>q.id<=rm); if(v.length) return v; } return un; }
+function playable(){ const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; return rm?Q.filter(q=>q.id<=rm):Q.slice(); }
+function pool(){ const all=playable(); const un=all.filter(q=>!SEEN.has(q.id)); return un.length?un:all; }
 
 let BANK_OK=false;
 async function loadBank(){
@@ -238,7 +239,8 @@ async function nextQuestion(){
   if(!p.length){ endGame(); return false; }
   const q=p[Math.floor(Math.random()*p.length)];
   SEEN.add(q.id); saveSeen();
-  $('qi').textContent=Q.length-p.length+1;
+  $('qn').textContent=playable().length;
+  $('qi').textContent=playable().length-p.length+1;
   $('kind').textContent=q.k||'రహస్యం';
   $('ask').textContent=q.ask;
   $('asken').textContent=q.en||'';
