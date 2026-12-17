@@ -133,10 +133,23 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY='rahasyam_seen_v1';
+const KEY='rahasyam_run_v2';
+const LIVE_GAP=30*60*1000;
 const SEEN=new Set();
-try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');a.forEach(x=>SEEN.add(x));}catch(e){}
-function saveSeen(){try{localStorage.setItem(KEY,JSON.stringify([...SEEN].slice(-4000)));}catch(e){}}
+let POS=0;
+(function(){
+  try{ localStorage.removeItem('rahasyam_seen_v1'); }catch(e){}
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){
+      const st=JSON.parse(raw);
+      if(st && st.last && (Date.now()-st.last)<=LIVE_GAP){ POS=st.idx|0; (st.seen||[]).forEach(x=>SEEN.add(x)); }
+      else { localStorage.removeItem(KEY); }
+    }
+  }catch(e){}
+})();
+function saveSeen(){try{localStorage.setItem(KEY,JSON.stringify({idx:POS,seen:[...SEEN].slice(-4000),last:Date.now()}));}catch(e){}}
+try{document.addEventListener('visibilitychange',function(){if(document.hidden)saveSeen();});window.addEventListener('pagehide',saveSeen);}catch(e){}
 
 // ---- stage scaling
 function fit(){
@@ -244,7 +257,7 @@ const GUESS=15;
 function bub(t,ms){ const b=$('bub'); b.innerHTML='<span class="nm">బుబు</span>'+t; b.classList.add('show'); clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'), ms||3200); }
 
 function playable(){ const rm=(typeof VMAP!=='undefined'&&VMAP&&VMAP.readout_max)?VMAP.readout_max:0; return rm?Q.filter(q=>q.id<=rm):Q.slice(); }
-function pool(){ const all=playable(); const un=all.filter(q=>!SEEN.has(q.id)); return un.length?un:all; }
+function pool(){ const all=playable(); return all.filter(q=>!SEEN.has(q.id)); }
 
 let BANK_OK=false;
 async function loadBank(){
@@ -269,12 +282,13 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.rando
 
 async function nextQuestion(){
   if(!(typeof VMAP!=='undefined'&&VMAP)){ try{ await loadVoiceMap(); }catch(e){} }
-  const p=pool();
-  if(!p.length){ endGame(); return false; }
-  const q=p[Math.floor(Math.random()*p.length)];
-  SEEN.add(q.id); saveSeen();
-  $('qn').textContent=playable().length;
-  $('qi').textContent=playable().length-p.length+1;
+  const all=playable();
+  let q=null,pos=-1;
+  for(let i=POS;i<all.length;i++){ if(!SEEN.has(all[i].id)){ q=all[i]; pos=i; break; } }
+  if(!q){ endGame(); return false; }
+  SEEN.add(q.id); POS=pos+1; saveSeen();
+  $('qn').textContent=all.length;
+  $('qi').textContent=pos+1;
   $('kind').textContent=q.k||'రహస్యం';
   $('ask').textContent=q.ask;
   $('asken').textContent=q.en||'';
