@@ -178,11 +178,84 @@ body.pre .layer.on{filter:brightness(1.32) contrast(1.03) saturate(1.06)}
 #cast .fx:nth-child(4){width:84px;height:84px}
 #lights{opacity:.5;filter:blur(1.1px)}
 
+
+/* ---------- neon digital world laid over the photography ---------- */
+#neongrade{position:absolute;inset:0;pointer-events:none;opacity:.70;mix-blend-mode:soft-light;
+ background:linear-gradient(165deg,#00e5ff 0%,#7b3dff 42%,#ff00be 78%,#00e5ff 100%);
+ background-size:220% 220%;animation:neonmove 26s ease-in-out infinite alternate}
+@keyframes neonmove{from{background-position:0% 0%}to{background-position:100% 100%}}
+#aurora{position:absolute;inset:-15%;pointer-events:none;opacity:.62;mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse 62% 40% at 22% 16%,rgba(0,229,255,.50),transparent 62%),
+  radial-gradient(ellipse 56% 36% at 78% 24%,rgba(255,0,190,.40),transparent 60%),
+  radial-gradient(ellipse 72% 30% at 50% 6%,rgba(124,58,237,.38),transparent 66%);
+ animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-2%,0,0) scale(1.02);opacity:.38}to{transform:translate3d(3%,1.5%,0) scale(1.10);opacity:.60}}
+#band{position:absolute;left:-24%;right:-24%;bottom:0;height:52%;pointer-events:none;opacity:1;
+ transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%;
+ background-image:
+  repeating-linear-gradient(90deg,rgba(0,229,255,.75) 0 2px,transparent 2px 84px),
+  repeating-linear-gradient(0deg,rgba(255,0,190,.62) 0 2px,transparent 2px 84px);
+ background-size:84px 84px;
+ -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.9) 55%,transparent 100%);
+ mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.9) 55%,transparent 100%);
+ animation:gridrun 3.4s linear infinite}
+@keyframes gridrun{from{background-position:0 0,0 0}to{background-position:0 0,0 84px}}
+#horizon{position:absolute;left:0;right:0;bottom:37%;height:2px;pointer-events:none;opacity:.75;
+ background:linear-gradient(90deg,transparent,rgba(0,229,255,.9),rgba(255,0,190,.9),transparent);
+ box-shadow:0 0 26px rgba(0,229,255,.65),0 0 60px rgba(255,0,190,.4)}
+#scan{position:absolute;inset:0;pointer-events:none;opacity:.15;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.15) 0 1px,transparent 1px 3px);
+ animation:scanmove 7s linear infinite}
+@keyframes scanmove{from{background-position-y:0}to{background-position-y:64px}}
+#vig{background:radial-gradient(ellipse at 50% 44%,transparent 36%,rgba(0,0,0,.26) 72%,rgba(0,0,0,.66) 100%)}
+/* neon-lit edges on the card and options, fills kept light enough to read */
+#card{border:1px solid rgba(0,229,255,.40);
+ box-shadow:0 26px 90px rgba(0,0,0,.8),0 0 0 1px rgba(255,0,190,.14),0 0 58px rgba(0,229,255,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+#card:before{background:linear-gradient(120deg,rgba(0,229,255,.92),rgba(124,58,237,.5) 40%,rgba(255,0,190,.88))}
+#kind{color:#5ef6ff;text-shadow:0 0 16px rgba(0,229,255,.55)}
+.opt{border:1px solid rgba(0,229,255,.36);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.45),0 0 30px rgba(0,180,255,.14)}
+.opt small{color:#5ef6ff;text-shadow:0 0 12px rgba(0,229,255,.7)}
+.opt.ok{border-color:#2bffc8;box-shadow:0 0 0 1px rgba(43,255,200,.45),0 0 50px rgba(43,255,200,.40),inset 0 0 40px rgba(43,255,200,.10)}
+.opt.bad{border-color:#ff4d7e;box-shadow:0 0 0 1px rgba(255,77,126,.4),0 0 40px rgba(255,77,126,.28)}
+.chip{border-color:rgba(0,229,255,.34)}
+.chip b{color:#5ef6ff}
+#titlebar .s{color:#5ef6ff;text-shadow:0 0 16px rgba(0,229,255,.6)}
+body.pre .layer.on{filter:brightness(1.16) contrast(1.04) saturate(1.12)}
+body.pre #neongrade{opacity:.55}
+body.pre #aurora{opacity:.55}
+
+/* one colour per option: A cyan, B magenta, C amber, D violet */
+#opts .opt:nth-child(1){background:linear-gradient(160deg,rgba(10,84,100,.90),rgba(8,24,32,.93));border-color:rgba(0,229,255,.58);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.45),0 0 28px rgba(0,229,255,.22)}
+#opts .opt:nth-child(1) small{color:#5ef6ff;text-shadow:0 0 14px rgba(0,229,255,.8)}
+#opts .opt:nth-child(2){background:linear-gradient(160deg,rgba(92,12,72,.90),rgba(30,8,26,.93));border-color:rgba(255,0,190,.58);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.45),0 0 28px rgba(255,0,190,.20)}
+#opts .opt:nth-child(2) small{color:#ff86e8;text-shadow:0 0 14px rgba(255,0,190,.8)}
+#opts .opt:nth-child(3){background:linear-gradient(160deg,rgba(92,60,10,.90),rgba(32,22,8,.93));border-color:rgba(255,194,74,.60);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.45),0 0 28px rgba(255,194,74,.20)}
+#opts .opt:nth-child(3) small{color:#ffc24a;text-shadow:0 0 14px rgba(255,194,74,.8)}
+#opts .opt:nth-child(4){background:linear-gradient(160deg,rgba(50,32,104,.90),rgba(20,14,38,.93));border-color:rgba(157,123,255,.58);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.45),0 0 28px rgba(157,123,255,.20)}
+#opts .opt:nth-child(4) small{color:#bda9ff;text-shadow:0 0 14px rgba(157,123,255,.8)}
+#opts .opt b{color:#fdfdff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+/* reveal wins over the option colour: solid green with a tick, solid red with a cross */
+#opts .opt.ok{background:linear-gradient(160deg,rgba(6,104,84,.96),rgba(3,26,22,.97));border-color:#2bffc8;
+ box-shadow:0 0 0 3px rgba(43,255,200,.55),0 0 60px rgba(43,255,200,.45),inset 0 0 44px rgba(43,255,200,.12)}
+#opts .opt.ok small{color:#2bffc8;text-shadow:0 0 16px rgba(43,255,200,.95)}
+#opts .opt.ok:after{content:"✓";position:absolute;top:8px;right:16px;font-size:28px;font-weight:900;color:#2bffc8;text-shadow:0 0 14px rgba(43,255,200,.9)}
+#opts .opt.bad{background:linear-gradient(160deg,rgba(104,10,34,.96),rgba(30,6,12,.97));border-color:#ff4d7e;
+ box-shadow:0 0 0 3px rgba(255,77,126,.5),0 0 48px rgba(255,77,126,.32)}
+#opts .opt.bad small{color:#ff6d95;text-shadow:0 0 14px rgba(255,77,126,.9)}
+#opts .opt.bad:after{content:"✕";position:absolute;top:8px;right:16px;font-size:26px;font-weight:900;color:#ff6d95;text-shadow:0 0 14px rgba(255,77,126,.9)}
+#opts .opt.pick{outline:2px solid rgba(255,255,255,.55);outline-offset:-6px}
+
 </style></head>
 <body class="pre">
 <div id="viewport"><div id="stage">
   <div class="layer" id="L1"></div><div class="layer" id="L2"></div><div class="layer" id="L3"></div><div class="layer" id="L4"></div><div class="layer" id="L5"></div><div class="layer" id="L6"></div>
-  <div id="grade"></div><div id="lampglow"></div><div id="vig"></div><div id="fog"></div><div id="fog2"></div><div id="grain"></div><div id="flash"></div>
+  <div id="neongrade"></div><div id="grade"></div><div id="aurora"></div><div id="horizon"></div><div id="band"></div><div id="scan"></div><div id="lampglow"></div><div id="vig"></div><div id="fog"></div><div id="fog2"></div><div id="grain"></div><div id="flash"></div>
   <div id="lights"></div>
   <div id="cast"></div>
 
