@@ -133,10 +133,18 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
 
 <script>
 const $=id=>document.getElementById(id);
+const SKEY='rahasyam_session_v1';
 const SEEN=new Set();
 let POS=0;
-function resetRun(){ POS=0; SEEN.clear(); }
-try{ localStorage.removeItem('rahasyam_seen_v1'); localStorage.removeItem('rahasyam_run_v2'); }catch(e){}
+(function(){
+  try{ localStorage.removeItem('rahasyam_seen_v1'); localStorage.removeItem('rahasyam_run_v2'); }catch(e){}
+  try{
+    const raw=sessionStorage.getItem(SKEY);
+    if(raw){ const st=JSON.parse(raw); if(st){ POS=st.pos|0; (st.seen||[]).forEach(function(x){SEEN.add(x);}); } }
+  }catch(e){}
+})();
+function saveRun(){ try{ sessionStorage.setItem(SKEY, JSON.stringify({pos:POS, seen:[...SEEN].slice(-4000)})); }catch(e){} }
+try{ document.addEventListener('visibilitychange',function(){ if(document.hidden) saveRun(); }); window.addEventListener('pagehide',saveRun); }catch(e){}
 
 // ---- stage scaling
 function fit(){
@@ -273,7 +281,7 @@ async function nextQuestion(){
   let q=null,pos=-1;
   for(let i=POS;i<all.length;i++){ if(!SEEN.has(all[i].id)){ q=all[i]; pos=i; break; } }
   if(!q){ endGame(); return false; }
-  SEEN.add(q.id); POS=pos+1;
+  SEEN.add(q.id); POS=pos+1; saveRun();
   $('qn').textContent=all.length;
   $('qi').textContent=pos+1;
   $('kind').textContent=q.k||'రహస్యం';
@@ -366,8 +374,6 @@ $('go').onclick=async()=>{
   if(!BANK_OK){ location.reload(); return; }
   try{ ac(); if(AC && AC.state!=='running') await AC.resume(); }catch(e){}
   running=false;
-  resetRun();
-  score=0; try{ $('sc').textContent='0'; }catch(e){}
   try{ $('endcard').style.display='none'; $('expwrap').classList.remove('show'); }catch(e){}
   $('start').style.display='none';
   document.body.classList.remove('pre');
