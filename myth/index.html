@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telugu',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,#0b1418,#030507 70%)}
-#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;background:#05070a}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;overflow:clip;background:#05070a}
 .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;will-change:opacity,transform}
 .layer.on{opacity:1;animation:kb 42s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
@@ -142,6 +142,7 @@ function fit(){
   $('stage').style.transform='translate(-50%,-50%) scale('+s+')';
 }
 addEventListener('resize',fit);fit();
+try{const _st=$('stage');_st.addEventListener('scroll',()=>{_st.scrollTop=0;_st.scrollLeft=0;});}catch(e){}
 
 // ---- backgrounds
 const BGS=['../mb/bg1.jpg','../mb/bg2.jpg','../mb/bg3.jpg'];
@@ -344,6 +345,8 @@ $('go').onclick=async()=>{
   try{ const a=getA(); a.muted=true; a.src=SILENT; await a.play().catch(()=>{}); a.pause(); a.currentTime=0; a.muted=false; a.src=''; }catch(e){}
   $('start').style.display='none';
   document.body.classList.remove('pre');
+  try{ $('go').blur(); }catch(e){}
+  try{ $('stage').scrollTop=0; $('stage').scrollLeft=0; }catch(e){}
   run();
 };
 
