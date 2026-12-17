@@ -276,12 +276,12 @@ function setBg(i){
 }
 // which scene fits this question (graveyard / temple / river / haveli / forest / night house)
 const SCENE_KW=[
- [/సమాధి|గోరీ|శవం|చనిపో|మరణ|దెయ్యం|ఆత్మ|భూత|ప్రేత|రక్తం|grave|cemetery|tomb|death|dead|corpse|ghost|spirit|soul|funeral|buried|haunt/gi, 3, 3],
- [/దేవాలయ|ఆలయ|గుడి|విగ్రహ|పూజ|దేవుడ|అర్చక|temple|shrine|idol|priest|pray|deity|mandir|carved/gi, 4, 3],
- [/నది|నీట|నీరు|పడవ|సముద్ర|చెరువు|వరద|వాన|అలల|boat|river|water|lake|sea|rain|flood|well|ship|stream|mist/gi, 2, 2.5],
- [/ఇల్ల|గది|తలుప|హవేలీ|భవంతి|కోట|గోడ|జనాల|అద్దం|house|room|door|palace|fort|mansion|haveli|corridor|window|wall|stairs|lock|mirror/gi, 1, 2],
- [/అడవి|చెట్ట|కాడ|కొండ|దారి|forest|tree|jungle|wood|path|road|hill|mountain|walk/gi, 0, 2],
- [/రాత్రి|చీకట|నెలవెలుగ|moon|night|dark|storm|thunder|lightning/gi, 5, 1]
+ [/సమాధి|గోరీ|శవం|శవ|చనిపో|మరణ|మృత|దెయ్యం|దెయ్యా|ఆత్మ|భూత|ప్రేత|రక్తం|రక్త|ఊపిరి|అంత్య|దహన|శ్మశాన|భయంకర|నరక|పిశాచ|చావు|కళేబర|grave|cemetery|tomb|death|dead|corpse|ghost|spirit|soul|funeral|buried|haunt|blood|skull|skeleton/gi, 3, 3],
+ [/దేవాలయ|ఆలయ|గుడి|విగ్రహ|పూజ|దేవుడ|దేవత|అర్చక|మందిర|శివ|విష్ణు|హోమ|యజ్ఞ|పురాతన|temple|shrine|idol|priest|pray|deity|mandir|carved|god|goddess|ritual/gi, 4, 3],
+ [/నది|నీట|నీరు|పడవ|సముద్ర|చెరువు|వరద|వాన|అలల|బావి|ఊట|తడి|మునిగ|ఈత|జల|ధార|boat|river|water|lake|sea|rain|flood|well|ship|stream|mist|ocean|wet|swim|drown|wave/gi, 2, 2.5],
+ [/ఇల్ల|ఇంటి|గది|తలుప|హవేలీ|భవంతి|కోట|గోడ|జనాల|అద్దం|మెట్ట|దీప|మంచం|బీరువా|నేల|పైకప్పు|హాల్|కిటికీ|house|room|door|palace|fort|mansion|haveli|corridor|window|wall|stairs|lock|mirror|lamp|bed|floor|ceiling|key|clock/gi, 1, 2],
+ [/అడవి|చెట్ట|కాడ|కొండ|దారి|తోట|మొక్క|గుహ|పులి|జంతువ|పక్షి|forest|tree|jungle|wood|path|road|hill|mountain|walk|cave|animal|bird|garden|leaf/gi, 0, 2],
+ [/రాత్రి|చీకట|నెలవెలుగ|చంద్ర|నక్షత్ర|ఉరుము|మెరుపు|పొగ|చలి|moon|night|dark|storm|thunder|lightning|star|fog|smoke|cold|shadow/gi, 5, 1]
 ];
 function pickScene(q){
   const t=((q&&q.ask)||'')+' '+((q&&q.en)||'')+' '+((q&&q.k)||'');
