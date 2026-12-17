@@ -4,7 +4,7 @@
 <title>రహస్య లోకం · Fantasy &amp; Supernatural Quiz</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;900&family=Anek+Telugu:wght@500;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;900&family=Anek+Telugu:wght@500;700;800&family=Cinzel:wght@700&family=Noto+Sans+Telugu:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telugu',system-ui,sans-serif}
@@ -48,6 +48,11 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #tnum{font-family:'Cinzel',serif;font-size:74px;font-weight:700;color:#fff3d6;text-shadow:0 0 26px rgba(255,210,122,.55)}
 #ring.hot{border-color:#ff9a7a;box-shadow:0 0 60px rgba(255,120,90,.5)}
 #host{position:absolute;left:24px;bottom:150px;width:300px;height:300px;z-index:6;background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.85))}
+#hostglow{position:absolute;left:-14px;bottom:126px;width:340px;height:340px;z-index:5;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.30) 0%,rgba(255,150,90,.16) 38%,rgba(120,90,255,.10) 60%,transparent 72%);filter:blur(14px);animation:hglow 7s ease-in-out infinite alternate}
+@keyframes hglow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@keyframes bdance{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-18px) rotate(-6deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-14px) rotate(6deg)}80%{transform:translateY(0) rotate(0)}100%{transform:translateY(0) rotate(0)}}
+#host.dance{animation:bdance .7s ease-in-out 7}
+#host.sad{animation:none;transform:rotate(-7deg) translateY(8px) scale(.96);filter:brightness(.68) saturate(.8) drop-shadow(0 14px 30px rgba(0,0,0,.85));transition:transform .45s ease,filter .45s ease}
 #bub{position:absolute;left:305px;bottom:300px;max-width:620px;z-index:9;background:rgba(22,24,28,.93);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:14px 24px 16px;font-size:27px;font-weight:700;line-height:1.3;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 #bub .nm{display:block;font-size:18px;letter-spacing:1px;color:#ffd77a;font-weight:800;margin-bottom:5px}
 .bbtag{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#ffd77a;color:#20160a;font-size:19px;font-weight:800;padding:5px 14px;border-radius:999px}
@@ -60,10 +65,13 @@ html,body{height:100%;background:#05070a;overflow:hidden;font-family:'Anek Telug
 #conf{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
 #conf i{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(1980px) rotate(540deg);opacity:.9}}
-#sub{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:linear-gradient(180deg,rgba(120,16,24,.0),rgba(132,18,26,.96) 40%,#8d1119 100%);border-top:1px solid rgba(255,210,122,.35)}
-#sub .l{display:flex;align-items:center;gap:16px;color:#fff;font-size:34px;font-weight:800}
-#sub .bell{width:52px;height:52px;border-radius:12px;background:#e33;display:flex;align-items:center;justify-content:center;font-size:30px}
-#sub .r{color:#ffd7a8;font-size:24px;font-weight:700;opacity:.9}
+#sub{position:absolute;left:0;right:0;bottom:24px;height:140px;z-index:22;display:flex;align-items:center;justify-content:center;padding:0 44px;background:none;border:0}
+#sub .pill{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;height:118px;padding:0 46px;border-radius:999px;background:linear-gradient(180deg,#fff0c4 0%,#ffd982 34%,#f2b845 72%,#d99a2b 100%);border:2px solid rgba(255,246,214,.9);box-shadow:0 20px 52px rgba(0,0,0,.62),0 0 50px rgba(255,190,90,.32),inset 0 3px 0 rgba(255,255,255,.8),inset 0 -8px 16px rgba(150,92,10,.32)}
+#sub .bell{flex:none;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#a86f16,#5b3806 78%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 8px rgba(255,224,160,.55),0 5px 12px rgba(0,0,0,.38)}
+#sub .bell svg{width:46px;height:46px;display:block}
+#sub .txt{display:flex;flex-direction:column;justify-content:center;line-height:1.1}
+#sub .t1{font-family:'Noto Sans Telugu',sans-serif;font-weight:800;font-size:44px;color:#3a2405;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#sub .t2{font-family:'Noto Sans Telugu',sans-serif;font-weight:700;font-size:25px;color:#5b3a0a;margin-top:6px;opacity:.95}
 #start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 45%,rgba(3,8,10,.28),rgba(2,4,6,.82) 74%)}
 #start .ttl{font-family:'Noto Serif Telugu',serif;font-size:96px;font-weight:900;color:#fff6e6;text-shadow:0 0 60px rgba(120,230,215,.55),0 8px 30px rgba(0,0,0,.9);text-align:center;line-height:1.1}
 #start .sub2{font-family:'Cinzel',serif;font-size:30px;letter-spacing:8px;color:#8fe3d6;margin-top:8px}
@@ -97,10 +105,11 @@ body.pre #cardwrap,body.pre #top,body.pre #titlebar,body.pre #timer,body.pre #ho
   <div id="timer"><div id="ring"><div id="tnum">15</div></div></div>
   <div id="expwrap"><div id="explbl">వివరణ</div><div id="exptxt"></div></div>
 
+  <div id="hostglow"></div>
   <div id="host"></div>
   <div id="bub"></div>
 
-  <div id="sub"><div class="l"><span class="bell">🔔</span> Subscribe చేయండి</div><div class="r">రహస్య లోకం</div></div>
+  <div id="sub"><div class="pill"><span class="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffeec2" d="M12 1.8a2.2 2.2 0 0 1 2.2 2.2v.42A6.6 6.6 0 0 1 18.9 11v2.2l1.75 2.7c.45.7-.06 1.6-.88 1.6H4.23c-.82 0-1.33-.9-.88-1.6L5.1 13.2V11a6.6 6.6 0 0 1 4.7-6.58V4A2.2 2.2 0 0 1 12 1.8Zm0 20.4a3.15 3.15 0 0 1-3.15-3.15h6.3A3.15 3.15 0 0 1 12 22.2Z"/></svg></span><div class="txt"><span class="t1">Subscribe చెయ్యండి</span><span class="t2">కొత్త ప్రశ్నలు మిస్ అవ్వకండి</span></div></div></div>
 
   <div id="start">
     <div>
@@ -136,9 +145,9 @@ let curBg=-1;
 function setBg(i){ if(i===curBg)return; layers.forEach((l,k)=>l.classList.toggle('on',k===i)); curBg=i; }
 
 // host
-const HOST={t:'bubu_t.webp',h:'bubu_h.webp',s:'bubu_s.webp',n:'bubu_n.webp'};
+const HOST={t:'bubu4k.png',h:'bubu4k_happy.png',s:'bubu4k_sad.png',n:'bubu4k.png'};
 $('host').style.backgroundImage='url("'+HOST.n+'")';
-function hostImg(k){$('host').style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';}
+function hostImg(k){const h=$('host');h.style.backgroundImage='url("'+(HOST[k]||HOST.n)+'")';h.classList.toggle('sad',k==='s');}
 
 // ---- audio (no files: WebAudio only)
 let AC=null;
