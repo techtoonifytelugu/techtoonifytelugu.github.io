@@ -1,0 +1,352 @@
+html,body{margin:0;height:100%;background:#050510;font-family:"Noto Sans Telugu","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Nirmala UI",Gautami,sans-serif;color:#fff}
+#wrap{position:relative;height:100vh;aspect-ratio:9/16;margin:0 auto;overflow:hidden;background:#101030}
+body[data-scene=q] #wrap{background:radial-gradient(circle at 30% 18%,#24406e,#0d1730 60%,#050a14)}
+body[data-scene=p] #wrap{background:radial-gradient(circle at 70% 28%,#7a3a24,#2a1410 60%,#0a0604)}
+#brand{position:absolute;top:2%;width:100%;text-align:center;font-size:3.4vh;font-weight:700;letter-spacing:.1em;color:#ffd86b}
+#tag{position:absolute;top:6.5%;width:100%;text-align:center;font-size:2.4vh;color:#bfe}
+#stage{position:absolute;top:12%;left:4%;right:4%;bottom:8%;display:flex;flex-direction:column;justify-content:center}
+.qbox{display:flex;flex-direction:column;gap:3vh}
+.qtext{font-size:calc(4vh*var(--k,1));line-height:1.4;font-weight:700;text-align:center;background:#ffffff14;border-radius:2vh;padding:3vh}
+.opt{font-size:calc(2.4vh*var(--k,1));background:#ffffff1e;border-radius:2vh;padding:calc(2vh*var(--k,1)) 3vh;margin-bottom:calc(1.6vh*var(--k,1));transition:background .4s,transform .4s,opacity .4s,box-shadow .4s}
+.opt b{display:inline-block;width:5vh;height:5vh;line-height:5vh;text-align:center;border-radius:50%;background:#ffd86b;color:#222;margin-right:2vh}
+.opt.ok{background:#1faa59;transform:scale(1.05);box-shadow:0 0 4vh #3f9}
+.opt.no{opacity:.35}
+.say{font-size:4.2vh;text-align:center;font-weight:700;line-height:1.5}
+#timer{position:absolute;bottom:3%;left:6%;right:6%;visibility:hidden}
+#timerbar{height:1.6vh;background:#ffffff30;border-radius:1vh;overflow:hidden}
+#timerfill{height:100%;width:100%;background:linear-gradient(90deg,#ffd86b,#ff6b6b);transition:width 1s linear}
+#timernum{text-align:center;font-size:3vh;margin-top:.6vh}
+#cd{position:absolute;top:40%;width:100%;text-align:center;font-size:16vh;font-weight:800;color:#ffd86b;opacity:.9}
+#hud{position:absolute;bottom:.5vh;right:2%;font-size:1.6vh;opacity:.5}
+#start{position:absolute;top:45%;left:25%;width:50%;padding:3vh;font-size:4vh;border-radius:2vh;border:0;background:#ffd86b;color:#222;font-weight:800;z-index:5}
+#ctrl{position:fixed;top:6px;left:6px;z-index:9;display:flex;flex-direction:column;gap:4px}
+#ctrl button{padding:6px 10px;font-size:14px}
+body.scene #ctrl{display:none}
+
+body[data-scene=m] #wrap{background:radial-gradient(circle at 50% 20%,#1b5a48,#0b1a16 60%,#040c0a)}
+body[data-scene=b] #wrap{background:radial-gradient(circle at 22% 28%,#7a5510,#1c1408 60%,#0a0704)}
+body[data-scene=w] #wrap{background:radial-gradient(circle at 68% 20%,#3b1e5c,#150c26 60%,#06060c)}
+.grid{display:grid;gap:1.2vh;margin:1vh 0}
+.cell{background:#ffffff1c;border-radius:1.5vh;text-align:center;font-size:5.4vh;line-height:7.6vh;min-height:7.6vh;transition:.3s}
+.grid.big .cell{font-size:6.5vh;line-height:9vh;min-height:9vh}
+.grid.wg .cell{font-size:4.2vh;line-height:6.2vh;min-height:6.2vh;font-weight:700}
+.cell.hl{background:#ffd86b;color:#222;box-shadow:0 0 3vh #ffd86b;transform:scale(1.08)}
+.say.sm{font-size:3.4vh;margin-bottom:1vh}
+.opts.sm .opt{font-size:3.6vh;padding:1.2vh 3vh;margin-bottom:1vh}
+.bignum{font-size:8vh;text-align:center;font-weight:800;margin:3vh 0;letter-spacing:.1em}
+.bignum.emo{font-size:7vh}
+.scatter{position:relative;height:36vh;background:#ffffff12;border-radius:2vh;margin-bottom:2vh}
+.scatter span{position:absolute;line-height:1}
+.wlist{display:flex;flex-wrap:wrap;gap:1vh;justify-content:center;margin-top:1.5vh}
+.wchip{background:#ffffff22;border-radius:1.2vh;padding:.8vh 2vh;font-size:3vh}
+.expl{font-size:calc(2.6vh*var(--k,1));line-height:1.4;background:#ffffff18;border-radius:1.5vh;padding:1.5vh 2vh;margin-top:1vh}
+
+.qbox{position:relative}
+
+.qtop{display:flex;align-items:center;gap:2vh}.qtop .qtext{flex:1}
+.ring{position:relative;width:12vh;height:12vh;flex:none;--h:45;filter:drop-shadow(0 0 1.2vh hsl(var(--h),100%,60%))}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring .rb{stroke:#ffffff25}
+.ring .rc{stroke:hsl(var(--h),100%,62%);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ring .rn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5.6vh;font-weight:800;text-shadow:0 0 1vh #000}
+.ring .orbfill{position:absolute;left:14%;top:14%;right:14%;bottom:14%;border-radius:50%;background:radial-gradient(circle,hsl(var(--h),100%,70%),hsl(var(--h),100%,40%));opacity:0;transform:scale(var(--f,1));transition:transform 1s linear}
+.ring.orb .orbfill{opacity:.85;animation:pl 1s ease-in-out infinite}.ring.orb .rc{opacity:.5}
+@keyframes pl{50%{filter:brightness(1.4)}}
+.opt.no{background:#b3262e;opacity:.92}
+#tag{font-size:3vh;font-weight:700}
+#tag{text-shadow:0 0 1vh #000,0 0 .4vh #000}
+#brand{text-shadow:0 0 1vh #000}
+.qbox,.qbox>*{flex-shrink:0}
+
+/* v2 controls */
+#ctrl button{padding:14px 22px;font-size:24px;border-radius:10px;border:0;background:#ffffffee;color:#222;font-weight:700;cursor:pointer}
+#ctrl{gap:8px;top:10px;left:10px}
+body.scene #ctrl{display:flex;opacity:0;transition:opacity .2s}
+body.scene #ctrl:hover{opacity:1}
+#kh{position:fixed;left:10px;bottom:8px;z-index:9;font:13px sans-serif;color:#fff;background:#0008;padding:4px 8px;border-radius:6px;opacity:.85}
+body.scene #kh{display:none}
+
+/* v3 game panel below the question box */
+#panel{display:none;position:absolute;left:4%;right:4%;top:56%;bottom:7%;border-radius:2vh;overflow:hidden;background:transparent;box-shadow:none;z-index:1}
+body.hasq #panel{display:block}
+body.hasq #stage{bottom:46%}
+#panel canvas{width:100%;height:100%;display:block}
+
+/* v3c: everything in the question box scales with --k so A-D and the explanation always fit above the panel */
+.qbox{gap:calc(2vh*var(--k,1))}
+.qtext{padding:calc(3vh*var(--k,1))}
+.opt b{width:calc(5vh*var(--k,1));height:calc(5vh*var(--k,1));line-height:calc(5vh*var(--k,1));margin-right:calc(2vh*var(--k,1));font-size:calc(3vh*var(--k,1))}
+.opt{padding:calc(1.2vh*var(--k,1)) 3vh;margin-bottom:calc(1.2vh*var(--k,1))}
+.expl{margin-top:calc(.6vh*var(--k,1))}
+
+/* v4 dreamy backgrounds (Nov 20 scenes), rotating with crossfade */
+#wrap{background:#06061a !important}
+body[data-scene] #wrap{background:#06061a !important}
+.dz{position:absolute;inset:0;background-size:100% 220%;background-position:50% 50%;opacity:0;transition:opacity 3s ease;z-index:0}
+.dz.on{opacity:1}
+@keyframes dzdrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,1%)}}
+#spk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#spk i{position:absolute;border-radius:50%;background:radial-gradient(#fff,#ffe9a8 40%,transparent 70%);opacity:0;animation:spk 6s ease-in-out infinite}
+@keyframes spk{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.95}70%{opacity:.7}100%{opacity:0;transform:translateY(-6vh) scale(1.1)}}
+#brand,#tag,#stage,#timer,#cd,#hud,#panel,#start{z-index:2}
+#brand{text-shadow:0 0 1.2vh #000,0 0 .6vh #000}
+.qtext{background:#080b21e8 !important;border:1px solid #d5c9ee70}
+.opt{background:#080b21dd !important;border:1px solid #d5c9ee50}
+.opt.ok{background:#1faa59 !important}.opt.no{background:#b3262e !important}
+.say,.bignum{text-shadow:0 0 1.5vh #000,0 0 .8vh #000}
+.expl{background:#080b21ee !important}
+#panel{background:transparent !important}
+@media (max-width:600px){
+  #ctrl{flex-direction:row;flex-wrap:wrap;gap:3px;top:4px;left:4px;right:4px}
+  #ctrl button{padding:4px 7px;font-size:11px;border-radius:7px}
+  #brand{top:34px;font-size:22px;letter-spacing:.06em}
+  #tag{top:66px !important;font-size:15px}
+  #stage{top:100px}
+}
+
+@keyframes gshift{from{background-position:0% 0%}to{background-position:100% 100%}}
+#brand{white-space:nowrap;background:#0a0a2488;padding:.3vh 2vh;line-height:1.2;border-radius:2vh;width:fit-content;left:50% !important;transform:translateX(-50%)}
+#tag{white-space:nowrap;top:7.8% !important;background:#0a0a2488;padding:0 1.4vh;border-radius:2vh;width:fit-content;left:50% !important;transform:translateX(-50%)}
+@media (max-width:600px){#kh{display:none !important}}
+
+.opts{display:flex;flex-direction:column;align-items:center}
+.opt{width:fit-content !important;max-width:100% !important;min-width:34% !important;box-sizing:border-box;padding-right:4vh !important}
+
+#spk .gst{position:absolute;opacity:0;background:radial-gradient(circle,#fff6b0 0%,#ffd23a 45%,#f0a800 100%);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:gstpop 6s ease-in-out infinite;text-decoration:none}
+@keyframes gstpop{0%{opacity:0;transform:scale(.2) rotate(0deg)}25%{opacity:1;transform:scale(1) rotate(40deg)}60%{opacity:.85;transform:scale(.85) rotate(80deg)}100%{opacity:0;transform:scale(.2) rotate(140deg)}}
+#spk .gl{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff,0 0 14px 4px #ffe58a;opacity:0;animation:glt 2s ease-in-out infinite}
+@keyframes glt{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+.opt{position:relative}
+.opt .bl{position:absolute;border-radius:50%;pointer-events:none;z-index:5}
+.opt.ok::after,.opt.no::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:ring 1s ease-out 1}
+.opt.ok::after{--rc:#3dff8a}.opt.no::after{--rc:#ff3d4a}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--rc),inset 0 0 0 0 var(--rc);opacity:1}100%{box-shadow:0 0 0 3.2vh transparent,inset 0 0 3vh 0 transparent;opacity:0}}
+#spk{z-index:1 !important}
+
+.qtop{display:block !important;position:relative}
+.qtop .qtext{width:100%;box-sizing:border-box;animation:qglow 3s ease-in-out infinite}
+.ring{position:absolute !important;right:0;top:-10vh;width:9.5vh !important;height:9.5vh !important;animation:rglow 2.4s ease-in-out infinite}
+.ring .rn{font-size:4.4vh}
+@keyframes qglow{0%,100%{box-shadow:0 0 1vh rgba(255,230,140,.25)}50%{box-shadow:0 0 3.2vh rgba(255,230,140,.8)}}
+@keyframes rglow{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.opt{overflow:hidden}
+/* v19: the shine that swept across each option box is removed (no moving lines anywhere) */
+.opt:nth-child(2)::before{animation-delay:.5s}.opt:nth-child(3)::before{animation-delay:1s}.opt:nth-child(4)::before{animation-delay:1.5s}
+@keyframes shim{0%{left:-60%}35%,100%{left:130%}}
+#spk .orbx{position:absolute;margin:0;border-radius:50%;opacity:0;animation:orbf 9s ease-in-out infinite}
+@keyframes orbf{0%{opacity:0;transform:translate(0,0) scale(.7)}30%{opacity:.7}60%{opacity:.5;transform:translate(25px,-40px) scale(1.15)}100%{opacity:0;transform:translate(-15px,-80px) scale(.8)}}
+#spk .dmx{position:absolute;margin:0;opacity:0;transform:rotate(45deg);box-shadow:0 0 10px 2px currentColor;animation:dmf 8s ease-in-out infinite}
+#spk .dmx.ht{border-radius:50% 50% 0 50%}
+@keyframes dmf{0%{opacity:0;transform:translateY(0) rotate(45deg) scale(.5)}25%{opacity:.9}70%{opacity:.6;transform:translateY(-35vh) rotate(135deg) scale(1)}100%{opacity:0;transform:translateY(-55vh) rotate(180deg) scale(.6)}}
+.opts{position:relative;padding-right:9.5vh;box-sizing:border-box;width:100%}
+.opts .ring{right:0 !important;top:50% !important;margin-top:-4.2vh;width:8.4vh !important;height:8.4vh !important}
+.opts .ring .rn{font-size:3.8vh}
+
+.opts .ring{position:absolute}
+#cd{top:8.5% !important;font-size:9vh !important;line-height:1;pointer-events:none;text-shadow:0 0 1.2vh #000,0 0 .5vh #000}
+
+/* interlude / intro / outro cards */
+.ccard{margin:0 auto;width:92%;text-align:center;background:#0a0d2ad9;border:.4vh solid #ffd86b;border-radius:3vh;padding:3vh 3vw;box-shadow:0 0 4vh #ffd86b66,0 0 1.5vh #000;animation:cin .9s ease-out both}
+.ccard .cicon:empty{display:none}
+.ccard .cicon{font-size:6vh;margin-bottom:1vh}
+.ccard{opacity:1}
+.ccard .ctitle{font-size:4vh;font-weight:800;color:#ffd86b;margin-bottom:1.5vh;text-shadow:0 0 2vh #ffb300}
+.ccard .ctext{font-size:4vh;line-height:1.5;font-weight:700;color:#fff}
+.ccard.big .ctext{font-size:3.1vh;line-height:1.6}
+@keyframes cin{from{opacity:0;transform:translateY(2vh) scale(.97)}to{opacity:1;transform:none}}
+
+/* reveal: let glitter show through the main boxes, keep the lower box calm */
+body.rv .qtext{background:#080b2190 !important}
+body.rv .opt{background:#080b2188 !important}
+body.rv .opt.ok{background:#0c3a2290 !important}
+.emoclue{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Noto Emoji",sans-serif;font-size:clamp(18px,calc(9.5vh*var(--k,1)),112px);line-height:1.15;text-align:center;margin:.12em 0 .18em;letter-spacing:.06em;text-shadow:0 4px 18px rgba(0,0,0,.35)}@media (max-height:760px){.emoclue{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Noto Emoji",sans-serif;font-size:clamp(16px,calc(8.5vh*var(--k,1)),70px);margin:.06em 0 .1em}}body.emojirow #stage{bottom:36%}body.emojirow #panel{top:66%}/* v6 reveal: correct turns green and grows, the three wrongs turn red and shrink, 250 ms ease */
+.opt{transition:background .25s ease,transform .25s ease,opacity .25s ease,box-shadow .25s ease;transform-origin:center center}
+.opt.ok{background:#1faa59 !important;transform:scale(1.07);box-shadow:0 0 4vh #3f9,0 0 1.2vh #6f9;opacity:1 !important;z-index:6}
+.opt.no{background:#b3262e !important;transform:scale(.95);opacity:.7 !important;z-index:4}
+body.rv .opt.ok{background:#1faa59d9 !important}
+body.rv .opt.no{background:#b3262ed9 !important}
+
+/* ---- v7 paper segment: reference question-box look (photo + cream card + ribbon + badge) ---- */
+#wrap>.photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .7s ease;z-index:0;transform:scale(1.04)}
+#wrap>.photo.on{opacity:1}
+body.paper #wrap{background:#0c0a10}
+body.paper #wrap:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 78% at 50% 40%,rgba(0,0,0,0) 34%,rgba(0,0,0,.62) 100%),linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.74))}
+body.paper #brand,body.paper #tag,body.paper #stage,body.paper #panel,body.paper #hud,body.paper #cd{position:absolute;z-index:3}
+body.paper #stage{top:9.5%;bottom:31.5%;left:4%;right:4%;justify-content:flex-start}
+body.paper.hasq #stage{bottom:31.5%}
+body.paper.hasq #panel{top:70%;bottom:4%;left:4%;right:4%;width:auto;height:auto}
+body.paper .qbox.pwrap{gap:0}
+.ppills{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4vh}
+.ppills span{background:rgba(22,16,26,.72);color:#ffe4bd;border:.18vh solid rgba(255,224,180,.3);padding:.7vh 2.2vh;border-radius:2.2vh;font-size:2.3vh;font-weight:700;letter-spacing:.02em;text-shadow:0 .2vh .6vh #000}
+.pcardwrap{position:relative;padding-bottom:12.2vh}
+.pcard{position:relative;box-sizing:border-box;min-height:15vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#fcf4e6,#f1e2c7);border-radius:3vh;padding:4vh 3vh 3.4vh;box-shadow:0 2.2vh 5vh rgba(0,0,0,.55),inset 0 0 0 .22vh rgba(120,70,30,.16);animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(3vh) scale(.985)}to{opacity:1;transform:none}}
+.pcard.out,.popts.out{animation:none;transition:opacity .34s ease,transform .34s ease;opacity:0;transform:translateY(-2.4vh)}
+.pribbon{position:absolute;top:-2.4vh;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#a3243a,#7c1425);color:#ffe9c9;font-size:2.3vh;font-weight:800;padding:.9vh 2.8vh;border-radius:1.1vh;box-shadow:0 1vh 2.2vh rgba(0,0,0,.5);white-space:nowrap;letter-spacing:.02em}
+.ptext{color:#5b0f20;font-weight:800;font-size:calc(var(--pf,4.1vh)*var(--k,1));line-height:1.34;text-align:center;text-shadow:0 .12vh 0 rgba(255,255,255,.55)}
+.pbadge{position:absolute;left:50%;bottom:0.6vh;transform:translateX(-50%);width:11.4vh;height:11.4vh;border-radius:50%;background:radial-gradient(circle at 50% 28%,#251e2c,#0f0b13 72%);box-shadow:0 1.4vh 3.2vh rgba(0,0,0,.6),0 0 0 .6vh rgba(255,255,255,.09),inset 0 0 2vh rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;z-index:4}
+.pb-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pb-bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:7}
+.pb-arc{fill:none;stroke:#ffcf6b;stroke-width:7;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.pb-num{position:relative;color:#fff;font-size:4.6vh;font-weight:800;line-height:1;text-shadow:0 .3vh 1vh rgba(0,0,0,.8)}
+.popts{display:flex;flex-direction:column;gap:0.9vh;margin-top:1.2vh}
+body.paper .opt{background:linear-gradient(180deg,rgba(255,250,240,.985),rgba(247,234,213,.985)) !important;color:#3b0d17 !important;border:0 !important;border-radius:2.2vh !important;font-weight:700 !important;font-size:calc(2.5vh*var(--k,1)) !important;padding:calc(1.0vh*var(--k,1)) 2.2vh !important;margin-bottom:0 !important;box-shadow:0 1.2vh 2.6vh rgba(0,0,0,.42);width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important;text-align:left}
+body.paper .opt b{background:#8e1b2c;color:#ffe9c9;width:calc(4.2vh*var(--k,1));height:calc(4.2vh*var(--k,1));line-height:calc(4.2vh*var(--k,1));margin-right:calc(1.6vh*var(--k,1));font-size:calc(2.4vh*var(--k,1))}
+body.paper .opt.ok{background:linear-gradient(180deg,#26a35c,#1b7a45) !important;color:#fff !important;box-shadow:0 0 4vh #3f9}
+body.paper .opt.no{background:linear-gradient(180deg,#a02a36,#7d1f29) !important;color:#ffeaea !important;opacity:1 !important}
+body.paper .expl{background:rgba(91,15,32,.10) !important;color:#5b0f20 !important;font-weight:700;border-radius:1.4vh;margin-top:1.2vh;padding:1.1vh 1.8vh;font-size:calc(2.2vh*var(--k,1)) !important;line-height:1.35 !important}
+
+.pcard.big{min-height:46vh;padding:6vh 3.6vh;justify-content:center}
+.ptitle{color:#8e1b2c;font-weight:800;font-size:calc(3.4vh*var(--k,1));text-align:center;margin-bottom:1.6vh;letter-spacing:.01em}
+.ptext.big{font-size:calc(3.4vh*var(--k,1));line-height:1.5}
+
+/* paper hour: clean photograph, no neon waves, no sparkles, no blast */
+body.paper #glow,body.paper #blast,body.paper #spk{display:none !important}
+.pcardwrap.nobadge{padding-bottom:0}
+
+/* paper hour: rotating colour treatments so no two questions look the same */
+body.paper.t0 #wrap>.photo{filter:saturate(1.04) contrast(1.02)}
+body.paper.t1 #wrap>.photo{filter:sepia(.20) saturate(1.14) brightness(1.03)}
+body.paper.t2 #wrap>.photo{filter:hue-rotate(-12deg) saturate(1.18) brightness(.95)}
+body.paper.t3 #wrap>.photo{filter:contrast(1.12) saturate(.88) brightness(.93)}
+body.paper.t1 #wrap:after{background:radial-gradient(115% 78% at 50% 40%,rgba(90,45,0,0) 38%,rgba(35,14,0,.6) 100%),linear-gradient(180deg,rgba(70,28,0,.55),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(45,18,0,.62))}
+body.paper.t2 #wrap:after{background:radial-gradient(115% 78% at 50% 40%,rgba(0,30,70,0) 38%,rgba(4,12,34,.62) 100%),linear-gradient(180deg,rgba(4,14,38,.6),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(3,10,30,.66))}
+body.paper.t3 #wrap:after{background:radial-gradient(115% 78% at 50% 40%,rgba(0,0,0,0) 34%,rgba(0,0,0,.68) 100%),linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.72))}
+body.paper.t1 .pcard{background:linear-gradient(180deg,#fbf0dc,#eedcbe)}
+body.paper.t2 .pcard{background:linear-gradient(180deg,#f8f5ec,#e9e3d1)}
+body.paper.t3 .pcard{background:linear-gradient(180deg,#f9eed6,#ecd9b4)}
+
+/* letters game segment */
+/* v9 అక్షరాల ఆట (letter game): four puzzles, one 30 s timer each in turn, answer beside each row at the end */
+body.letters #stage{top:9.5%;bottom:30%;justify-content:flex-start}
+body.letters.hasq #stage{bottom:30%}
+body.letters.hasq #panel{top:72%;bottom:4%}
+body.letters #tag{color:#ffd86b}
+body.letters .lcard{position:relative;background:linear-gradient(180deg,rgba(12,12,40,.94),rgba(8,8,26,.96));border:.35vh solid rgba(255,216,107,.55);border-radius:2.6vh;padding:2vh 2vh 1.8vh;overflow:hidden;box-shadow:0 2vh 5vh rgba(0,0,0,.55),0 0 3vh rgba(255,216,107,.18) inset;display:flex;flex-direction:column;gap:1.2vh}
+.lhead{display:flex;align-items:center;justify-content:flex-start;gap:1.2vh;margin-bottom:.4vh}
+.ltitle{color:#ffd86b;font-weight:800;font-size:2.9vh;white-space:nowrap;letter-spacing:.02em;text-shadow:0 0 2vh #ffb300}
+.lsub{color:#bfe;font-size:1.7vh;opacity:.85;white-space:nowrap}
+.lrow{display:flex;align-items:center;gap:1.2vh;background:rgba(255,255,255,.045);border-radius:1.6vh;padding:.8vh 1.2vh;overflow:hidden}
+.lnum{width:3.8vh;height:3.8vh;line-height:3.8vh;flex:none;text-align:center;border-radius:50%;background:#ffd86b;color:#1a1030;font-weight:800;font-size:2.4vh}
+.ltiles{display:flex;gap:1vh;flex:none}
+.ltiles i{width:5vh;height:5vh;line-height:5vh;text-align:center;border-radius:1.1vh;background:linear-gradient(180deg,#2fbf6a,#178a48);color:#fff;font-weight:800;font-size:2.8vh;font-style:normal;box-shadow:0 .8vh 1.8vh rgba(0,0,0,.45),0 0 0 .2vh rgba(255,255,255,.18) inset}
+.lmeta{display:flex;flex-direction:column;gap:.4vh;margin-left:auto;text-align:right;max-width:36%;overflow:hidden}
+.ltime{background:linear-gradient(180deg,#c0283c,#8e1526);color:#ffe9c9;font-weight:800;font-size:1.9vh;padding:.5vh 1.3vh;border-radius:1.2vh;white-space:nowrap;box-shadow:0 .6vh 1.6vh rgba(0,0,0,.4)}
+.lask{color:#ffe4bd;font-size:1.9vh;font-weight:700;opacity:.95;white-space:nowrap}
+.lrow.act{background:rgba(255,216,107,.14);box-shadow:0 0 0 .22vh rgba(255,216,107,.55) inset}
+.lrow.act .ltime{background:linear-gradient(180deg,#ffd86b,#e0a800);color:#2a1500}
+.lansv{display:none;color:#0d2a16;background:linear-gradient(180deg,#b8f5cf,#69d99a);border-radius:1.2vh;padding:.7vh 1.4vh;font-weight:800;font-size:2.7vh;white-space:nowrap;box-shadow:0 .6vh 1.6vh rgba(0,0,0,.4)}
+body.lreveal .ltime{display:none}
+body.lreveal .lansv{display:inline-block;animation:lanIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lanIn{from{opacity:0;transform:translateY(1.2vh) scale(.96)}to{opacity:1;transform:none}}
+body.letters #tag{display:none}
+
+body.lreveal .lask{display:none}
+
+/* v10 host persona + image question */
+.hscard{display:flex;flex-direction:column;gap:2vh;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(12,12,40,.94),rgba(8,8,26,.96));border:.35vh solid rgba(255,216,107,.5);border-radius:3vh;padding:4vh 6vh;box-shadow:0 2vh 5vh rgba(0,0,0,.55)}
+.hst{color:#ffd86b;font-weight:800;font-size:3.4vh;letter-spacing:.03em;text-shadow:0 0 2vh #ffb300}
+.hsrow{display:flex;align-items:center;gap:2vh}
+.hsok,.hsno{font-weight:800;font-size:6vh;min-width:8vh;text-align:center;border-radius:1.6vh;padding:.4vh 2vh}
+.hsok{color:#0d2a16;background:linear-gradient(180deg,#b8f5cf,#69d99a)}
+.hsno{color:#fff;background:linear-gradient(180deg,#c0283c,#8e1526)}
+.hslab{color:#ffe4bd;font-weight:800;font-size:3vh}
+.imgbox{gap:1.4vh}
+.imgph{width:100%;height:32vh;border-radius:2.2vh;background-size:cover;background-position:center;border:.3vh solid rgba(255,255,255,.18);box-shadow:0 1.6vh 4vh rgba(0,0,0,.55)}
+.imgq{font-size:3.2vh}
+
+/* v11 image card fixes: options fill their grid cell, ring stays inline */
+.imgbox .imgqrow .ring{position:relative !important;top:auto !important;right:auto !important;left:auto !important;margin:0 !important;width:8vh !important;height:8vh !important;animation:none !important}
+.imgopts .opt{width:100% !important;min-width:0 !important;max-width:100% !important;font-size:2.1vh !important;padding:.9vh 1.1vh !important;margin-bottom:0 !important;padding-right:1.1vh !important}
+.imgopts .opt b{width:3.4vh;height:3.4vh;line-height:3.4vh;margin-right:1vh;font-size:2vh}
+.imgph{margin-top:5vh !important;height:15vh !important}
+
+/* v12 shared stage geometry: ring inside the question box, options as one block, smaller strip */
+.qtop{display:flex !important;flex-direction:row !important;align-items:center;gap:2vh;width:100%}
+.qtop .qtext{flex:1;min-width:0}
+.qtop .ring{position:relative !important;top:auto !important;right:auto !important;margin:0 !important;width:11vh !important;height:11vh !important;flex:none;animation:none !important}
+.opts{width:100%;align-items:stretch}
+.opt{width:100% !important;min-width:0 !important;max-width:100% !important;padding-right:3vh !important;box-sizing:border-box}
+#panel{top:68% !important;bottom:7% !important}
+body.hasq #stage{bottom:36% !important}
+body.letters.hasq #stage{bottom:36% !important}
+body.letters.hasq #panel{top:68% !important;bottom:7% !important}
+
+/* v13: image card shares the quiz question row so the ring sits inside the box */
+.imgbox .imgq{font-size:2.9vh !important}
+.imgbox .imgph{margin-top:2.6vh !important;height:19vh !important}
+
+/* v14 ring fully inside the question box, true/false label */
+.qtop .qtext{display:flex !important;align-items:center;gap:2vh}
+.qtx{flex:1;min-width:0}
+.qtop .ring{position:relative !important;top:auto !important;right:auto !important;margin:0 1vh 0 0 !important;width:10vh !important;height:10vh !important;flex:none;animation:none !important}
+
+/* v16: ring and its number fade out on reveal, so a bare 0 never sits next to the answer */
+.ring.tdone{opacity:0;transition:opacity .35s ease}
+
+/* v16 centring fix: give the question text and every option row equal left and right margins
+   so each sits on the canvas centre line. The timer ring keeps its column on the right; a
+   matching spacer on the left balances it, and the option list gets symmetric side padding. */
+.qtop::before{content:"";flex:none;width:11vh;height:11vh}
+.opts{padding-left:9.5vh !important;padding-right:9.5vh !important}
+
+/* v16 centring: the answer reveal line sits on the canvas centre too */
+.expl{text-align:center}
+
+/* Reading cards must remain still, fully opaque and centred for their entire hold. */
+.ccard,.pcard.big,.pcard.big.out{animation:none!important;transform:none!important;opacity:1!important}
+.ctext,.ptext,.ptitle,.say{text-align:center;overflow-wrap:anywhere}
+.ltiles i{width:4.15vh;height:4.4vh;line-height:4.4vh;font-size:2.4vh}
+.ltiles{gap:.55vh}
+.lmeta{max-width:45%}
+
+/* v11b: small icon controls in a row along the bottom, always visible, clear of content */
+#kh{display:none !important}
+#ctrl{position:fixed;left:12px;bottom:10px;top:auto;right:auto;display:flex;flex-direction:row;gap:8px;z-index:9;opacity:.6}
+#ctrl button{padding:0;width:34px;height:34px;font-size:16px;line-height:1;border-radius:8px;border:0;
+             background:rgba(0,0,0,.40);color:#fff;font-weight:700;cursor:pointer}
+#ctrl.hide,#ctrl.dim,#ctrl.show{opacity:.6;pointer-events:auto}
+body.scene #ctrl{display:flex !important;opacity:.35 !important}
+#start{position:fixed;left:12px;bottom:10px;width:44px;height:44px;padding:0;font-size:20px;border-radius:11px;z-index:10}
+
+/* v12 video interludes: full-bleed segment, no overlays over it except the control icons */
+#vidplayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:3;display:none}
+body.vid #vidplayer{display:block}
+body.vid #brand,body.vid #tag,body.vid #stage,body.vid #timer,body.vid #hud,body.vid #cd,body.vid #panel,body.vid #start{display:none !important}
+body.vid #ctrl{opacity:.7}
+
+/* v11 reveal card only: new selectors, nothing existing is retargeted */
+.rev-ans{width:64% !important;min-width:0 !important;max-width:100% !important;text-align:center;box-sizing:border-box}
+.rev-ans .ov{font-weight:800;font-size:calc(3.4vh*var(--k,1))}
+.rev-ans .ov.revph{opacity:.35;font-weight:600;letter-spacing:.05em}
+
+/* v12 controls: icon-only, smaller, and off screen at rest */
+#ctrl{opacity:.6;transition:opacity .35s ease}
+#ctrl button{width:28px;height:28px;font-size:13px;border-radius:7px}
+#ctrl.idle{opacity:0 !important;pointer-events:none !important}
+
+/* v13 fit: tag sits clear above the question card, question font a touch smaller */
+#tag{top:7.3% !important}
+.qtext{font-size:calc(3.8vh*var(--k,1))}
+
+/* v14 options: one width, edges aligned; reveal chip and line centred */
+.opts .opt{width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box}
+.rev-ans{width:72% !important;text-align:center}
+.expl{text-align:center}
+
+/* v15 options: wider boxes so the longest option stays on one line */
+.opts{padding-left:4vh !important;padding-right:4vh !important}
+
+/* v16 option fit: badge and padding trimmed, font one notch down, so the longest option stays on one line */
+.opts .opt{font-size:calc(3.2vh*var(--k,1)) !important;padding-right:2vh !important}
+.opts .opt b{width:calc(4vh*var(--k,1)) !important;height:calc(4vh*var(--k,1)) !important;line-height:calc(4vh*var(--k,1)) !important;font-size:calc(2.4vh*var(--k,1)) !important;margin-right:calc(1.2vh*var(--k,1)) !important}
+
+/* v17 option autofit: the option font steps down until no option needs a second line */
+.opts{--of:1}
+.opts .opt{font-size:calc(3.2vh*var(--k,1)*var(--of,1)) !important}
+/* v24: the visible question card (.qtext) is centred on the frame axis with equal margins; the timer
+   ring is absolutely placed inside that card at its right edge, so it no longer takes a column beside
+   the card and push it off centre. The text keeps a right padding wide enough to stay clear of it. */
+.qtop{display:block !important;position:static !important}
+.qtop .qtext{width:92% !important;margin:0 auto !important;box-sizing:border-box !important;padding-right:calc(12.2vh) !important;position:relative !important}
+.qtop .ring{position:absolute !important;top:50% !important;right:calc(2vh) !important;transform:translateY(-50%) !important;margin:0 !important;width:9vh !important;height:9vh !important;flex:none !important;animation:none !important}
