@@ -481,7 +481,11 @@ function setRegion(k){
 window.__setBg=setBg;
 
 // host
-const HOST={t:'bubu4k.png',h:'bubu4k_happy.png',s:'bubu4k_sad.png',n:'bubu4k.png'};
+const BUBU_SOFT=/[?&]bubu=soft/.test(location.search);
+const HOST=BUBU_SOFT
+  ?{t:'bubu4k.png',h:'bubu4k_happy.png',s:'bubu4k_sad.png',n:'bubu4k.png'}
+  :{t:'bubu_svg.png',h:'bubu_svg_happy.png',s:'bubu_svg_sad.png',n:'bubu_svg.png'};
+window.__bubuArt=BUBU_SOFT?'sharpened':'vector';
 /* serve the art at the exact size it is drawn: 1x and 2x files, so the browser never rescales it */
 function hostSet(f){
   return 'image-set(url("'+f+'") 1x, url("'+f.replace(/\.png$/,'_2x.png')+'") 2x)';
