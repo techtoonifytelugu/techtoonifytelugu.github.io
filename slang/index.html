@@ -278,15 +278,51 @@ body.pre #aurora{opacity:.55}
 #stage.reg-rs .layer{filter:sepia(.42) saturate(1.35) hue-rotate(-18deg) brightness(1.24) contrast(1.02)}
 #stage.reg-tg .layer{filter:saturate(1.15) hue-rotate(58deg) brightness(1.18) contrast(1.02)}
 #stage.reg-ca .layer{filter:saturate(.80) hue-rotate(182deg) brightness(1.34) contrast(1.04)}
+
+/* ================= slang look: three region worlds ================= */
+#neongrade,#aurora,#horizon,#band,#scan,#lights,#cast{display:none!important}
+#stage.reg-rs .layer,#stage.reg-tg .layer,#stage.reg-ca .layer{filter:none}
+#grade{background:linear-gradient(180deg,rgba(4,7,10,.46) 0%,rgba(4,7,10,.08) 24%,rgba(4,7,10,.04) 52%,rgba(4,7,10,.52) 84%,#03060a 100%)}
+#vig{background:radial-gradient(ellipse at 50% 44%,transparent 38%,rgba(0,0,0,.24) 76%,rgba(0,0,0,.66) 100%)}
+body.pre .layer.on{filter:brightness(1.04) saturate(1.05)}
+#heat{position:absolute;left:0;right:0;bottom:0;height:64%;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.4s ease;
+ background:repeating-linear-gradient(180deg,rgba(255,205,150,.055) 0 5px,rgba(255,255,255,0) 5px 13px);
+ filter:blur(3.5px);animation:heat 7.5s ease-in-out infinite alternate}
+#stage.s0 #heat{opacity:.55}
+@keyframes heat{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-12px) scaleY(1.05)}}
+#water{position:absolute;left:-10%;right:-10%;bottom:0;height:60%;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.4s ease;
+ background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.05) 32%,rgba(200,240,255,.10) 54%,transparent 84%);
+ filter:blur(7px);animation:sheen 12s ease-in-out infinite alternate}
+#stage.s1 #water{opacity:.75}
+#stage.s2 #water{opacity:.95}
+@keyframes sheen{from{transform:translateX(-3.5%) scaleY(1)}to{transform:translateX(3.5%) scaleY(1.04)}}
+#motes{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#motes i{position:absolute;border-radius:50%;background:rgba(255,236,205,.6);box-shadow:0 0 7px rgba(255,220,170,.5);
+ animation-name:mote;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes mote{from{transform:translate3d(0,0,0) scale(.65);opacity:.10}to{transform:translate3d(16px,-46px,0) scale(1.15);opacity:.55}}
+#eqbar{position:absolute;left:0;right:0;bottom:548px;height:24px;z-index:8;display:flex;align-items:flex-end;justify-content:space-between;
+ padding:0 26px;pointer-events:none;opacity:.92;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#eqbar i{display:block;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--acc2,#ffd77a),var(--acc,#8fe3d6));
+ animation-name:eq;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;
+ box-shadow:0 0 10px rgba(255,255,255,.25)}
+#eqbar.on i{animation-duration:.42s!important}
+@keyframes eq{from{height:4px;opacity:.45}to{height:22px;opacity:1}}
+#glowline{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:9;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--acc,#8fe3d6),var(--acc2,#ffd27a),var(--acc,#8fe3d6),transparent);
+ box-shadow:0 0 22px var(--acc,#8fe3d6);animation:breathe 4.5s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.5}to{opacity:.95}}
+body.pre #eqbar,body.pre #glowline{opacity:0}
+
 </style></head>
 <body class="pre">
 <div id="viewport"><div id="stage">
   <div class="layer" id="L1"></div><div class="layer" id="L2"></div><div class="layer" id="L3"></div><div class="layer" id="L4"></div><div class="layer" id="L5"></div><div class="layer" id="L6"></div>
-  <div id="neongrade"></div><div id="grade"></div><div id="aurora"></div><div id="horizon"></div><div id="band"></div><div id="scan"></div><div id="lampglow"></div><div id="vig"></div><div id="fog"></div><div id="fog2"></div><div id="grain"></div><div id="flash"></div>
+  <div id="grade"></div><div id="heat"></div><div id="water"></div><div id="motes"></div><div id="lampglow"></div><div id="vig"></div><div id="fog"></div><div id="fog2"></div><div id="grain"></div><div id="flash"></div>
   <div id="lights"></div>
   <div id="regtint"></div>
   <div id="regband"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-  <div id="cast"></div>
 
   <div id="top">
     <div class="chip">ప్రశ్న <b id="qi">1</b> / <span id="qn">0</span></div>
@@ -307,6 +343,9 @@ body.pre #aurora{opacity:.55}
   <div id="hostglow"></div>
   <div id="host"></div>
   <div id="bub"></div>
+
+  <div id="eqbar"></div>
+  <div id="glowline"></div>
 
   <div id="sub"><div class="pill"><span class="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffeec2" d="M12 1.8a2.2 2.2 0 0 1 2.2 2.2v.42A6.6 6.6 0 0 1 18.9 11v2.2l1.75 2.7c.45.7-.06 1.6-.88 1.6H4.23c-.82 0-1.33-.9-.88-1.6L5.1 13.2V11a6.6 6.6 0 0 1 4.7-6.58V4A2.2 2.2 0 0 1 12 1.8Zm0 20.4a3.15 3.15 0 0 1-3.15-3.15h6.3A3.15 3.15 0 0 1 12 22.2Z"/></svg></span><div class="txt"><span class="t1">Subscribe చెయ్యండి</span><span class="t2">కొత్త ప్రశ్నలు మిస్ అవ్వకండి</span></div></div></div>
 
@@ -372,8 +411,8 @@ try{const _st=$('stage');_st.addEventListener('scroll',()=>{_st.scrollTop=0;_st.
 })();
 
 // ---- backgrounds
-const BGS=['sc1.jpg','sc2.jpg','sc3.jpg','sc4.jpg','sc5.jpg','sc6.jpg'];
-const layers=['L1','L2','L3','L4','L5','L6'].map(function(id){return $(id);});
+const BGS=['sl1.jpg','sl2.jpg','sl3.jpg'];
+const layers=['L1','L2','L3'].map(function(id){return $(id);});
 BGS.forEach((src,i)=>{layers[i].style.backgroundImage='url("'+src+'")';});
 let curBg=-1;
 function setBg(i){
@@ -385,12 +424,11 @@ function setBg(i){
   curBg=i;
 }
 // region drives the scene: Rayalaseema (dry hills/fort), Telangana (fields/tank), Coastal (river/paddy)
-const REGION_BG={'రాయలసీమ':[0,1],'తెలంగాణ':[2,3],'కోస్తా':[4,5]};
+const REGION_BG={'రాయలసీమ':0,'తెలంగాణ':1,'కోస్తా':2};
 function pickScene(q){
   const r=(q&&q.k)||'';
-  const pair=REGION_BG[r];
-  if(!pair) return (((q&&q.id)||1)%layers.length);
-  return pair[(((q&&q.id)||0)%2)];
+  const i=REGION_BG[r];
+  return (typeof i==='number')?i:0;
 }
 function setRegion(k){
   const st=$('stage'); if(!st) return;
@@ -635,6 +673,42 @@ setBg(2);
       for(var k=0;k<mouths.length;k++){ mouths[k].setAttribute('d', MO[m]); }
     };
     window.setMood('idle');
+  }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  try{
+    var m=document.getElementById('motes');
+    if(m){
+      for(var i=0;i<30;i++){
+        var d=document.createElement('i');
+        var s=1+Math.random()*2.2;
+        d.style.width=s+'px'; d.style.height=s+'px';
+        d.style.left=(Math.random()*100)+'%';
+        d.style.top=(24+Math.random()*70)+'%';
+        d.style.animationDuration=(7+Math.random()*10)+'s';
+        d.style.animationDelay=(-Math.random()*12)+'s';
+        m.appendChild(d);
+      }
+    }
+    var eq=document.getElementById('eqbar');
+    if(eq){
+      for(var b=0;b<58;b++){
+        var bar=document.createElement('i');
+        bar.style.animationDelay=(-Math.random()*1.4)+'s';
+        bar.style.animationDuration=(1.1+Math.random()*1.1)+'s';
+        eq.appendChild(bar);
+      }
+    }
+    setInterval(function(){
+      var speaking=false;
+      try{ speaking=!!(window.speechSynthesis && window.speechSynthesis.speaking); }catch(e){}
+      var bub=document.getElementById('bub');
+      if(bub && bub.classList.contains('show')) speaking=true;
+      if(eq) eq.classList.toggle('on',speaking);
+    },400);
   }catch(e){}
 })();
 </script>
