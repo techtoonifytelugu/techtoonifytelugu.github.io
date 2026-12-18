@@ -334,7 +334,7 @@ body.pre #eqbar,body.pre #glowline{opacity:0}
 #exptxt{font-size:26px;line-height:1.38}
 
 /* ===== self-running word spin in the freed strip ===== */
-#game{position:absolute;left:56px;right:56px;top:1192px;height:116px;z-index:8;border-radius:26px;
+#game{position:absolute;left:56px;right:56px;bottom:150px;height:112px;z-index:8;border-radius:26px;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
  background:rgba(8,12,16,.58);border:1px solid rgba(255,255,255,.18);
  backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07);
@@ -342,16 +342,16 @@ body.pre #eqbar,body.pre #glowline{opacity:0}
 #game.dim{opacity:.72}
 #game .cap{font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:rgba(255,255,255,.42)}
 #game .row{display:flex;align-items:baseline;gap:14px;height:56px}
-#game .w{font-family:'Noto Serif Telugu',serif;font-weight:800;font-size:38px;color:#fff;
+#game .w{font-family:'Noto Serif Telugu',serif;font-weight:800;font-size:42px;color:#fff;
  text-shadow:0 2px 14px rgba(0,0,0,.85);transition:transform .16s ease,opacity .16s ease;line-height:1.2}
 #game.spin .w{opacity:.72}
 #game.land .w{transform:scale(1.10)}
 #game .sep{font-size:24px;color:rgba(255,255,255,.30);opacity:0;transition:opacity .3s}
 #game .sep.show{opacity:1}
-#game .m{font-family:'Noto Serif Telugu',serif;font-weight:800;font-size:27px;color:#8fe3d6;
+#game .m{font-family:'Noto Serif Telugu',serif;font-weight:800;font-size:31px;color:#8fe3d6;
  opacity:0;transform:translateX(-10px);transition:opacity .45s ease,transform .45s ease}
 #game .m.show{opacity:1;transform:none}
-#game .tag{position:absolute;right:24px;top:16px;font-size:15px;letter-spacing:2px;color:rgba(255,255,255,.38)}
+#game .tag{display:none!important;position:absolute;right:24px;top:16px;font-size:15px;letter-spacing:2px;color:rgba(255,255,255,.38)}
 body.pre #game{opacity:0}
 
 </style></head>
@@ -383,7 +383,7 @@ body.pre #game{opacity:0}
   <div id="host"></div>
   <div id="bub"></div>
 
-  <div id="game"><div class="cap">WORD SPIN · యాస స్పిన్</div>
+  <div id="game">
     <div class="row"><span class="w">…</span><span class="sep">=</span><span class="m"></span></div>
     <div class="tag"></div></div>
   <div id="eqbar"></div>
