@@ -33,37 +33,62 @@ const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 async function wait(ms,g){ // pausable wait, deadline-based: counts real elapsed time, so a busy renderer cannot stretch it
   let left=ms; while(left>0){ hb(); if(g!==gen) throw 'x'; if(paused){await sleep(100);continue;} const s=Math.min(100,left); const d0=(window.performance&&performance.now)?performance.now():Date.now(); await sleep(s); left-=((window.performance&&performance.now)?performance.now():Date.now())-d0;}
 }
-const OGG=new Set(DATA.ogg||[]);
 const DUR=DATA.dur||{};
 // v5 anti-hang (ported): resolves 'ok' when the clip played, 'fail' when it never did (missing, broken, stalled,
 // or longer than its own length + 4 s), 'abort' when the programme moved on. Pause time does not count.
 
-/* v15: audio url resolver + one-item-ahead prefetch, so clip load time is paid during the previous item */
-function AUDURL(id){ return (window.__AUD&&window.__AUD[id])?window.__AUD[id]:('audio/'+id+(OGG.has(id)?'.ogg':'.mp3')); }
-var __acache={};
+/* Load packaged narration in small groups, each fetched once when needed. */
 let primedAudio=null, stopClip=null;
-function __pre(id){ if(!id||__acache[id]) return; try{ var a=new Audio(); a.preload='auto'; a.src=AUDURL(id); __acache[id]=a; }catch(e){} }
-function __prefetch(x){ if(!x) return; ['aq','gs','aa','audio','voice'].forEach(function(k){ if(x[k]) __pre(x[k]); }); }
-function play(id,g){
-  return new Promise(res=>{ if(!id){res('ok');return;}
+const audioLoads=new Map();
+function AUDURL(id){ return window.__AUD?.[id]; }
+function needAudio(id){
+  if(AUDURL(id)) return Promise.resolve();
+  const part=window.__AUD_PART?.[id];
+  if(!part) return Promise.resolve();
+  if(!audioLoads.has(part)){
+    audioLoads.set(part,new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      const timer=setTimeout(()=>{script.remove();reject(Error('Audio download timed out'));},18000);
+      script.src=part;
+      script.onload=()=>{clearTimeout(timer);script.remove();resolve();};
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('Audio download failed'));};
+      document.head.append(script);
+    }).catch(e=>{audioLoads.delete(part);throw e;}));
+  }
+  return audioLoads.get(part);
+}
+function optId(it){ const id=it.qid?'o-'+it.qid:null; return id&&(AUDURL(id)||window.__AUD_PART?.[id])?id:null; }
+function __prefetch(x){
+  if(!x) return;
+  const ids=[x.aq,x.gs,x.aa,x.audio,x.voice,optId(x)];
+  if(x.kind==='letters') ids.push('lt-intro','lt-ans-'+String(x.n).split('/')[0]);
+  for(const id of ids) if(id) needAudio(id).catch(()=>{});
+}
+async function play(id,g){
+  if(!id) return 'ok';
+  if(!AUDURL(id)){
+    try{await needAudio(id);}catch(e){console.warn('Could not load quiz audio',id);return 'fail';}
+    if(!AUDURL(id)){console.warn('Quiz audio is missing',id);return 'fail';}
+  }
+  return new Promise(res=>{
     if(g!==gen){res('abort');return;}
     if(stopClip) stopClip('abort');
-    var a=primedAudio||__acache[id]||new Audio();
-    delete __acache[id];
+    var a=primedAudio||new Audio();
     a.onended=a.onerror=a.onstalled=a.onabort=null;
-    if(a===primedAudio||!a.src) a.src=AUDURL(id);
+    a.src=AUDURL(id);
     try{a.currentTime=0;}catch(e){}
     cur=a; let iv=null, over=false;
     let lastT=-1, lastMove=Date.now(), run=0, last=Date.now();
-    const finish=why=>{ if(over) return; over=true; if(stopClip===finish) stopClip=null; a.onended=a.onerror=a.onstalled=a.onabort=null; hb(); if(iv){clearInterval(iv);iv=null;} try{a.pause();}catch(e){} if(why==='fail'){ window.__failRun=(window.__failRun||0)+1; if(window.__failRun>=3) window.__audioBlocked=true; } else if(why==='ok'){ window.__failRun=0; } res(why); };
-    const exp=DUR[id], budget=Math.max(6000,Math.min(exp?exp*1000+4000:12000,90000));
+    const finish=why=>{ if(over) return; over=true; if(stopClip===finish) stopClip=null; a.onended=a.onerror=a.onstalled=a.onabort=null; hb(); if(iv){clearInterval(iv);iv=null;} try{a.pause();}catch(e){} if(why==='fail'&&!id.startsWith('o-')){ window.__failRun=(window.__failRun||0)+1; if(window.__failRun>=3) window.__audioBlocked=true; } else if(why==='ok'){ window.__failRun=0; } res(why); };
+    const exp=DUR[id], optional=id.startsWith('o-');
+    const budget=()=>{const seconds=exp||(Number.isFinite(a.duration)?a.duration:0);return Math.max(6000,Math.min(seconds?seconds*1000+4000:optional?35000:12000,90000));};
     stopClip=finish;
-    a.onended=()=>finish('ok'); a.onerror=()=>finish('fail'); a.onstalled=()=>finish('fail'); a.onabort=()=>finish('fail');
+    a.onended=()=>{if(a.ended) finish('ok');}; a.onerror=()=>finish('fail');
     iv=setInterval(()=>{ hb(); const n=Date.now(), dt=n-last; last=n;
       if(g!==gen){ finish('abort'); return; }
       if(paused){ if(!a.paused) a.pause(); lastMove=n; return; }
       if(a.paused&&!a.ended) a.play().catch(()=>{});
-      run+=dt; if(run>budget){ finish('fail'); return; }
+      run+=dt; if(run>budget()){ finish('fail'); return; }
       if(a.currentTime!==lastT){ lastT=a.currentTime; lastMove=n; } else if(n-lastMove>3000){ finish('fail'); }
     },100);
     hb(); let p; try{p=a.play();}catch(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail');return;} if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail'); });
@@ -131,6 +156,7 @@ R.img=async(it,g)=>{
     +'<div class="imgopts">'+it.o.map(function(x,i){return '<div class="opt" id="o'+i+'"><b>'+'ABCD'[i]+'</b> <span class="ov">'+x+'</span></div>';}).join('')+'</div></div>';
   fit();
   var qr=await play(it.aq,g); if(qr==='fail'){ console.warn('image item skipped, question clip did not play'); stage.innerHTML=''; $('#tag').textContent=''; document.body.classList.remove('hasq'); return; }
+  const option=optId(it); if(option) await play(option,g);
   if(it.gs) await play(it.gs,g);
   
   await timer(it.t||30,g);
@@ -144,6 +170,7 @@ R.quiz=async(it,g)=>{ if(it.paper) return R.paperQ(it,g);
   const sty=['rg','orb','rg'][Math.floor((it.n-1)/10)%3], hue=[45,170,330,130,280,20][Math.floor((it.n-1)/10)%6];
   stage.innerHTML=`<div class="qbox"><div class="qtop"><div class="qtext"><span class="qtx">${it.q}</span><div class="ring ${sty}" style="--h:${hue}"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="45"/><circle class="rc" cx="50" cy="50" r="45"/></svg><div class="orbfill"></div><div class="rn">${it.t||30}</div></div></div></div>${it.emoji?`<div class="emoclue">${it.emoji}</div>`:""}<div class="opts">${it.o.map((x,i)=>`<div class="opt" id="o${i}"><b>${'ABCD'[i]}</b> ${x}</div>`).join('')}</div></div>`; fit(); fitOpts();
   const qr=await play(it.aq,g); if(qr==='fail'){ console.warn('item skipped, question clip did not play'); stage.innerHTML=''; $('#tag').textContent=''; document.body.classList.remove('hasq'); return; }
+  const option=optId(it); if(option) await play(option,g);
   if(it.gs) await play(it.gs,g);  await timer(it.t||15,g);
   reveal(it.a);
 
@@ -171,7 +198,7 @@ R.reveal=async(it,g)=>{
 };
 
 /* v7 paper segment: the reference question box (photo, cream card, ribbon, badge timer) */
-const PAPER_PHOTOS=['pic/01-scene.jpg','pic/02-scene.jpg','pic/03-scene.jpg','pic/04-scene.jpg','pic/05-scene.jpg'];
+const PAPER_PHOTOS=DATA.bgs;
 /* v10: the scene photographs are decoded on first need and the next one is decoded
    during the gap, so switching photographs never waits on a decode. Nothing here
    runs unless a paper item is actually reached. */
@@ -216,6 +243,7 @@ R.paperQ=async(it,g)=>{
     +'</div>';
   fit();
   const qr=await play(it.aq,g); if(qr==='fail'){ console.warn('paper item skipped, question clip did not play'); return; }
+  const option=optId(it); if(option) await play(option,g);
   if(it.gs) await play(it.gs,g);
   
   await timerP(it.t||30,g);
@@ -533,7 +561,7 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
   for(var j=0;j<8;j++){var dm=document.createElement('p'),z=12+Math.random()*16;dm.className='dmx'+(j%3==0?' ht':'');dm.style.cssText='left:'+(Math.random()*94)+'%;top:'+(60+Math.random()*40)+'%;width:'+z+'px;height:'+z+'px;background:'+hs[j%5]+';color:'+hs[j%5]+';animation-delay:'+(-Math.random()*8)+'s;animation-duration:'+(6+Math.random()*5)+'s';sp.appendChild(dm);}
   w.insertBefore(sp,a.nextSibling);
   var front=a, back=b, t=0;
-  var GR=['linear-gradient(180deg,#03060f 0%,#0d1b38 52%,#2a4a7a 100%)',
+  var GR=['linear-gradient(175deg,#101c23 0%,#233a3c 50%,#382e25 100%)',
    'linear-gradient(180deg,#150705 0%,#5e2a17 52%,#c9743f 100%)',
    'linear-gradient(180deg,#1a0d24 0%,#5c2340 45%,#ef9a4e 78%,#f8dca4 100%)',
    'linear-gradient(180deg,#0e0518 0%,#33114f 48%,#7a2a6e 100%)',
@@ -545,7 +573,20 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
   nxt();
   window.DZNEXT=nxt;
   /* v20: ten photographed backgrounds, rotated on a fixed step through the file */
-  window.DZBG=function(u){ if(!u) return; try{ back.style.backgroundImage='url("'+u+'")'; back.classList.add('on'); front.classList.remove('on'); var tmp=front; front=back; back=tmp; }catch(e){} };
+  let pendingBG='';
+  window.DZBG=function(u){
+    if(!u||u===pendingBG) return;
+    pendingBG=u;
+    const image=new Image();
+    image.onload=()=>{
+      if(pendingBG!==u) return;
+      back.style.backgroundImage='url("'+u+'")';
+      back.classList.add('on'); front.classList.remove('on');
+      var tmp=front; front=back; back=tmp;
+    };
+    image.src=u;
+  };
+  if(DATA.bgs?.length) window.DZBG(DATA.bgs[0]);
 })();
 
 function blastOpts(){
