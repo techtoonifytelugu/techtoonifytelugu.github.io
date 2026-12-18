@@ -39,7 +39,7 @@ const DUR=DATA.dur||{};
 // or longer than its own length + 4 s), 'abort' when the programme moved on. Pause time does not count.
 
 /* v15: audio url resolver + one-item-ahead prefetch, so clip load time is paid during the previous item */
-function AUDURL(id){ return 'audio/'+id+(OGG.has(id)?'.ogg':'.mp3'); }
+function AUDURL(id){ return (window.__AUD&&window.__AUD[id])?window.__AUD[id]:('audio/'+id+(OGG.has(id)?'.ogg':'.mp3')); }
 var __acache={};
 function __pre(id){ if(!id||__acache[id]) return; try{ var a=new Audio(); a.preload='auto'; a.src=AUDURL(id); __acache[id]=a; }catch(e){} }
 function __prefetch(x){ if(!x) return; ['aq','gs','aa','audio','voice'].forEach(function(k){ if(x[k]) __pre(x[k]); }); }
