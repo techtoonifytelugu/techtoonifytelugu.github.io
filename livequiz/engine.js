@@ -281,7 +281,7 @@ R.letters=async(it,g)=>{
       +'<span class="lansv" id="la'+i+'">'+p.a+'</span></div></div>';
   }
   stage.innerHTML='<div class="lcard"><div class="lhead"><span class="ltitle">అక్షరాల ఆట</span>'
-    +'<span class="lsub">అక్షరాలు కలిపి పదం చేయండి</span><span class="lcount">'+it.n+'</span></div>'+rows+'</div>';
+    +'<span class="lsub">అక్షరాలు కలిపి పదం చేయండి</span><span class="lcount">'+(letterPositions.indexOf(idx)+1)+'/'+letterPositions.length+'</span></div>'+rows+'</div>';
   await play('lt-intro',g);
   for(var i=0;i<it.puzzles.length;i++){
     var row=document.getElementById('lrow'+i), el=document.getElementById('lt'+i);
@@ -400,6 +400,8 @@ function readSavedIndex(){
 }
 function clearSavedIndex(){try{localStorage.removeItem('tbgIdx');localStorage.removeItem('tbgResume');}catch(_){}}
 const isQuestion=it=>['quiz','tf','img','reveal'].includes(it.kind);
+const questionPositions=[],letterPositions=[];
+DATA.items.forEach((item,i)=>{if(isQuestion(item))questionPositions.push(i);else if(item.kind==='letters')letterPositions.push(i);});
 function questionNumber(i){return DATA.items.slice(0,i+1).filter(isQuestion).length;}
 function resumeDescription(i){
   const item=DATA.items[i];
@@ -437,13 +439,13 @@ function unlockAudio(){
   try{ var c=actx(); if(c&&c.state==='suspended'&&c.resume) c.resume(); }catch(e){}
   try{ var u=primedAudio=new Audio(SILENT); var pr=u.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
 }
-async function start(resume=false){
+async function start(resume=false,jump=null){
   var ov=document.getElementById('tapstart'); if(!ov||ov.classList.contains('hide')) return;
   ov.classList.add('hide');
   paused=false;
   window.__audioBlocked=false; window.__failRun=0;
   unlockAudio();
-  const saved=resume?readSavedIndex():null;
+  const saved=jump!==null?jump:resume?readSavedIndex():null;
   if(saved!==null){idx=saved;run();return;}
   clearSavedIndex(); idx=0;
   const g=++gen; stage.innerHTML='<div class="say">ప్రారంభమవుతోంది…</div>'; setScene('p'); $('#tag').textContent='';
@@ -452,6 +454,21 @@ async function start(resume=false){
 $('#start').onclick=()=>start();
 $('#resume').onclick=()=>start(true);
 $('#start-over').onclick=()=>start();
+function bindJump(form,input,positions,label){
+  const field=$(input),error=$('#jump-error');
+  field.max=String(positions.length); field.placeholder='1–'+positions.length;
+  field.addEventListener('input',()=>{error.hidden=true;});
+  $(form).addEventListener('submit',event=>{
+    event.preventDefault();
+    const value=field.valueAsNumber;
+    if(!Number.isInteger(value)||value<1||value>positions.length){
+      error.textContent='Enter a '+label+' number from 1 to '+positions.length+'.';error.hidden=false;field.focus();return;
+    }
+    error.hidden=true;start(false,positions[value-1]);
+  });
+}
+bindJump('#jump-question','#jump-q',questionPositions,'question');
+bindJump('#jump-letters','#jump-l',letterPositions,'letters round');
 function go(d){ idx=Math.max(0,Math.min(DATA.items.length-1,idx+d)); if(d!==0){gen++; setTimeout(run,50);} }
 window.addEventListener('load',()=>{ if(location.search.includes('scene')) document.body.classList.add('scene');
   const __ov=$('#tapstart');
@@ -486,7 +503,8 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
     var ctrl=$('#ctrl'); if(ctrl) ctrl.classList.remove('dim','hide');
     if(window.DBG) return;
     showTap();
-    if(readSavedIndex()===null&&new URLSearchParams(location.search).has('scene')) start();
+    const params=new URLSearchParams(location.search);
+    if(readSavedIndex()===null&&params.has('scene')&&!params.has('menu')) start();
   })();
 });
 })();
@@ -495,6 +513,7 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
   var kh=document.createElement('div');kh.id='kh';kh.textContent='Keys: Space pause | \u2190 prev | \u2192 next | H hide/show controls | Enter start | Shift+R reset';document.body.appendChild(kh);
   function c(id){var e=document.getElementById(id);if(e)e.click();}
   window.addEventListener('keydown',function(ev){
+    if(ev.target?.matches?.('input, textarea, select, summary')) return;
     var k=ev.key;
     if(k==='h'||k==='H'){document.body.classList.toggle('scene');ev.preventDefault();}
     else if(k===' '){c('pause');ev.preventDefault();}

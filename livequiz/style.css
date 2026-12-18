@@ -414,3 +414,16 @@ body.hasq #panel,body.paper.hasq #panel,body.letters.hasq #panel{left:0;right:0;
 #resume{background:#edcb81;color:#171817;font-weight:750!important}
 #start-over{background:#222c34;color:#fff}
 #resume-card button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Manual recovery stays collapsed below the usual start or saved progress controls. */
+#tapstart{overflow-y:auto}
+#jump-panel{width:min(90vw,420px);box-sizing:border-box;color:#f8e9c9;background:#0b1219eb;border:1px solid #edcb8155;border-radius:12px;font:600 14px/1.4 system-ui,sans-serif}
+#tapstart.wait #jump-panel{display:none}
+#jump-panel summary{padding:10px 12px;cursor:pointer}
+#jump-panel summary:focus-visible,#jump-panel button:focus-visible,#jump-panel input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.jump-forms{display:grid;gap:9px;padding:2px 12px 12px}
+.jump-forms form{display:grid;grid-template-columns:1fr minmax(62px,90px) auto;gap:8px;align-items:center;text-align:left}
+.jump-forms input,.jump-forms button{box-sizing:border-box;border:1px solid #edcb8190;border-radius:7px;padding:7px;font:inherit;min-height:39px}
+.jump-forms input{width:100%;background:#1c2732;color:#fff;font-size:16px}
+.jump-forms button{background:#edcb81;color:#171817;cursor:pointer;padding-inline:13px}
+#jump-error{font-size:13px;color:#ffd68c;margin:0}
