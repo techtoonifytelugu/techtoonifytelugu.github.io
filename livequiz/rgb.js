@@ -62,7 +62,7 @@
     if(!last) last=now-fpsInterval;
     const elapsed=now-last;
     if(elapsed>=fpsInterval-.5){
-      last=now-(elapsed%fpsInterval);
+      last+=fpsInterval*Math.max(1,Math.floor(elapsed/fpsInterval));
       const i=media&&levels&&!media.paused&&!media.ended&&!media.muted?Math.floor(media.currentTime*25)*2:-1;
       const gain=i>=0&&i<levels.length?media.volume:0;
       const signal=gain?levels.charCodeAt(i)/255*gain:0;
