@@ -398,6 +398,8 @@ function readSavedIndex(){
     return Number.isSafeInteger(i)&&i>=0&&i<DATA.items.length?i:null;
   }catch(_){return null;}
 }
+let pendingAuto=null;
+function saveIndex(i){try{localStorage.setItem('tbgIdx',String(i));}catch(_){}}
 function clearSavedIndex(){try{localStorage.removeItem('tbgIdx');localStorage.removeItem('tbgResume');}catch(_){}}
 const isQuestion=it=>['quiz','tf','img','reveal'].includes(it.kind);
 const questionPositions=[],letterPositions=[];
@@ -416,7 +418,10 @@ function resumeDescription(i){
 }
 function showTap(){
   stopGuard(); running=false;
-  const i=readSavedIndex(), resume=i!==null;
+  const i=pendingAuto??readSavedIndex(), resume=i!==null;
+  const soundOnly=pendingAuto!==null;
+  $('#tapstart').classList.toggle('sound-only',soundOnly);
+  $('#sound-hint').hidden=!soundOnly;
   $('#resume-item').textContent=resume?resumeDescription(i):'';
   $('#tapstart').classList.toggle('resume',resume);
   $('#tapstart').classList.remove('hide','wait');
@@ -424,7 +429,7 @@ function showTap(){
   if(resume) __prefetch(DATA.items[i]);
 }
 async function run(){ const g=++gen; running=true; hsInit(idx); $('#cd').textContent=''; try{
-  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); try{if(!window.DBG)localStorage.setItem('tbgIdx',String(idx));}catch(_){} window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
+  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); if(!window.DBG)saveIndex(idx); window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
   stopGuard(); running=false; if(!window.DBG) clearSavedIndex();
   document.body.classList.remove('hasq','paper','letters','lreveal','emojirow');
   $('#tag').textContent='';
@@ -445,7 +450,8 @@ async function start(resume=false,jump=null){
   paused=false;
   window.__audioBlocked=false; window.__failRun=0;
   unlockAudio();
-  const saved=jump!==null?jump:resume?readSavedIndex():null;
+  const saved=jump!==null?jump:resume?(pendingAuto??readSavedIndex()):null;
+  pendingAuto=null;
   if(saved!==null){idx=saved;run();return;}
   clearSavedIndex(); idx=0;
   const g=++gen; stage.innerHTML='<div class="say">ప్రారంభమవుతోంది…</div>'; setScene('p'); $('#tag').textContent='';
@@ -469,6 +475,31 @@ function bindJump(form,input,positions,label){
 }
 bindJump('#jump-question','#jump-q',questionPositions,'question');
 bindJump('#jump-letters','#jump-l',letterPositions,'letters round');
+function linkPosition(params){
+  const names=['q','letter'].filter(k=>params.has(k));
+  if(names.length!==1) return null;
+  const name=names[0], values=params.getAll(name);
+  if(values.length!==1||!/^[1-9]\d*$/.test(values[0])) return null;
+  const places=name==='q'?questionPositions:letterPositions;
+  return places[Number(values[0])-1]??null;
+}
+async function tryAutoAt(i){
+  const overlay=$('#tapstart');
+  overlay.classList.add('hide');
+  idx=i; saveIndex(i); updateHud();
+  __prefetch(DATA.items[i]);
+  const a=primedAudio=new Audio(SILENT);
+  let timer;
+  try{
+    await Promise.race([a.play(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Audio permission check timed out')),2200);})]);
+    a.pause();
+    paused=false; window.__audioBlocked=false; window.__failRun=0;
+    run();
+  }catch(e){
+    // A browser can require a gesture for sound. Do not start nor advance this item silently.
+    a.pause(); pendingAuto=i; showTap();
+  }finally{clearTimeout(timer);}
+}
 function go(d){ idx=Math.max(0,Math.min(DATA.items.length-1,idx+d)); if(d!==0){gen++; setTimeout(run,50);} }
 window.addEventListener('load',()=>{ if(location.search.includes('scene')) document.body.classList.add('scene');
   const __ov=$('#tapstart');
@@ -502,9 +533,11 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
   (function(){
     var ctrl=$('#ctrl'); if(ctrl) ctrl.classList.remove('dim','hide');
     if(window.DBG) return;
-    showTap();
     const params=new URLSearchParams(location.search);
-    if(readSavedIndex()===null&&params.has('scene')&&!params.has('menu')) start();
+    const target=params.has('menu')?null:(linkPosition(params)??readSavedIndex());
+    if(target!==null){tryAutoAt(target);return;}
+    showTap();
+    if(params.has('scene')&&!params.has('menu')) start();
   })();
 });
 })();

@@ -427,3 +427,6 @@ body.hasq #panel,body.paper.hasq #panel,body.letters.hasq #panel{left:0;right:0;
 .jump-forms input{width:100%;background:#1c2732;color:#fff;font-size:16px}
 .jump-forms button{background:#edcb81;color:#171817;cursor:pointer;padding-inline:13px}
 #jump-error{font-size:13px;color:#ffd68c;margin:0}
+
+#tapstart.sound-only #start-over,#tapstart.sound-only #jump-panel{display:none}
+#sound-hint{font-size:14px;color:#f0ddba}
