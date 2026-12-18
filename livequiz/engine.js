@@ -41,14 +41,23 @@ const DUR=DATA.dur||{};
 /* v15: audio url resolver + one-item-ahead prefetch, so clip load time is paid during the previous item */
 function AUDURL(id){ return (window.__AUD&&window.__AUD[id])?window.__AUD[id]:('audio/'+id+(OGG.has(id)?'.ogg':'.mp3')); }
 var __acache={};
+let primedAudio=null, stopClip=null;
 function __pre(id){ if(!id||__acache[id]) return; try{ var a=new Audio(); a.preload='auto'; a.src=AUDURL(id); __acache[id]=a; }catch(e){} }
 function __prefetch(x){ if(!x) return; ['aq','gs','aa','audio','voice'].forEach(function(k){ if(x[k]) __pre(x[k]); }); }
 function play(id,g){
   return new Promise(res=>{ if(!id){res('ok');return;}
-    var a=__acache[id]; if(a){ delete __acache[id]; try{a.currentTime=0;}catch(e){} } else a=new Audio(AUDURL(id)); cur=a; let iv=null, over=false;
+    if(g!==gen){res('abort');return;}
+    if(stopClip) stopClip('abort');
+    var a=primedAudio||__acache[id]||new Audio();
+    delete __acache[id];
+    a.onended=a.onerror=a.onstalled=a.onabort=null;
+    if(a===primedAudio||!a.src) a.src=AUDURL(id);
+    try{a.currentTime=0;}catch(e){}
+    cur=a; let iv=null, over=false;
     let lastT=-1, lastMove=Date.now(), run=0, last=Date.now();
-    const finish=why=>{ if(over) return; over=true; hb(); if(iv){clearInterval(iv);iv=null;} try{a.pause();}catch(e){} if(why==='fail'){ window.__failRun=(window.__failRun||0)+1; if(window.__failRun>=3) window.__audioBlocked=true; } else if(why==='ok'){ window.__failRun=0; } res(why); };
+    const finish=why=>{ if(over) return; over=true; if(stopClip===finish) stopClip=null; a.onended=a.onerror=a.onstalled=a.onabort=null; hb(); if(iv){clearInterval(iv);iv=null;} try{a.pause();}catch(e){} if(why==='fail'){ window.__failRun=(window.__failRun||0)+1; if(window.__failRun>=3) window.__audioBlocked=true; } else if(why==='ok'){ window.__failRun=0; } res(why); };
     const exp=DUR[id], budget=Math.max(6000,Math.min(exp?exp*1000+4000:12000,90000));
+    stopClip=finish;
     a.onended=()=>finish('ok'); a.onerror=()=>finish('fail'); a.onstalled=()=>finish('fail'); a.onabort=()=>finish('fail');
     iv=setInterval(()=>{ hb(); const n=Date.now(), dt=n-last; last=n;
       if(g!==gen){ finish('abort'); return; }
@@ -57,7 +66,7 @@ function play(id,g){
       run+=dt; if(run>budget){ finish('fail'); return; }
       if(a.currentTime!==lastT){ lastT=a.currentTime; lastMove=n; } else if(n-lastMove>3000){ finish('fail'); }
     },100);
-    hb(); let p; try{p=a.play();}catch(e){finish('fail');return;} if(p&&p.catch) p.catch(()=>finish('fail'));
+    hb(); let p; try{p=a.play();}catch(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail');return;} if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail'); });
   });
 }
 function tick(){beep(1000,0.05,0.09);}
@@ -350,30 +359,53 @@ R.vid=async(it,g)=>{
   }
 };
 function setScene(k){ document.body.classList.remove('hasq','paper','letters','lreveal','emojirow','endscene'); document.body.dataset.scene=k; }
+/* v23: if the browser will not play audio, stop the programme cleanly and put the
+   tap-to-start button back on screen, instead of running on in silence (the old
+   path returned from run() and left the stall guard to reload the page). */
+function stopGuard(){ try{ window.__started=false; }catch(_){} if(guardId!==null){clearInterval(guardId);guardId=null;} }
+function showTap(){ stopGuard(); running=false; try{ var ov=document.getElementById('tapstart'); if(ov){ ov.classList.remove('hide','wait'); } }catch(e){} try{ $('#ctrl').classList.remove('dim'); }catch(e){} }
 async function run(){ const g=++gen; running=true; hsInit(idx); $('#cd').textContent=''; try{
-  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ var sb=document.getElementById('start'); if(sb) sb.style.display='block'; $('#ctrl').classList.remove('dim'); return; } updateHud(); try{localStorage.setItem('tbgIdx',String(idx));}catch(_){} window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return;} 
+  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); try{localStorage.setItem('tbgIdx',String(idx));}catch(_){} window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
   window.__started=false; running=false; if(guardId!==null){clearInterval(guardId);guardId=null;}
   document.body.classList.remove('hasq','paper','letters','lreveal','emojirow');
   $('#tag').textContent='';
   stage.innerHTML='<div class="say">ధన్యవాదాలు! '+DATA.brand+'</div>';
  }catch(e){ if(e!=='x') console.error(e);} }
 function updateHud(){ var c=0; for(var i=0;i<=idx;i++){ var k=DATA.items[i].kind; if(k==='quiz'||k==='tf'||k==='img'||k==='reveal') c++; } $('#hud').textContent=c+'/'+NQ; }
-async function start(){ $('#start').style.display='none'; actx(); 
+/* v23: the first tap is the user gesture browsers require before they will play audio.
+   Unlock playback inside the click itself, clear any earlier blocked state, hide the
+   overlay, then run the programme. */
+const SILENT='data:audio/wav;base64,UklGRpwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YXgAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=';
+function unlockAudio(){
+  try{ var c=actx(); if(c&&c.state==='suspended'&&c.resume) c.resume(); }catch(e){}
+  try{ var u=primedAudio=new Audio(SILENT); var pr=u.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+}
+async function start(){
+  var ov=document.getElementById('tapstart'); if(!ov||ov.classList.contains('hide')) return;
+  ov.classList.add('hide');
+  paused=false;
+  window.__audioBlocked=false; window.__failRun=0;
+  unlockAudio();
   const g=++gen; stage.innerHTML='<div class="say">ప్రారంభమవుతోంది…</div>'; setScene('p'); $('#tag').textContent='';
-  try{ for(let s=10;s>0;s--){ hb(); $('#cd').textContent=s; tick(); await wait(1000,g);} $('#cd').textContent=''; if(DATA.intro){ document.getElementById('cd').textContent=''; await R.card(DATA.intro,g);} else await play(DATA.welcome,g);}catch(e){$('#cd').textContent='';return;}
+  try{ for(let s=10;s>0;s--){ hb(); $('#cd').textContent=s; tick(); await wait(1000,g);} $('#cd').textContent=''; if(DATA.intro){ document.getElementById('cd').textContent=''; await R.card(DATA.intro,g);} else await play(DATA.welcome,g);}catch(e){$('#cd').textContent='';showTap();return;}
   if(g!==gen) return; gen=g-1; run(); }
+$('#start').onclick=start;
+$('#start').disabled=false;
+$('#tapstart').classList.remove('wait');
 function go(d){ idx=Math.max(0,Math.min(DATA.items.length-1,idx+d)); if(d!==0){gen++; setTimeout(run,50);} }
 window.addEventListener('load',()=>{ if(location.search.includes('scene')) document.body.classList.add('scene');
-  $('#start').onclick=start;
-  hb();
-  var __sv=null,__rs=false; try{ __sv=localStorage.getItem('tbgIdx'); __rs=localStorage.getItem('tbgResume')==='1'; }catch(e){}
-  if(__rs && __sv!==null){ try{localStorage.removeItem('tbgResume');}catch(e){} idx=Math.max(0,Math.min(DATA.items.length-1,+__sv||0)); /* resume restarts this item from the top */ $('#start').style.display='none'; window.DBG=1; run(); return; }
-  if(location.hash.startsWith('#dbg')){ idx=+location.hash.slice(4)||0; $('#start').style.display='none'; window.DBG=1; run(); }
+  var __ov=document.getElementById('tapstart'); if(__ov) __ov.classList.remove('wait');
+  /* v23: bind the transport controls before the resume/debug branches return, so they
+     keep working after a stall-guard reload */
   $('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'కొనసాగించు':'పాజ్';};
   $('#reset').onclick=()=>{gen++;idx=0;paused=false;location.reload();};
   $('#prev').onclick=()=>{idx=Math.max(0,idx-1);gen++;setTimeout(run,50);};
   $('#next').onclick=()=>{idx=Math.min(DATA.items.length-1,idx+1);gen++;setTimeout(run,50);};
   $('#full').onclick=()=>{document.body.classList.toggle('scene');};
+  hb();
+  var __sv=null,__rs=false; try{ __sv=localStorage.getItem('tbgIdx'); __rs=localStorage.getItem('tbgResume')==='1'; }catch(e){}
+  if(__rs && __sv!==null){ try{localStorage.removeItem('tbgResume');}catch(e){} idx=Math.max(0,Math.min(DATA.items.length-1,+__sv||0)); /* resume restarts this item from the top */ if(__ov) __ov.classList.add('hide'); window.__audioBlocked=false; window.__failRun=0; window.DBG=1; run(); return; }
+  if(location.hash.startsWith('#dbg')){ idx=+location.hash.slice(4)||0; if(__ov) __ov.classList.add('hide'); window.DBG=1; run(); }
   
 /* v12 controls: small icon buttons that fade out after a few idle seconds and come
    back on any pointer or key activity, so they are usable but not on screen at rest.
@@ -388,14 +420,14 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
   }catch(e){}
 })();
 
-/* v11 autostart: begin without a click, as a browser source loads */
+/* v23: no autostart. Browsers refuse to play audio before a user gesture, so the old
+   autostart opened a silent run and looked frozen. The tap-to-start overlay is on screen
+   from the first paint and the programme begins on the viewer's first tap. */
   (function(){
     var ctrl=$('#ctrl'); if(ctrl) ctrl.classList.remove('dim','hide');
     if(window.DBG) return;
-    setTimeout(function(){
-      try{ var ctx=actx(); if(ctx&&ctx.resume) ctx.resume(); }catch(e){}
-      start();
-    }, 400);
+    showTap();
+    if(new URLSearchParams(location.search).has('scene')) start();
   })();
 });
 })();
@@ -409,7 +441,7 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
     else if(k===' '){c('pause');ev.preventDefault();}
     else if(k==='ArrowLeft'){c('prev');ev.preventDefault();}
     else if(k==='ArrowRight'){c('next');ev.preventDefault();}
-    else if(k==='Enter'){var s=document.getElementById('start');if(s&&s.style.display!=='none')s.click();}
+    else if(k==='Enter'){var s=document.getElementById('start');if(s&&!s.disabled&&s.offsetWidth&&ev.target!==s){s.click();ev.preventDefault();}}
     else if(k==='R'){c('reset');}
   });
 })();

@@ -350,3 +350,18 @@ body.vid #ctrl{opacity:.7}
 .qtop{display:block !important;position:static !important}
 .qtop .qtext{width:92% !important;margin:0 auto !important;box-sizing:border-box !important;padding-right:calc(12.2vh) !important;position:relative !important}
 .qtop .ring{position:absolute !important;top:50% !important;right:calc(2vh) !important;transform:translateY(-50%) !important;margin:0 !important;width:9vh !important;height:9vh !important;flex:none !important;animation:none !important}
+
+/* v23 tap-to-start overlay: the start control is on screen from the first paint, so a
+   viewer is never left looking at a page that has not begun. The old rule made #start a
+   44px icon in the bottom-left corner that only appeared after three audio failures. */
+#tapstart{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;background:rgba(3,6,12,.45);text-align:center;padding:4vh}
+#tapstart.hide{display:none}
+#tapstart #start{position:static !important;left:auto !important;bottom:auto !important;top:auto !important;display:block !important;width:19vh !important;height:19vh !important;min-width:104px;min-height:104px;max-width:180px;max-height:180px;padding:0 !important;font-size:8.5vh;line-height:1;border-radius:50% !important;border:0;background:#ffd86b;color:#222;font-weight:800;z-index:41;box-shadow:0 0 6vh rgba(255,216,107,.5);cursor:pointer;animation:tpulse 1.8s ease-in-out infinite}
+@keyframes tpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#tapstart .taptxt{font:700 2.6vh/1.3 system-ui,-apple-system,sans-serif;color:#fff;letter-spacing:.02em}
+#tapstart .taptxt2{font:600 2.1vh/1.3 system-ui,-apple-system,sans-serif;color:#ffd86b}
+#tapstart .tapwait{font:600 1.8vh/1.3 system-ui,-apple-system,sans-serif;color:#fff;opacity:.75}
+#tapstart:not(.wait) .tapwait{display:none}
+#tapstart.wait #start{opacity:.45;animation:none}
+#tapstart.wait .taptxt,#tapstart.wait .taptxt2{opacity:.55}
+body.vid #tapstart #start{display:block !important}
