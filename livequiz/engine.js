@@ -22,7 +22,7 @@ function startGuard(){
       arr=arr.filter(function(t){ return now-t < 600000; });
       if(arr.length>=2){ return; }
       arr.push(now);
-      try{ localStorage.setItem('tbgReloads',JSON.stringify(arr)); localStorage.setItem('tbgResume','1'); }catch(_){}
+      try{ localStorage.setItem('tbgReloads',JSON.stringify(arr)); }catch(_){}
       location.reload();
     }catch(_){}
   },5000);
@@ -392,15 +392,43 @@ function setScene(k){ document.body.classList.remove('hasq','paper','letters','l
    tap-to-start button back on screen, instead of running on in silence (the old
    path returned from run() and left the stall guard to reload the page). */
 function stopGuard(){ try{ window.__started=false; }catch(_){} if(guardId!==null){clearInterval(guardId);guardId=null;} }
-function showTap(){ stopGuard(); running=false; try{ var ov=document.getElementById('tapstart'); if(ov){ ov.classList.remove('hide','wait'); } }catch(e){} try{ $('#ctrl').classList.remove('dim'); }catch(e){} }
+// Keep using the key old releases already wrote, so interrupted streams can be recovered.
+function readSavedIndex(){
+  try{const v=localStorage.getItem('tbgIdx'); const i=v!==null&&/^\d+$/.test(v)?Number(v):-1;
+    return Number.isSafeInteger(i)&&i>=0&&i<DATA.items.length?i:null;
+  }catch(_){return null;}
+}
+function clearSavedIndex(){try{localStorage.removeItem('tbgIdx');localStorage.removeItem('tbgResume');}catch(_){}}
+const isQuestion=it=>['quiz','tf','img','reveal'].includes(it.kind);
+function questionNumber(i){return DATA.items.slice(0,i+1).filter(isQuestion).length;}
+function resumeDescription(i){
+  const item=DATA.items[i];
+  if(isQuestion(item)) return 'Question '+questionNumber(i)+' / '+NQ;
+  if(item.kind==='letters'){
+    const n=DATA.items.slice(0,i+1).filter(x=>x.kind==='letters').length;
+    const all=DATA.items.filter(x=>x.kind==='letters').length;
+    return 'Letters round '+n+' / '+all+' · after question '+questionNumber(i);
+  }
+  if(item.kind==='card'&&i===DATA.items.length-1) return 'Closing after question '+questionNumber(i)+' / '+NQ;
+  return 'Item '+(i+1)+' / '+DATA.items.length;
+}
+function showTap(){
+  stopGuard(); running=false;
+  const i=readSavedIndex(), resume=i!==null;
+  $('#resume-item').textContent=resume?resumeDescription(i):'';
+  $('#tapstart').classList.toggle('resume',resume);
+  $('#tapstart').classList.remove('hide','wait');
+  $('#ctrl').classList.remove('dim');
+  if(resume) __prefetch(DATA.items[i]);
+}
 async function run(){ const g=++gen; running=true; hsInit(idx); $('#cd').textContent=''; try{
-  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); try{localStorage.setItem('tbgIdx',String(idx));}catch(_){} window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
-  window.__started=false; running=false; if(guardId!==null){clearInterval(guardId);guardId=null;}
+  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); try{if(!window.DBG)localStorage.setItem('tbgIdx',String(idx));}catch(_){} window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
+  stopGuard(); running=false; if(!window.DBG) clearSavedIndex();
   document.body.classList.remove('hasq','paper','letters','lreveal','emojirow');
   $('#tag').textContent='';
   stage.innerHTML='<div class="say">ధన్యవాదాలు! '+DATA.brand+'</div>';
  }catch(e){ if(e!=='x') console.error(e);} }
-function updateHud(){ var c=0; for(var i=0;i<=idx;i++){ var k=DATA.items[i].kind; if(k==='quiz'||k==='tf'||k==='img'||k==='reveal') c++; } $('#hud').textContent=c+'/'+NQ; }
+function updateHud(){ $('#hud').textContent=questionNumber(idx)+'/'+NQ; }
 /* v23: the first tap is the user gesture browsers require before they will play audio.
    Unlock playback inside the click itself, clear any earlier blocked state, hide the
    overlay, then run the programme. */
@@ -409,31 +437,33 @@ function unlockAudio(){
   try{ var c=actx(); if(c&&c.state==='suspended'&&c.resume) c.resume(); }catch(e){}
   try{ var u=primedAudio=new Audio(SILENT); var pr=u.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
 }
-async function start(){
+async function start(resume=false){
   var ov=document.getElementById('tapstart'); if(!ov||ov.classList.contains('hide')) return;
   ov.classList.add('hide');
   paused=false;
   window.__audioBlocked=false; window.__failRun=0;
   unlockAudio();
+  const saved=resume?readSavedIndex():null;
+  if(saved!==null){idx=saved;run();return;}
+  clearSavedIndex(); idx=0;
   const g=++gen; stage.innerHTML='<div class="say">ప్రారంభమవుతోంది…</div>'; setScene('p'); $('#tag').textContent='';
   try{ for(let s=10;s>0;s--){ hb(); $('#cd').textContent=s; tick(); await wait(1000,g);} $('#cd').textContent=''; if(DATA.intro){ document.getElementById('cd').textContent=''; await R.card(DATA.intro,g);} else await play(DATA.welcome,g);}catch(e){$('#cd').textContent='';showTap();return;}
   if(g!==gen) return; gen=g-1; run(); }
-$('#start').onclick=start;
-$('#start').disabled=false;
-$('#tapstart').classList.remove('wait');
+$('#start').onclick=()=>start();
+$('#resume').onclick=()=>start(true);
+$('#start-over').onclick=()=>start();
 function go(d){ idx=Math.max(0,Math.min(DATA.items.length-1,idx+d)); if(d!==0){gen++; setTimeout(run,50);} }
 window.addEventListener('load',()=>{ if(location.search.includes('scene')) document.body.classList.add('scene');
-  var __ov=document.getElementById('tapstart'); if(__ov) __ov.classList.remove('wait');
+  const __ov=$('#tapstart');
+  $('#start').disabled=false;
   /* v23: bind the transport controls before the resume/debug branches return, so they
      keep working after a stall-guard reload */
   $('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'కొనసాగించు':'పాజ్';};
-  $('#reset').onclick=()=>{gen++;idx=0;paused=false;location.reload();};
+  $('#reset').onclick=()=>{gen++;clearSavedIndex();location.reload();};
   $('#prev').onclick=()=>{idx=Math.max(0,idx-1);gen++;setTimeout(run,50);};
   $('#next').onclick=()=>{idx=Math.min(DATA.items.length-1,idx+1);gen++;setTimeout(run,50);};
   $('#full').onclick=()=>{document.body.classList.toggle('scene');};
   hb();
-  var __sv=null,__rs=false; try{ __sv=localStorage.getItem('tbgIdx'); __rs=localStorage.getItem('tbgResume')==='1'; }catch(e){}
-  if(__rs && __sv!==null){ try{localStorage.removeItem('tbgResume');}catch(e){} idx=Math.max(0,Math.min(DATA.items.length-1,+__sv||0)); /* resume restarts this item from the top */ if(__ov) __ov.classList.add('hide'); window.__audioBlocked=false; window.__failRun=0; window.DBG=1; run(); return; }
   if(location.hash.startsWith('#dbg')){ idx=+location.hash.slice(4)||0; if(__ov) __ov.classList.add('hide'); window.DBG=1; run(); }
   
 /* v12 controls: small icon buttons that fade out after a few idle seconds and come
@@ -456,7 +486,7 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
     var ctrl=$('#ctrl'); if(ctrl) ctrl.classList.remove('dim','hide');
     if(window.DBG) return;
     showTap();
-    if(new URLSearchParams(location.search).has('scene')) start();
+    if(readSavedIndex()===null&&new URLSearchParams(location.search).has('scene')) start();
   })();
 });
 })();
@@ -470,7 +500,7 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
     else if(k===' '){c('pause');ev.preventDefault();}
     else if(k==='ArrowLeft'){c('prev');ev.preventDefault();}
     else if(k==='ArrowRight'){c('next');ev.preventDefault();}
-    else if(k==='Enter'){var s=document.getElementById('start');if(s&&!s.disabled&&s.offsetWidth&&ev.target!==s){s.click();ev.preventDefault();}}
+    else if(k==='Enter'&&ev.target.tagName!=='BUTTON'){var s=document.querySelector('#tapstart.resume #resume')||document.getElementById('start');if(s&&!s.disabled&&s.offsetWidth){s.click();ev.preventDefault();}}
     else if(k==='R'){c('reset');}
   });
 })();

@@ -401,3 +401,16 @@ body{display:grid;place-items:center;height:100dvh}
 /* Volumetric RGB ribbons sit behind the question and have no interactive surface. */
 body.hasq #panel,body.paper.hasq #panel,body.letters.hasq #panel{left:0;right:0;top:64%!important;bottom:4%!important;z-index:1;pointer-events:none;border-radius:0;overflow:hidden;}
 #panel canvas{mask-image:radial-gradient(ellipse 58% 55% at 50% 55%,#000 38%,#000d 66%,transparent 99%);mix-blend-mode:screen;}
+
+/* Resume appears only when this browser has a valid saved position. */
+#resume-card{display:none}
+#tapstart.resume #resume-card{display:grid;justify-items:stretch;gap:12px;width:min(90vw,420px);box-sizing:border-box;padding:24px;border:1px solid #edcb8170;border-radius:19px;background:#0b1219ed;color:#fff;box-shadow:0 18px 60px #0007;font:500 16px/1.4 system-ui,sans-serif}
+#tapstart.resume #start,#tapstart.resume .taptxt,#tapstart.resume .taptxt2,#tapstart.resume .tapwait{display:none!important}
+#resume-card p{margin:0}
+#resume-card .resume-note{color:#f0cb86;font-size:.79em;text-transform:uppercase;letter-spacing:.13em}
+#resume-item{font-size:clamp(16px,5vw,26px);font-weight:740}
+#resume-card button{border:1px solid #edcb8180;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+#resume-card button span{display:block;font-size:.82em;margin-top:3px}
+#resume{background:#edcb81;color:#171817;font-weight:750!important}
+#start-over{background:#222c34;color:#fff}
+#resume-card button:focus-visible{outline:2px solid #fff;outline-offset:3px}
