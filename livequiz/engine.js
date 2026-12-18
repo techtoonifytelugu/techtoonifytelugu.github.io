@@ -91,6 +91,7 @@ async function play(id,g){
       run+=dt; if(run>budget()){ finish('fail'); return; }
       if(a.currentTime!==lastT){ lastT=a.currentTime; lastMove=n; } else if(n-lastMove>3000){ finish('fail'); }
     },100);
+    document.dispatchEvent(new CustomEvent('quiz:voice',{detail:{id,media:a}}));
     hb(); let p; try{p=a.play();}catch(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail');return;} if(p&&p.catch) p.catch(function(e){ if(e&&e.name==='NotAllowedError') window.__audioBlocked=true; finish('fail'); });
   });
 }
@@ -472,81 +473,6 @@ window.addEventListener('load',()=>{ if(location.search.includes('scene')) docum
     else if(k==='Enter'){var s=document.getElementById('start');if(s&&!s.disabled&&s.offsetWidth&&ev.target!==s){s.click();ev.preventDefault();}}
     else if(k==='R'){c('reset');}
   });
-})();
-
-// v22 kolam strip: the kolam draws itself and cycles, with no glow of any kind.
-// No rays, no bloom, no gradient wash, no coloured panel: thin unlit lines on the page background.
-(function(){
-  var cv=document.getElementById('pc'); if(!cv) return;
-  var cx=cv.getContext('2d'); var W=0,H=0,sp=0,dots=[],t0=null,lastStrip=0;
-  function size(){
-    var r=cv.getBoundingClientRect(); if(r.width<10||r.height<10) return false;
-    var w=Math.round(r.width), h=Math.round(r.height);
-    if(w!==W||h!==H){ W=cv.width=w; H=cv.height=h; }
-    sp=Math.min(W/11,H/7.2); dots=[];
-    for(var r2=-2;r2<=2;r2++) for(var c2=-4;c2<=4;c2++) dots.push({x:W/2+c2*sp,y:H/2+r2*sp});
-    return true;
-  }
-  function frame(now){
-    requestAnimationFrame(frame);
-    if(!W||!H) return;
-    if(!document.body.classList.contains('hasq')) return;
-    if(t0===null) t0=now;
-    if(now-lastStrip<66) return;   /* v25: cap the strip at about 15 fps, the same rule the background loop uses */
-    lastStrip=now;
-    cx.clearRect(0,0,W,H);
-    cx.shadowBlur=0; cx.shadowColor='transparent';
-    var cyc=11000, ph=((now-t0)%cyc)/cyc, fade=ph>0.9?Math.max(0,1-(ph-0.9)/0.1):1;
-    cx.globalAlpha=fade;
-    // dots first
-    var dp=Math.min(1,ph/0.18);
-    cx.fillStyle='rgba(255,246,226,0.55)';
-    for(var i=0;i<dots.length;i++){
-      if(i/dots.length<=dp){ cx.beginPath(); cx.arc(dots[i].x,dots[i].y,2.4,0,6.28); cx.fill(); }
-    }
-    // nested rounded diamonds, drawn progressively
-    var dw=Math.max(0,Math.min(1,(ph-0.16)/0.55));
-    if(dw>0){
-      cx.strokeStyle='rgba(255,214,120,0.55)'; cx.lineWidth=2.4; cx.lineJoin='round';
-      for(var s2=0;s2<3;s2++){
-        var rad=sp*(2.2+s2*1.15);
-        var seg=dw*4-s2*0.55; if(seg<=0) continue; if(seg>4) seg=4;
-        cx.beginPath();
-        for(var k=0;k<=64;k++){
-          var t=seg*(k/64); if(t<=0) continue;
-          var side=Math.floor(t)%4, f=t-Math.floor(t);
-          var pts=[[0,-rad],[rad,0],[0,rad],[-rad,0]];
-          var a=pts[side], b=pts[(side+1)%4], q=0.18;
-          var px=a[0]*(1-f)+b[0]*f, py=a[1]*(1-f)+b[1]*f;
-          px*=(1-q*Math.sin(Math.PI*f)); py*=(1-q*Math.sin(Math.PI*f));
-          if(k===0) cx.moveTo(W/2+px,H/2+py); else cx.lineTo(W/2+px,H/2+py);
-        }
-        cx.stroke();
-      }
-    }
-    // centre flower, petals drawn then turning slowly
-    var pet=Math.max(0,Math.min(1,(ph-0.62)/0.3));
-    if(pet>0){
-      cx.strokeStyle='rgba(255,246,226,0.6)'; cx.lineWidth=2;
-      for(var p2=0;p2<8;p2++){
-        var ang=p2*Math.PI/4 + now/6000;
-        var rr=sp*0.95*pet;
-        cx.beginPath();
-        cx.arc(W/2+Math.cos(ang)*sp*0.75, H/2+Math.sin(ang)*sp*0.75, rr*0.55, ang+Math.PI*0.75, ang+Math.PI*2.25);
-        cx.stroke();
-      }
-    }
-    cx.globalAlpha=1;
-  }
-  window.addEventListener('resize',size);
-  size();
-  if(document.readyState!=='complete') window.addEventListener('load',size);
-  try{
-    new MutationObserver(function(){ if(document.body.classList.contains('hasq')) size(); })
-      .observe(document.body,{attributes:true,attributeFilter:['class']});
-  }catch(e){}
-  var tries=0; var t=setInterval(function(){ tries++; if(size()||tries>40) clearInterval(t); },250);
-  requestAnimationFrame(frame);
 })();
 
 // v4 dreamy backgrounds: 12 scenes, crossfade every ~3.5 min, glowing sparkles

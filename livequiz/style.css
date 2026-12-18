@@ -397,3 +397,7 @@ body{display:grid;place-items:center;height:100dvh}
 #tapstart #start{display:grid!important;place-items:center;overflow:hidden}
 #brand{top:2.5%}
 @media (max-aspect-ratio:9/16){#tag{top:7.4%;font-size:clamp(12px,3.7vw,22px)}.qtop .qtext{font-size:calc(clamp(19px,5.9vw,32px)*var(--k,1))}}
+
+/* Volumetric RGB ribbons sit behind the question and have no interactive surface. */
+body.hasq #panel,body.paper.hasq #panel,body.letters.hasq #panel{left:0;right:0;top:64%!important;bottom:4%!important;z-index:1;pointer-events:none;border-radius:0;overflow:hidden;}
+#panel canvas{mask-image:radial-gradient(ellipse 58% 55% at 50% 55%,#000 38%,#000d 66%,transparent 99%);mix-blend-mode:screen;}
