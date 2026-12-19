@@ -476,10 +476,15 @@ body.closing #panel,body.closing #rehook{display:none!important}
 }
 /* ===== lq2 look: cinematic type + coloured option cards (preview only) ===== */
 #brand{
-  font-weight:800;letter-spacing:.13em;
-  background:linear-gradient(180deg,#fffdf2 0%,#ffe89a 40%,#ffc24a 72%,#ff9d2e 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 .35vh rgba(255,200,90,.85)) drop-shadow(0 0 1.6vh rgba(255,140,0,.55));
+  font-weight:800;letter-spacing:.12em;
+  background:linear-gradient(180deg,#12122ee8,#080818ee) !important;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:#ffd24a;color:#ffd24a !important;
+  padding:.42vh 2.4vh;border-radius:2vh;
+  border:1px solid #ffd24a66;
+  box-shadow:0 .4vh 2vh #000000cc,0 0 1.8vh #ffb43a33,inset 0 0 0 1px #ffffff14;
+  text-shadow:0 0 .5vh #000000,0 0 1.2vh #ff9d2e66;
+  filter:none;
 }
 .qtext{
   background:linear-gradient(180deg,#0a0d26f5 0%,#0b102bf5 100%) !important;

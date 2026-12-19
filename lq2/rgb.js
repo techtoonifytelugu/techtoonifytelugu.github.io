@@ -45,14 +45,17 @@
       {d:'M 114 78 L 109 94',fill:false},{d:'M 122 78 L 127 94',fill:false}
     ].concat(fan(110,64,46,198,342,12)) },
     { name:'tiger', hue:34, hue2:6, shapes:[
-      {d:'M 100 22 C 118 22 132 34 132 52 C 132 70 118 82 100 82 C 82 82 68 70 68 52 C 68 34 82 22 100 22 Z',fill:true},
-      {d:'M 72 26 C 66 14 78 9 87 18 Z',fill:true},
-      {d:'M 128 26 C 134 14 122 9 113 18 Z',fill:true},
-      {d:'M 86 64 C 86 58 94 56 100 56 C 106 56 114 58 114 64 C 114 72 106 76 100 76 C 94 76 86 72 86 64 Z',fill:true},
-      {d:'M 96 62 L 104 62 L 100 67 Z',fill:true},
-      {d:'M 96 30 L 96 40',fill:false},{d:'M 104 30 L 104 40',fill:false},
-      {d:'M 72 40 L 84 44',fill:false},{d:'M 70 52 L 84 54',fill:false},{d:'M 74 64 L 86 62',fill:false},
-      {d:'M 128 40 L 116 44',fill:false},{d:'M 130 52 L 116 54',fill:false},{d:'M 126 64 L 114 62',fill:false}
+      {d:'M 100 18 C 120 18 136 32 136 54 C 136 74 120 88 100 88 C 80 88 64 74 64 54 C 64 32 80 18 100 18 Z',fill:true},
+      {d:'M 66 22 C 57 6 76 1 89 14 Z',fill:true},
+      {d:'M 134 22 C 143 6 124 1 111 14 Z',fill:true},
+      {d:'M 82 62 C 82 53 91 50 100 50 C 109 50 118 53 118 62 C 118 74 109 82 100 82 C 91 82 82 74 82 62 Z',fill:true},
+      {d:'M 95 57 L 105 57 L 100 64 Z',fill:true},
+      {d:'M 84 68 C 88 76 94 79 100 79 C 106 79 112 76 116 68',fill:false},
+      {d:'M 92 74 L 92 84',fill:false},{d:'M 108 74 L 108 84',fill:false},
+      {d:'M 90 24 L 88 40',fill:false},{d:'M 100 21 L 100 40',fill:false},{d:'M 110 24 L 112 40',fill:false},
+      {d:'M 70 34 L 85 41',fill:false},{d:'M 66 48 L 84 51',fill:false},{d:'M 70 62 L 85 60',fill:false},
+      {d:'M 130 34 L 115 41',fill:false},{d:'M 134 48 L 116 51',fill:false},{d:'M 130 62 L 115 60',fill:false},
+      {d:'M 76 76 L 88 70',fill:false},{d:'M 124 76 L 112 70',fill:false}
     ] },
     { name:'deer', hue:186, hue2:214, shapes:[
       {d:'M 92 42 C 102 38 112 42 117 50 C 122 58 120 68 113 73 L 124 96 L 108 96 L 96 78 C 86 76 78 68 77 58 C 76 48 83 44 92 42 Z',fill:true},
