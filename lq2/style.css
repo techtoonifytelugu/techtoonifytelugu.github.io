@@ -522,3 +522,9 @@ body.closing #panel,body.closing #rehook{display:none!important}
   #pc{bottom:max(0px, env(safe-area-inset-bottom)) !important}
   .opts{padding-bottom:max(0px, env(safe-area-inset-bottom)) !important}
 }
+
+/* procedural nebula background (plain URL); ?bg=classic keeps the old look */
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+body.bgneb .photo{opacity:.30 !important;animation:bgzoom 46s ease-in-out infinite alternate}
+body.bgneb #stage,body.bgneb #brand,body.bgneb #tag,body.bgneb #timer,body.bgneb #hud,body.bgneb #panel,body.bgneb #cd,body.bgneb #ctrl,body.bgneb #tapstart,body.bgneb .opts,body.bgneb .qtext{position:relative;z-index:3}
+@keyframes bgzoom{from{transform:scale(1.04)}to{transform:scale(1.16)}}
