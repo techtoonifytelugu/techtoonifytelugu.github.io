@@ -127,6 +127,45 @@ function fit(){const st=stage;const qb=st.querySelector('.qbox');if(!qb)return;l
 const NQ=DATA.nq||DATA.items.filter(x=>x.kind==='quiz'||x.kind==='reveal').length;
 const R={};
 
+/* v30: a comment prompt sits under the options for the whole guess window, and a short
+   new-viewer re-hook appears over the question screen every five minutes. Both are plain
+   overlays: neither one touches the timer, the narration or the item order. */
+function chatLetters(o){ var n=Math.max(2,Math.min(4,(o&&o.length)||4)); return 'ABCD'.slice(0,n).split('').join(' / '); }
+function chatAsk(o){
+  return '<div class="chatask"><div class="capill"><b class="caletters">'+chatLetters(o)+'</b>'
+    +'<span class="cadash">\u2014</span><span class="catext">\u0c15\u0c3e\u0c2e\u0c46\u0c28\u0c4d\u0c1f\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f</span></div></div>';
+}
+function askDone(){ try{ document.querySelectorAll('.chatask').forEach(function(e){ e.remove(); }); }catch(e){} }
+var rehookHideTimer=null;
+function rehookShow(){
+  try{
+    var el=document.getElementById('rehook'); if(!el) return;
+    el.classList.add('on');
+    if(rehookHideTimer) clearTimeout(rehookHideTimer);
+    rehookHideTimer=setTimeout(rehookHide,12000);
+  }catch(e){}
+}
+function rehookHide(){
+  if(rehookHideTimer){ clearTimeout(rehookHideTimer); rehookHideTimer=null; }
+  try{ var el=document.getElementById('rehook'); if(el) el.classList.remove('on'); }catch(e){}
+}
+/* v30b: the new-viewer re-hook is spoken now, so it plays in the gap between two items,
+   never over a question, its options or its timer, and at most once every five minutes. */
+var REHOOK_EVERY=300000;
+async function maybeRehook(g){
+  var last=window.__lastRehook||0;
+  if(!last){ window.__lastRehook=Date.now(); return; }
+  if(Date.now()-last<REHOOK_EVERY) return;
+  var next=DATA.items[idx];
+  if(next&&next.kind==='card'&&idx===DATA.items.length-1) return;
+  window.__lastRehook=Date.now();
+  rehookShow();
+  try{ await play('hook-rehook',g); }catch(e){ if(e==='x') throw e; }
+  rehookHide();
+}
+function stopRehook(){ rehookHide(); }
+try{ window.__rehookShow=rehookShow; window.__rehookHide=rehookHide; }catch(e){}
+
 /* v10 host persona: stored guess per question, running score, composed number clips */
 var __hs={r:0,w:0};
 function playBg(id){ if(!id) return; try{ var a=new Audio(AUDURL(id)); a.play().catch(function(){}); }catch(e){} }
@@ -154,7 +193,7 @@ R.img=async(it,g)=>{
   stage.innerHTML='<div class="qbox imgbox"><div class="imgph" style="background-image:url(\''+it.img+'\')"></div>'
     +'<div class="qtop"><div class="qtext imgq"><span class="qtx">'+(it.q||'\u0c07\u0c26\u0c3f \u0c0f\u0c2e\u0c3f\u0c1f\u0c3f?')+'</span>'
     +'<div class="ring rg" style="--h:45"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="45"/><circle class="rc" cx="50" cy="50" r="45"/></svg><div class="orbfill"></div><div class="rn">'+(it.t||30)+'</div></div></div></div>'
-    +'<div class="imgopts">'+it.o.map(function(x,i){return '<div class="opt" id="o'+i+'"><b>'+'ABCD'[i]+'</b> <span class="ov">'+x+'</span></div>';}).join('')+'</div></div>';
+    +'<div class="imgopts">'+it.o.map(function(x,i){return '<div class="opt" id="o'+i+'"><b>'+'ABCD'[i]+'</b> <span class="ov">'+x+'</span></div>';}).join('')+'</div>'+chatAsk(it.o)+'</div>';
   fit();
   var qr=await play(it.aq,g); if(qr==='fail'){ console.warn('image item skipped, question clip did not play'); stage.innerHTML=''; $('#tag').textContent=''; document.body.classList.remove('hasq'); return; }
   const option=optId(it); if(option) await play(option,g);
@@ -169,7 +208,7 @@ R.img=async(it,g)=>{
 R.quiz=async(it,g)=>{ if(it.paper) return R.paperQ(it,g);
   setScene(it.bg||'q'); $('#tag').textContent=(it.tagq||'\u0c15\u0c4d\u0c35\u0c3f\u0c1c\u0c4d')+' \u2022 '+it.n+'/'+NQ; document.body.classList.add('hasq'); document.body.classList.toggle('emojirow',!!it.emoji);
   const sty=['rg','orb','rg'][Math.floor((it.n-1)/10)%3], hue=[45,170,330,130,280,20][Math.floor((it.n-1)/10)%6];
-  stage.innerHTML=`<div class="qbox"><div class="qtop"><div class="qtext"><span class="qtx">${it.q}</span><div class="ring ${sty}" style="--h:${hue}"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="45"/><circle class="rc" cx="50" cy="50" r="45"/></svg><div class="orbfill"></div><div class="rn">${it.t||30}</div></div></div></div>${it.emoji?`<div class="emoclue">${it.emoji}</div>`:""}<div class="opts">${it.o.map((x,i)=>`<div class="opt" id="o${i}"><b>${'ABCD'[i]}</b> ${x}</div>`).join('')}</div></div>`; fit(); fitOpts();
+  stage.innerHTML=`<div class="qbox"><div class="qtop"><div class="qtext"><span class="qtx">${it.q}</span><div class="ring ${sty}" style="--h:${hue}"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="45"/><circle class="rc" cx="50" cy="50" r="45"/></svg><div class="orbfill"></div><div class="rn">${it.t||30}</div></div></div></div>${it.emoji?`<div class="emoclue">${it.emoji}</div>`:""}<div class="opts">${it.o.map((x,i)=>`<div class="opt" id="o${i}"><b>${'ABCD'[i]}</b> ${x}</div>`).join('')}</div>${chatAsk(it.o)}</div>`; fit(); fitOpts();
   const qr=await play(it.aq,g); if(qr==='fail'){ console.warn('item skipped, question clip did not play'); stage.innerHTML=''; $('#tag').textContent=''; document.body.classList.remove('hasq'); return; }
   const option=optId(it); if(option) await play(option,g);
   if(it.gs) await play(it.gs,g);  await timer(it.t||15,g);
@@ -241,6 +280,7 @@ R.paperQ=async(it,g)=>{
     +'<div class="pcardwrap"><div class="pcard"><div class="pribbon">\u0c2a\u0c4d\u0c30\u0c36\u0c4d\u0c28 '+k+'</div><div class="ptext">'+it.q+'</div></div>'
     +'<div class="pbadge"><svg class="pb-svg" viewBox="0 0 100 100"><circle class="pb-bg" cx="50" cy="50" r="45"/><circle class="pb-arc" cx="50" cy="50" r="45"/></svg><div class="pb-num">'+(it.t||30)+'</div></div></div>'
     +'<div class="popts">'+it.o.map((x,i)=>'<div class="opt" id="o'+i+'"><b>'+'ABCD'[i]+'</b> <span class="ov">'+x+'</span></div>').join('')+'</div>'
+    +chatAsk(it.o)
     +'</div>';
   fit();
   const qr=await play(it.aq,g); if(qr==='fail'){ console.warn('paper item skipped, question clip did not play'); return; }
@@ -305,14 +345,31 @@ async function showCard(it,g,tail){
   await play(it.audio,g);
   await wait(Math.max(tail,minimum-(performance.now()-now)),g);
 }
-R.card=async(it,g)=>{ if(it.paper) return R.paperCard(it,g); setScene('p'); document.body.classList.add('endscene'); $('#tag').textContent=''; document.body.classList.remove('hasq');
+R.card=async(it,g)=>{ if(it.paper) return R.paperCard(it,g); if(it===DATA.items[DATA.items.length-1]) return R.closing(it,g); setScene('p'); document.body.classList.add('endscene'); $('#tag').textContent=''; document.body.classList.remove('hasq');
   var big=it.cls==='big';
   stage.innerHTML=`<div class="ccard ${it.cls||''}"><div class="cicon">${it.icon||''}</div>${it.title?`<div class="ctitle">${it.title}</div>`:''}<div class="ctext">${it.text}</div></div>`;
   await showCard(it,g,0); };
+/* v30 closing card: the bank is finished, so the thank-you, the subscribe line and a still
+   photograph stay on screen. The programme does not loop back to question 1. */
+R.closing=async(it,g)=>{
+  window.__closingShown=1;
+  try{ document.body.classList.remove('hasq','paper','letters','lreveal','emojirow'); }catch(e){}
+  document.body.classList.add('closing','endscene');
+  $('#tag').textContent='';
+  try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG) window.DZBG(DATA.bgs[DATA.bgs.length-1]); }catch(e){}
+  stage.innerHTML='<div class="closecard">'
+    +'<div class="clt">\u0c27\u0c28\u0c4d\u0c2f\u0c35\u0c3e\u0c26\u0c3e\u0c32\u0c41!</div>'
+    +'<div class="cls">\u0c08\u0c30\u0c4b\u0c1c\u0c41 \u0c1a\u0c3f\u0c35\u0c30\u0c3f \u0c35\u0c30\u0c15\u0c41 \u0c06\u0c21\u0c3f\u0c28\u0c02\u0c26\u0c41\u0c15\u0c41 \u0c25\u0c3e\u0c02\u0c15\u0c4d\u0c38\u0c4d</div>'
+    +'<div class="clsub"><b>\u0c38\u0c2c\u0c4d\u0c38\u0c4d\u0c15\u0c4d\u0c30\u0c48\u0c2c\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f</b><span>\u0c2c\u0c46\u0c32\u0c4d \u0c10\u0c15\u0c28\u0c4d \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f</span></div>'
+    +'<div class="clask">\u0c2e\u0c40 \u0c38\u0c4d\u0c15\u0c4b\u0c30\u0c41 \u0c15\u0c3e\u0c2e\u0c46\u0c28\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f</div>'
+    +'</div>';
+  if(it&&it.audio) await play(it.audio,g);
+  await wait(2000,g);
+};
 R.say=async(it,g)=>{ if(it.paper) return R.paperCard(it,g); setScene('p'); $('#tag').textContent=''; stage.innerHTML=`<div class="say">${it.text}</div>`; await showCard(it,g,800); };
 
 function optsHtml(o,sm){return `<div class="opts ${sm?'sm':''}">${o.map((x,i)=>`<div class="opt" id="o${i}"><b>${'ABCD'[i]}</b> <span class="ov">${x}</span></div>`).join('')}</div>`;}
-function reveal(a){ hb();
+function reveal(a){ hb(); askDone();
   var __rg=document.querySelector('.ring'); if(__rg) __rg.classList.add('tdone');
   document.querySelectorAll('.opt').forEach(function(e,i){ e.classList.add(i===a?'ok':'no'); });
   var ok=document.querySelector('.opt.ok'); if(!ok) return;
@@ -387,11 +444,11 @@ R.vid=async(it,g)=>{
     try{ document.body.classList.remove('vid'); }catch(e){}
   }
 };
-function setScene(k){ document.body.classList.remove('hasq','paper','letters','lreveal','emojirow','endscene'); document.body.dataset.scene=k; }
+function setScene(k){ document.body.classList.remove('hasq','paper','letters','lreveal','emojirow','endscene','closing'); document.body.dataset.scene=k; }
 /* v23: if the browser will not play audio, stop the programme cleanly and put the
    tap-to-start button back on screen, instead of running on in silence (the old
    path returned from run() and left the stall guard to reload the page). */
-function stopGuard(){ try{ window.__started=false; }catch(_){} if(guardId!==null){clearInterval(guardId);guardId=null;} }
+function stopGuard(){ try{ window.__started=false; }catch(_){} stopRehook(); if(guardId!==null){clearInterval(guardId);guardId=null;} }
 // Keep using the key old releases already wrote, so interrupted streams can be recovered.
 function readSavedIndex(){
   try{const v=localStorage.getItem('tbgIdx'); const i=v!==null&&/^\d+$/.test(v)?Number(v):-1;
@@ -428,12 +485,16 @@ function showTap(){
   $('#ctrl').classList.remove('dim');
   if(resume) __prefetch(DATA.items[i]);
 }
-async function run(){ const g=++gen; running=true; hsInit(idx); $('#cd').textContent=''; try{
-  window.__started=true; startGuard(); for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } updateHud(); if(!window.DBG)saveIndex(idx); window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
+async function run(){ const g=++gen; running=true; hsInit(idx); $('#cd').textContent=''; window.__closingShown=0; try{
+  window.__started=true; startGuard();
+  if(!window.__lastRehook) window.__lastRehook=Date.now();
+  if(window.__hookPending){ window.__hookPending=0;
+    if(!stage.textContent.trim()) stage.innerHTML='<div class="say">\u0c2a\u0c4d\u0c30\u0c3e\u0c30\u0c02\u0c2d\u0c2e\u0c35\u0c41\u0c24\u0c4b\u0c02\u0c26\u0c3f\u2026</div>';
+    try{ await play('hook-open',g); }catch(e){ if(e==='x') throw e; }
+    if(g!==gen) return; if(window.__audioBlocked){ showTap(); return; } } for(;idx<DATA.items.length;idx++){ hb(); if(window.__audioBlocked){ showTap(); return; } try{ await maybeRehook(g); }catch(e){ if(e==='x') throw e; } if(g!==gen) return; updateHud(); if(!window.DBG)saveIndex(idx); window.__lastAdv=Date.now(); const it=DATA.items[idx]; try{ if(DATA.bgs&&DATA.bgs.length&&window.DZBG){ var bi=Math.floor(idx/DATA.bgstep)%DATA.bgs.length; if(window.__bgi!==bi){ window.__bgi=bi; window.DZBG(DATA.bgs[bi]); } } }catch(e){} try{ __prefetch(DATA.items[idx+1]); }catch(e){} try{ await R[it.kind](it,g);}catch(e){ if(e==='x') throw e; console.error('item '+idx+' skipped',e);} if(g!==gen) return; if(window.__audioBlocked){showTap();return;}} 
   stopGuard(); running=false; if(!window.DBG) clearSavedIndex();
-  document.body.classList.remove('hasq','paper','letters','lreveal','emojirow');
-  $('#tag').textContent='';
-  stage.innerHTML='<div class="say">ధన్యవాదాలు! '+DATA.brand+'</div>';
+  if(window.__closingShown) return;
+  await R.closing({},g);
  }catch(e){ if(e!=='x') console.error(e);} }
 function updateHud(){ $('#hud').textContent=questionNumber(idx)+'/'+NQ; }
 /* v23: the first tap is the user gesture browsers require before they will play audio.
@@ -452,11 +513,11 @@ async function start(resume=false,jump=null){
   unlockAudio();
   const saved=jump!==null?jump:resume?(pendingAuto??readSavedIndex()):null;
   pendingAuto=null;
-  if(saved!==null){idx=saved;run();return;}
+  if(saved!==null){idx=saved;window.__hookPending=1;run();return;}
   clearSavedIndex(); idx=0;
   const g=++gen; stage.innerHTML='<div class="say">ప్రారంభమవుతోంది…</div>'; setScene('p'); $('#tag').textContent='';
   try{ for(let s=10;s>0;s--){ hb(); $('#cd').textContent=s; tick(); await wait(1000,g);} $('#cd').textContent=''; if(DATA.intro){ document.getElementById('cd').textContent=''; await R.card(DATA.intro,g);} else await play(DATA.welcome,g);}catch(e){$('#cd').textContent='';showTap();return;}
-  if(g!==gen) return; gen=g-1; run(); }
+  if(g!==gen) return; gen=g-1; window.__hookPending=1; run(); }
 $('#start').onclick=()=>start();
 $('#resume').onclick=()=>start(true);
 $('#start-over').onclick=()=>start();
@@ -494,7 +555,7 @@ async function tryAutoAt(i){
     await Promise.race([a.play(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Audio permission check timed out')),2200);})]);
     a.pause();
     paused=false; window.__audioBlocked=false; window.__failRun=0;
-    run();
+    window.__hookPending=1; run();
   }catch(e){
     // A browser can require a gesture for sound. Do not start nor advance this item silently.
     a.pause(); pendingAuto=i; showTap();
