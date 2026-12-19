@@ -16,12 +16,12 @@
       '#photoA,#photoB{opacity:0 !important}',
       '.rotlayer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;opacity:0;transition:opacity 1s ease;will-change:opacity,transform;filter:saturate(1.34) contrast(1.22) brightness(1.04)}',
       '.rotlayer.on{opacity:1}',
-      '#rotGlow{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;background:radial-gradient(62% 42% at 62% 24%, rgba(255,206,146,.40), rgba(0,0,0,0) 72%),radial-gradient(45% 30% at 22% 62%, rgba(120,200,255,.18), rgba(0,0,0,0) 75%)}',
+      '#rotGlow{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:radial-gradient(62% 42% at 62% 22%, rgba(255,214,150,.50), rgba(0,0,0,0) 72%),radial-gradient(48% 32% at 20% 60%, rgba(120,205,255,.26), rgba(0,0,0,0) 76%)}',
       '#rotGrade{position:absolute;inset:0;z-index:0;pointer-events:none;background:'+
         'radial-gradient(118% 88% at 50% 42%, rgba(0,0,0,0) 34%, rgba(2,10,20,.58) 100%),'+
         'linear-gradient(180deg, rgba(4,12,22,.58) 0%, rgba(4,12,22,.06) 28%, rgba(0,0,0,0) 50%, rgba(2,8,14,.50) 72%, rgba(1,4,9,.84) 100%),'+
-        'radial-gradient(88% 62% at 6% 92%, rgba(0,142,190,.30), rgba(0,0,0,0) 70%),'+
-        'radial-gradient(78% 56% at 94% 6%, rgba(255,150,70,.24), rgba(0,0,0,0) 72%)}',
+        'radial-gradient(88% 62% at 6% 92%, rgba(0,150,200,.34), rgba(0,0,0,0) 70%),'+
+        'radial-gradient(78% 56% at 94% 6%, rgba(255,158,74,.30), rgba(0,0,0,0) 72%)}',
       '@keyframes rotzoomA{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-1.6%,-1.2%,0)}}',
       '@keyframes rotzoomB{from{transform:scale(1.14) translate3d(1.4%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}',
       '@keyframes rotzoomC{from{transform:scale(1.05) translate3d(-1%,1.4%,0)}to{transform:scale(1.18) translate3d(1%,-1%,0)}}'
@@ -52,11 +52,13 @@
         im.src=url;
       })(probe);
     }
+    /* rich cinematic grade: more colour and contrast, teal shadows, warm highlights.
+       Tune the whole set from these numbers. */
     var GRADES=[
-      'contrast(1.16) saturate(1.20) brightness(.90) hue-rotate(-6deg)',
-      'contrast(1.22) saturate(.95) brightness(.84) hue-rotate(9deg) sepia(.07)',
-      'contrast(1.12) saturate(1.02) brightness(.78) hue-rotate(-14deg)',
-      'contrast(1.18) saturate(1.10) brightness(.93) sepia(.12)'
+      'contrast(1.30) saturate(1.42) brightness(1.04)',
+      'contrast(1.34) saturate(1.34) brightness(1.02) hue-rotate(4deg)',
+      'contrast(1.26) saturate(1.50) brightness(1.06) hue-rotate(-5deg)',
+      'contrast(1.32) saturate(1.38) brightness(1.03) sepia(.08)'
     ];
     var ZOOMS=['rotzoomA 22s ease-in-out infinite alternate',
                'rotzoomB 26s ease-in-out infinite alternate',
