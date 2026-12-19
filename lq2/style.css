@@ -475,17 +475,7 @@ body.closing #panel,body.closing #rehook{display:none!important}
   .closecard .clask{font-size:clamp(12px,4vw,21px)}
 }
 /* ===== lq2 look: cinematic type + coloured option cards (preview only) ===== */
-#brand{
-  font-weight:800;letter-spacing:.12em;
-  background:linear-gradient(180deg,#12122ee8,#080818ee) !important;
-  -webkit-background-clip:border-box;background-clip:border-box;
-  -webkit-text-fill-color:#ffd24a;color:#ffd24a !important;
-  padding:.42vh 2.4vh;border-radius:2vh;
-  border:1px solid #ffd24a66;
-  box-shadow:0 .4vh 2vh #000000cc,0 0 1.8vh #ffb43a33,inset 0 0 0 1px #ffffff14;
-  text-shadow:0 0 .5vh #000000,0 0 1.2vh #ff9d2e66;
-  filter:none;
-}
+/* brand line: reverted to the stock /livequiz/ look */
 .qtext{
   background:linear-gradient(180deg,#0a0d26f5 0%,#0b102bf5 100%) !important;
   border:1px solid #ffd76b80 !important;
@@ -511,3 +501,18 @@ body.closing #panel,body.closing #rehook{display:none!important}
 .opts .opt.ok b{background:#eafff2 !important;color:#0a3d22 !important;box-shadow:0 0 1.8vh #9dffcf !important}
 .opts .opt.no{background:#2a1016 !important;border-color:#ff3d4a3d !important;opacity:.42 !important;box-shadow:none !important;filter:saturate(.3) brightness(.8)}
 .opts .opt.no b{background:#4d2029 !important;color:#ffd9d9 !important;box-shadow:none !important}
+
+/* compact question + option layout */
+.qtext{padding:calc(1.5vh*var(--k,1)) 2.4vh !important;border-radius:1.8vh !important}
+.qtx{font-size:calc(3.3vh*var(--k,1)) !important;line-height:1.32 !important}
+.opts .opt{font-size:calc(2.1vh*var(--k,1)) !important;padding:calc(.95vh*var(--k,1)) 3vh calc(.95vh*var(--k,1)) 2.2vh !important;margin-bottom:calc(.85vh*var(--k,1)) !important;border-radius:1.6vh !important}
+.opts .opt b{width:calc(4.1vh*var(--k,1)) !important;height:calc(4.1vh*var(--k,1)) !important;line-height:calc(4.1vh*var(--k,1)) !important;margin-right:calc(1.5vh*var(--k,1)) !important;font-size:calc(2.2vh*var(--k,1)) !important}
+/* reveal marks: green tick on the correct option, red cross on the rest */
+.opt .mk{position:absolute;right:1.6vh;top:50%;transform:translateY(-50%) scale(.35);font-size:calc(3.9vh*var(--k,1));font-weight:900;line-height:1;opacity:0;pointer-events:none;z-index:9;transition:opacity .22s ease,transform .3s cubic-bezier(.2,1.7,.45,1)}
+.opt.ok .mk{opacity:1;transform:translateY(-50%) scale(1);color:#8dffbe;text-shadow:0 0 1.4vh #14ff8a,0 0 .35vh #00120a}
+.opt.no .mk{opacity:1;transform:translateY(-50%) scale(1);color:#ff8891;text-shadow:0 0 1.4vh #ff2d3d,0 0 .35vh #120002}
+@media (max-aspect-ratio:9/16){
+  .qtx{font-size:clamp(19px,5.0vw,34px) !important}
+  .opts .opt{font-size:clamp(14px,3.7vw,24px) !important}
+  .opt .mk{font-size:clamp(24px,6.6vw,40px)}
+}

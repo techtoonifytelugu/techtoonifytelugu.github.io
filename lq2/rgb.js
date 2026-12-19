@@ -175,14 +175,29 @@
     g.addColorStop(1,'hsla('+hue2+',100%,60%,'+alpha+')');
     ctx.globalCompositeOperation='lighter';
     ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.strokeStyle=g; ctx.fillStyle=g;
+    const PASSES=[[12,6.6,.060],[5,2.9,.115],[1.5,1.5,.24],[0,.85,.62]];
+    for(let pi=0;pi<PASSES.length;pi++){
+      const ps=PASSES[pi];
+      ctx.filter = ps[0] ? 'blur('+ps[0]+'px)' : 'none';
+      ctx.lineWidth = ps[1];
+      for(const part of a.parts){
+        const p2=new Path2D(part.d);
+        if(part.fill && pi===0){ ctx.globalAlpha=alpha*.10; ctx.fill(p2); }
+        ctx.globalAlpha=alpha*ps[2]*(1+highs*.22); ctx.stroke(p2);
+      }
+    }
+    ctx.filter='none';
+    /* soft reflection under the light shape */
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.translate(0,206); ctx.scale(1,-1);
+    ctx.filter='blur(5px)'; ctx.lineWidth=1.6;
     for(const part of a.parts){
       const p2=new Path2D(part.d);
-      if(part.fill){ ctx.globalAlpha=alpha*(.20+energy*.10); ctx.fillStyle=g; ctx.fill(p2); }
-      ctx.strokeStyle=g;
-      ctx.globalAlpha=alpha*.06; ctx.lineWidth=6.0; ctx.stroke(p2);
-      ctx.globalAlpha=alpha*.14; ctx.lineWidth=2.6; ctx.stroke(p2);
-      ctx.globalAlpha=alpha*(.62+highs*.28); ctx.lineWidth=1.05; ctx.stroke(p2);
+      ctx.globalAlpha=alpha*.07; ctx.stroke(p2);
     }
+    ctx.filter='none'; ctx.restore();
     let k=0;
     for(const part of a.parts){
       if(!part.fill){ k+=3; continue; }
@@ -253,4 +268,28 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   reduced.addEventListener('change',()=>{if(reduced.matches){stop();highs=energy=0;draw();}else start();});
   new ResizeObserver(entries=>resize(entries[0].contentRect)).observe(canvas.parentElement);
+})();
+
+/* reveal marks: green tick on the correct option, red cross on the rest */
+(function(){
+  if(window.__mkBound) return; window.__mkBound=1;
+  var busy=false;
+  function mark(){
+    if(busy) return; busy=true;
+    var opts=document.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){
+      var el=opts[i], ok=el.classList.contains('ok'), no=el.classList.contains('no');
+      var m=el.querySelector('.mk');
+      if(ok||no){
+        if(!m){ m=document.createElement('span'); m.className='mk'; el.appendChild(m); }
+        m.textContent = ok ? '\u2713' : '\u2717';
+      } else if(m){ m.parentNode.removeChild(m); }
+    }
+    busy=false;
+  }
+  function boot(){
+    try{ new MutationObserver(mark).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']}); }catch(e){}
+    mark(); setInterval(mark,700);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
