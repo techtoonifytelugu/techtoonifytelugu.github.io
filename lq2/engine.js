@@ -451,6 +451,8 @@ function setScene(k){ document.body.classList.remove('hasq','paper','letters','l
 function stopGuard(){ try{ window.__started=false; }catch(_){} stopRehook(); if(guardId!==null){clearInterval(guardId);guardId=null;} }
 // Keep using the key old releases already wrote, so interrupted streams can be recovered.
 function readSavedIndex(){
+  /* plain URL always starts at question 1; resume only behind an explicit ?resume=1 */
+  try{ if(new URLSearchParams(location.search).get('resume')!=='1') return null; }catch(_){}
   try{const v=localStorage.getItem('tbgIdx'); const i=v!==null&&/^\d+$/.test(v)?Number(v):-1;
     return Number.isSafeInteger(i)&&i>=0&&i<DATA.items.length?i:null;
   }catch(_){return null;}
