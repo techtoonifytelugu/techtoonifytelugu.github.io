@@ -14,30 +14,44 @@
     var st=document.createElement('style');
     st.textContent=[
       '#photoA,#photoB{opacity:0 !important}',
-      '.rotlayer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;opacity:0;transition:opacity 1s ease;will-change:opacity,transform}',
+      '.rotlayer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;opacity:0;transition:opacity 1s ease;will-change:opacity,transform;filter:saturate(1.34) contrast(1.22) brightness(1.04)}',
       '.rotlayer.on{opacity:1}',
+      '#rotGlow{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;background:radial-gradient(62% 42% at 62% 24%, rgba(255,206,146,.40), rgba(0,0,0,0) 72%),radial-gradient(45% 30% at 22% 62%, rgba(120,200,255,.18), rgba(0,0,0,0) 75%)}',
       '#rotGrade{position:absolute;inset:0;z-index:0;pointer-events:none;background:'+
-        'radial-gradient(115% 85% at 50% 42%, rgba(0,0,0,0) 38%, rgba(2,8,16,.62) 100%),'+
-        'linear-gradient(180deg, rgba(3,10,18,.62) 0%, rgba(3,10,18,.10) 30%, rgba(0,0,0,0) 52%, rgba(2,7,13,.55) 74%, rgba(1,4,9,.86) 100%),'+
-        'radial-gradient(80% 55% at 12% 88%, rgba(0,120,160,.20), rgba(0,0,0,0) 70%),'+
-        'radial-gradient(70% 50% at 88% 12%, rgba(255,168,92,.16), rgba(0,0,0,0) 72%)}',
+        'radial-gradient(118% 88% at 50% 42%, rgba(0,0,0,0) 34%, rgba(2,10,20,.58) 100%),'+
+        'linear-gradient(180deg, rgba(4,12,22,.58) 0%, rgba(4,12,22,.06) 28%, rgba(0,0,0,0) 50%, rgba(2,8,14,.50) 72%, rgba(1,4,9,.84) 100%),'+
+        'radial-gradient(88% 62% at 6% 92%, rgba(0,142,190,.30), rgba(0,0,0,0) 70%),'+
+        'radial-gradient(78% 56% at 94% 6%, rgba(255,150,70,.24), rgba(0,0,0,0) 72%)}',
       '@keyframes rotzoomA{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-1.6%,-1.2%,0)}}',
       '@keyframes rotzoomB{from{transform:scale(1.14) translate3d(1.4%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}',
       '@keyframes rotzoomC{from{transform:scale(1.05) translate3d(-1%,1.4%,0)}to{transform:scale(1.18) translate3d(1%,-1%,0)}}'
     ].join('\n');
     document.head.appendChild(st);
 
-    var A=document.createElement('div'),B=document.createElement('div'),G=document.createElement('div');
-    A.className='rotlayer on'; B.className='rotlayer'; G.id='rotGrade';
+    var A=document.createElement('div'),B=document.createElement('div'),G=document.createElement('div'),H=document.createElement('div');
+    A.className='rotlayer on'; B.className='rotlayer'; G.id='rotGrade'; H.id='rotGlow';
     var anchor=document.getElementById('photoB');
     if(anchor&&anchor.parentNode===wrap){
       wrap.insertBefore(A,anchor.nextSibling);
       wrap.insertBefore(B,A.nextSibling);
-      wrap.insertBefore(G,B.nextSibling);
-    } else { wrap.appendChild(A); wrap.appendChild(B); wrap.appendChild(G); }
+      wrap.insertBefore(H,B.nextSibling);
+      wrap.insertBefore(G,H.nextSibling);
+    } else { wrap.appendChild(A); wrap.appendChild(B); wrap.appendChild(H); wrap.appendChild(G); }
 
-    var photos=(window.DATA&&DATA.bgs&&DATA.bgs.length)?DATA.bgs.slice()
-      :['photo-gandikota.jpg','photo-araku.jpg','photo-araku-hills.jpg'];
+    /* the rotation set is the numbered jpgs in this folder: 01.jpg, 02.jpg, ...
+       Drop a new numbered file in and it is picked up on the next load, no code change.
+       The bottom watermark strip is already cropped off every file. */
+    var photos=[],probe=1,MAXBG=40,pending=MAXBG;
+    function done(){ if(pending>0) return; if(!photos.length){ photos=(window.DATA&&DATA.bgs)?DATA.bgs.slice():['photo-gandikota.jpg']; }
+      photos.sort(); show(pick()); tick(); window.__rotPhotos=photos.length; }
+    for(;probe<=MAXBG;probe++){
+      (function(n){
+        var im=new Image(),url=(n<10?'0':'')+n+'.jpg';
+        im.onload=function(){ if(im.naturalWidth>0){ photos.push(url); } pending--; done(); };
+        im.onerror=function(){ pending--; done(); };
+        im.src=url;
+      })(probe);
+    }
     var GRADES=[
       'contrast(1.16) saturate(1.20) brightness(.90) hue-rotate(-6deg)',
       'contrast(1.22) saturate(.95) brightness(.84) hue-rotate(9deg) sepia(.07)',
@@ -58,8 +72,6 @@
       on=layer; off=other; cur=i;
     }
     function tick(){ var d=5000+Math.floor(Math.random()*5001); setTimeout(function(){ show(pick()); tick(); },d); }
-    show(pick()); tick();
-    window.__rotPhotos=photos.length;
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
