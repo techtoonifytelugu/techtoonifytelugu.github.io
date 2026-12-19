@@ -7,7 +7,8 @@
 (function(){
   var qs=new URLSearchParams(location.search);
   var mode=(qs.get('bg')||'').toLowerCase();
-  if(mode!=='rot') return;
+  /* rotation is the default look; ?bg=classic keeps the old single-photo background */
+  if(mode==='classic'||mode==='off'||mode==='0') return;
 
   function boot(){
     var wrap=document.getElementById('wrap'); if(!wrap) return;
