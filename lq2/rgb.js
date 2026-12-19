@@ -35,6 +35,17 @@
       out.push({d:'M '+(cx+r1*Math.cos(a)).toFixed(1)+' '+(cy+r1*Math.sin(a)).toFixed(1)+' L '+(cx+r2*Math.cos(a)).toFixed(1)+' '+(cy+r2*Math.sin(a)).toFixed(1),fill:false});}
     return out;
   }
+  function mane(cx,cy,r1,r2,n){
+    var steps=n,start=-Math.PI/2;
+    function pt(a,r){ return [(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)]; }
+    var d='M '+pt(start,r1).join(' ');
+    for(var i=0;i<steps;i++){
+      var a0=start+i*2*Math.PI/steps, a1=start+(i+1)*2*Math.PI/steps, am=(a0+a1)/2;
+      var c=pt(am,r2), e=pt(a1,r1);
+      d+=' Q '+c.join(' ')+' '+e.join(' ');
+    }
+    return {d:d+' Z',fill:true};
+  }
   const A=[
     { name:'peacock', hue:172, hue2:290, shapes:[
       {d:'M 118 42 C 128 48 133 62 129 75 C 125 87 112 91 105 84 C 98 77 100 64 107 54 C 111 47 113 44 118 42 Z',fill:true},
@@ -43,7 +54,7 @@
       {d:'M 148 25 L 157 27 L 148 29 Z',fill:true},
       {d:'M 140 19 L 138 12',fill:false},{d:'M 144 19 L 146 12',fill:false},{d:'M 136 21 L 131 16',fill:false},
       {d:'M 114 78 L 109 94',fill:false},{d:'M 122 78 L 127 94',fill:false}
-    ].concat(fan(110,64,46,198,342,12)) },
+    ].concat(fan(110,64,44,196,344,11)) },
     { name:'tiger', hue:34, hue2:6, shapes:[
       {d:'M 100 18 C 120 18 136 32 136 54 C 136 74 120 88 100 88 C 80 88 64 74 64 54 C 64 32 80 18 100 18 Z',fill:true},
       {d:'M 66 22 C 57 6 76 1 89 14 Z',fill:true},
@@ -58,13 +69,16 @@
       {d:'M 76 76 L 88 70',fill:false},{d:'M 124 76 L 112 70',fill:false}
     ] },
     { name:'deer', hue:186, hue2:214, shapes:[
-      {d:'M 92 42 C 102 38 112 42 117 50 C 122 58 120 68 113 73 L 124 96 L 108 96 L 96 78 C 86 76 78 68 77 58 C 76 48 83 44 92 42 Z',fill:true},
-      {d:'M 77 58 C 77 52 84 50 90 52 C 94 54 94 60 90 63 C 85 66 78 63 77 58 Z',fill:true},
-      {d:'M 110 42 C 108 34 112 28 118 30 C 122 34 120 42 114 44 Z',fill:true},
-      {d:'M 104 40 C 100 28 92 20 84 14',fill:false},
-      {d:'M 96 24 C 90 20 86 18 80 18',fill:false},
-      {d:'M 106 40 C 114 28 122 22 132 18',fill:false},
-      {d:'M 118 26 C 124 22 130 20 136 20',fill:false}
+      {d:'M 40 66 C 44 56 58 50 74 50 C 90 50 102 56 106 64 C 108 72 104 78 96 80 L 94 96 L 86 96 L 84 80 L 56 80 L 54 96 L 46 96 L 44 80 C 40 76 38 70 40 66 Z',fill:true},
+      {d:'M 100 56 C 108 44 116 36 122 32',fill:false},
+      {d:'M 116 34 C 120 24 132 22 139 27 C 146 32 145 41 138 45 C 131 49 122 47 118 42 Z',fill:true},
+      {d:'M 138 30 L 149 33 L 138 41',fill:false},
+      {d:'M 126 25 C 122 15 114 9 104 7',fill:false},
+      {d:'M 118 15 C 112 11 106 9 100 11',fill:false},
+      {d:'M 133 25 C 137 15 145 9 155 7',fill:false},
+      {d:'M 143 15 C 149 11 155 9 161 11',fill:false},
+      {d:'M 129 32 L 133 32',fill:false},
+      {d:'M 40 64 C 33 60 31 53 34 47',fill:false}
     ] },
     { name:'elephant', hue:266, hue2:322, shapes:[
       {d:'M 44 96 C 36 82 42 70 56 64 C 48 58 46 48 54 40 C 62 30 78 26 94 30 C 118 22 148 26 162 40 C 172 50 174 64 168 74 L 168 94 L 154 94 L 154 74 L 146 74 L 146 94 L 132 94 L 132 76 L 96 78 L 96 94 L 82 94 L 82 76 C 72 72 64 68 60 64 C 52 72 48 84 50 96 Z',fill:true},
@@ -72,17 +86,23 @@
       {d:'M 58 70 L 49 79',fill:false}
     ] },
     { name:'lion', hue:44, hue2:20, shapes:[
-      {d:'M 100 24 C 118 24 132 38 132 54 C 132 72 118 84 100 84 C 82 84 68 72 68 54 C 68 38 82 24 100 24 Z',fill:true},
-      {d:'M 86 36 C 92 30 108 30 114 36 C 118 44 118 62 112 70 C 106 76 94 76 88 70 C 82 62 82 44 86 36 Z',fill:true},
-      {d:'M 88 66 C 88 60 94 58 100 58 C 106 58 112 60 112 66 C 112 72 106 76 100 76 C 94 76 88 72 88 66 Z',fill:true},
-      {d:'M 96 64 L 104 64 L 100 69 Z',fill:true}
-    ].concat(rays(100,54,32,42,14,-90)) },
+      mane(100,50,30,50,16),
+      {d:'M 100 28 C 114 28 126 38 126 50 C 126 62 114 72 100 72 C 86 72 74 62 74 50 C 74 38 86 28 100 28 Z',fill:true},
+      {d:'M 80 30 C 73 19 84 12 92 21 Z',fill:true},
+      {d:'M 120 30 C 127 19 116 12 108 21 Z',fill:true},
+      {d:'M 89 58 C 89 53 95 51 100 51 C 105 51 111 53 111 58 C 111 65 105 70 100 70 C 95 70 89 65 89 58 Z',fill:true},
+      {d:'M 95 56 L 105 56 L 100 62 Z',fill:true},
+      {d:'M 90 44 L 95 44',fill:false},{d:'M 105 44 L 110 44',fill:false},
+      {d:'M 84 52 L 78 50',fill:false},{d:'M 116 52 L 122 50',fill:false}
+    ] },
     { name:'horse', hue:24, hue2:44, shapes:[
-      {d:'M 80 34 C 94 28 110 32 118 44 C 124 54 122 66 114 72 L 126 96 L 108 96 L 98 78 C 86 76 78 66 76 54 C 74 44 76 38 80 34 Z',fill:true},
-      {d:'M 84 32 C 80 24 86 18 92 22 Z',fill:true},
-      {d:'M 78 36 C 70 44 68 56 72 68',fill:false},
-      {d:'M 90 30 C 84 40 82 52 84 64',fill:false},
-      {d:'M 88 56 C 92 54 96 56 96 60',fill:false}
+      {d:'M 44 62 C 48 52 62 48 78 48 C 90 48 99 52 103 58 C 105 64 103 70 97 72 L 95 96 L 87 96 L 85 72 L 61 72 L 59 96 L 51 96 L 49 72 C 45 68 42 66 44 62 Z',fill:true},
+      {d:'M 100 58 C 104 48 108 40 110 32',fill:false},
+      {d:'M 103 34 C 105 25 112 20 119 22 C 126 24 129 31 124 35 L 136 37 L 124 44 C 116 47 107 43 103 34 Z',fill:true},
+      {d:'M 111 21 L 113 11 L 120 19',fill:false},
+      {d:'M 104 36 L 98 41 L 104 46 L 98 51 L 104 56 L 98 61',fill:false},
+      {d:'M 44 58 C 36 54 32 46 34 38',fill:false},
+      {d:'M 118 30 L 121 30',fill:false}
     ] },
     { name:'fish', hue:196, hue2:250, shapes:[
       {d:'M 52 52 C 62 36 92 32 114 44 C 124 50 130 56 134 60 C 128 64 122 70 114 76 C 92 88 62 68 52 52 Z',fill:true},
@@ -91,11 +111,12 @@
       {d:'M 96 74 C 100 82 108 84 112 78',fill:false}
     ] },
     { name:'bird', hue:210, hue2:170, shapes:[
-      {d:'M 100 56 C 96 50 96 44 100 42 C 104 44 104 50 100 56 Z',fill:true},
-      {d:'M 100 50 C 86 34 64 32 46 40 C 62 50 84 56 100 54 Z',fill:true},
-      {d:'M 100 50 C 114 34 136 32 154 40 C 138 50 116 56 100 54 Z',fill:true},
-      {d:'M 104 40 C 108 38 112 39 113 42 C 111 45 107 45 104 43 Z',fill:true},
-      {d:'M 113 42 L 121 44 L 113 46 Z',fill:true}
+      {d:'M 78 62 C 86 54 102 52 112 56 C 120 59 122 64 116 68 C 106 74 88 74 80 68 C 76 65 76 63 78 62 Z',fill:true},
+      {d:'M 96 56 C 90 42 80 32 66 26 C 70 40 80 52 92 58 Z',fill:true},
+      {d:'M 106 56 C 112 42 122 32 136 26 C 132 40 122 52 110 58 Z',fill:true},
+      {d:'M 80 64 L 58 77 L 67 62 L 56 55 Z',fill:true},
+      {d:'M 116 56 L 129 58 L 116 62 Z',fill:true},
+      {d:'M 111 57 L 114 57',fill:false}
     ] },
     { name:'snake', hue:120, hue2:160, shapes:[
       {d:'M 44 82 C 62 60 82 94 100 74 C 116 56 132 84 150 62 C 156 54 162 52 168 54 C 172 56 172 62 168 64 C 162 66 158 64 154 70 C 136 92 120 66 104 84 C 86 104 66 72 50 90 C 48 92 46 90 44 88 Z',fill:true},
