@@ -84,8 +84,9 @@ body.hasq #stage{bottom:46%}
 /* v4 dreamy backgrounds (Nov 20 scenes), rotating with crossfade */
 #wrap{background:#06061a !important}
 body[data-scene] #wrap{background:#06061a !important}
-.dz{position:absolute;inset:0;background-size:cover;background-position:50% 50%;opacity:0;transition:opacity 3s ease;z-index:0}
+.dz{position:absolute;inset:0;background-size:cover;background-position:50% 50%;opacity:0;transition:opacity 3s ease;z-index:1}
 .dz.on{opacity:1}
+.glow{z-index:0}
 .dz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,14,.62) 0%,rgba(3,5,14,.38) 42%,rgba(3,5,14,.68) 100%)}
 @keyframes dzdrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,1%)}}
 #spk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
