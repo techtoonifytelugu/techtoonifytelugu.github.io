@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>క్విజ్</title>
+<style>
+  :root{
+    --gold:#ffd76a;
+    --gold-2:#ffb733;
+    --ink:#08101e;
+    --opt-a:#38d6ff;
+    --opt-b:#ff5fd2;
+    --opt-c:#ffc247;
+    --opt-d:#9b8bff;
+    --ok:#25d366;
+    --no:#ff4d5e;
+    --card:rgba(8,14,30,.72);
+    --card-b:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{
+    font-family:"Noto Sans Telugu","Gautami","Nirmala UI","Segoe UI",system-ui,sans-serif;
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+  }
+  /* 9:16 stage, letterboxed on wide screens, full-bleed on phones */
+  #frame{
+    position:relative;
+    height:100vh;
+    aspect-ratio:9/16;
+    max-width:100vw;
+    overflow:hidden;
+    container-type:size;
+    background:#05070d;
+    isolation:isolate;
+  }
+  @media (max-aspect-ratio:9/16){
+    #frame{width:100vw;height:auto;aspect-ratio:9/16}
+  }
+  #bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.55),transparent 60%),
+      radial-gradient(90% 50% at 50% 100%,rgba(0,0,0,.75),transparent 65%),
+      linear-gradient(180deg,rgba(4,8,18,.55) 0%,rgba(4,8,18,.10) 26%,rgba(4,8,18,.15) 62%,rgba(2,4,10,.92) 100%);
+  }
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 18cqw 6cqw rgba(0,0,0,.55)}
+
+  /* ---------- header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;
+    padding:3.2cqh 4cqw 0;
+    text-align:center;
+    z-index:5;
+  }
+  #brand{
+    font-size:3.5cqh;font-weight:800;letter-spacing:.02em;
+    color:var(--gold);
+    text-shadow:0 0.35cqh 1.2cqh rgba(0,0,0,.85),0 0 3cqh rgba(255,183,51,.45);
+    line-height:1.15;
+  }
+  #sub{
+    margin-top:.9cqh;
+    display:inline-flex;align-items:center;gap:1.4cqw;
+    font-size:2.2cqh;font-weight:600;
+    color:#dbe7ff;opacity:.92;
+    background:rgba(6,12,26,.55);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    padding:.55cqh 3cqw;
+    backdrop-filter:blur(16px);
+  }
+  #sub b{color:var(--gold);font-weight:800}
+
+  /* ---------- question ---------- */
+  #stage{
+    position:absolute;left:4cqw;right:4cqw;top:13.5cqh;bottom:24cqh;
+    display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;
+    z-index:4;
+  }
+  #qcard{
+    display:flex;align-items:center;gap:2.5cqw;
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:2.6cqh;
+    padding:2.4cqh 3cqw 2.4cqh 4cqw;
+    backdrop-filter:blur(10px);
+    box-shadow:0 2cqh 5cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  #qtext{
+    flex:1;
+    font-size:3.05cqh;font-weight:700;line-height:1.42;
+    text-wrap:balance;
+    min-height:6.2cqh;
+    display:flex;align-items:center;
+  }
+  /* timer ring */
+  #ring{position:relative;width:9.4cqh;height:9.4cqh;flex:0 0 auto}
+  #ring svg{transform:rotate(-90deg);display:block}
+  #ring .track{stroke:rgba(255,255,255,.14);fill:none;stroke-width:9}
+  #ring .prog{
+    stroke:url(#ringGrad);fill:none;stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:264;stroke-dashoffset:0;
+    filter:drop-shadow(0 0 .9cqh rgba(255,183,51,.75));
+    transition:stroke-dashoffset .25s linear;
+  }
+  #tnum{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:3.5cqh;font-weight:800;color:#fff;
+    text-shadow:0 0 1.6cqh rgba(255,183,51,.9);
+    font-variant-numeric:tabular-nums;
+  }
+  #ring.hide{opacity:0;transform:scale(.82)}
+  #ring{transition:opacity .3s,transform .3s}
+
+  /* ---------- options ---------- */
+  #opts{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:1.45cqh;
+  }
+  #opts li{
+    display:flex;align-items:center;gap:2.6cqw;
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:2.1cqh;
+    padding:1.45cqh 3cqw;
+    font-size:2.6cqh;font-weight:650;line-height:1.3;
+    backdrop-filter:blur(8px);
+    box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
+    transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
+    transform-origin:center;
+  }
+  #opts li .badge{
+    width:4.9cqh;height:4.9cqh;flex:0 0 auto;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-size:2.5cqh;font-weight:900;color:#0a0f1c;
+    box-shadow:0 .5cqh 1.4cqh rgba(0,0,0,.5);
+  }
+  #opts li[data-i="0"] .badge{background:var(--opt-a)}
+  #opts li[data-i="1"] .badge{background:var(--opt-b)}
+  #opts li[data-i="2"] .badge{background:var(--opt-c)}
+  #opts li[data-i="3"] .badge{background:var(--opt-d)}
+  #opts li .txt{flex:1}
+  #opts li.correct{
+    background:linear-gradient(90deg,rgba(37,211,102,.92),rgba(20,160,80,.86));
+    border-color:rgba(160,255,200,.85);
+    box-shadow:0 0 4cqh rgba(37,211,102,.6);
+    transform:scale(1.02);
+  }
+  #opts li.correct .badge{background:#fff;color:#0a7a3d}
+  #opts li.wrong{
+    background:rgba(120,16,28,.62);
+    border-color:rgba(255,90,110,.55);
+    opacity:.85;
+  }
+  #opts li.wrong .badge{background:#ff4d5e;color:#fff}
+  #opts li.dim{opacity:.45}
+
+  /* ---------- explanation ---------- */
+  #explain{
+    background:rgba(6,12,26,.86);
+    border:1px solid rgba(255,255,255,.14);
+    border-left:.8cqw solid var(--gold);
+    border-radius:1.6cqh;
+    padding:1.5cqh 3cqw;
+    font-size:2.35cqh;line-height:1.42;font-weight:600;
+    color:#eaf1ff;
+    backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(1.2cqh);
+    transition:opacity .35s,transform .35s;
+    max-height:11cqh;overflow:hidden;
+    font-size:2.2cqh;
+  }
+  #explain.on{opacity:1;transform:none}
+
+  /* ---------- bottom comment space ---------- */
+  #commentzone{
+    position:absolute;left:0;right:0;bottom:0;height:21cqh;
+    z-index:2;
+    background:linear-gradient(180deg,rgba(3,6,14,0) 0%,rgba(3,6,14,.35) 30%,rgba(3,6,14,.75) 100%);
+  }
+  #bokeh{position:absolute;inset:0;overflow:hidden;opacity:.85}
+  #bokeh i{
+    position:absolute;border-radius:50%;
+    filter:blur(16px);
+    animation:float linear infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes float{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.25}
+    50%{opacity:.7}
+    100%{transform:translate3d(2cqw,-16cqh,0) scale(1.25);opacity:0}
+  }
+  #commenttag{
+    position:absolute;left:50%;bottom:2.2cqh;transform:translateX(-50%);
+    font-size:1.85cqh;font-weight:700;letter-spacing:.02em;
+    color:rgba(219,231,255,.5);
+    white-space:nowrap;
+  }
+
+  /* ---------- CTA / comments line ---------- */
+  #cta{
+    position:absolute;left:50%;top:76.5cqh;transform:translate(-50%,1.5cqh) scale(.94);
+    display:flex;align-items:center;gap:2cqw;
+    padding:1.5cqh 4cqw;
+    border-radius:999px;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);
+    color:#25160a;font-weight:900;font-size:2.5cqh;
+    box-shadow:0 1.4cqh 4cqh rgba(240,169,29,.55),inset 0 .4cqh 0 rgba(255,255,255,.55);
+    opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #cta.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  #cta .bell{font-size:2.8cqh;line-height:1}
+  #cta small{display:block;font-size:1.55cqh;font-weight:700;opacity:.8;letter-spacing:.01em}
+
+  #ctaline{
+    position:absolute;left:50%;top:76.5cqh;transform:translate(-50%,1.5cqh);
+    padding:1.2cqh 3.4cqw;border-radius:1.4cqh;
+    background:rgba(6,12,26,.86);
+    border:1px solid rgba(255,215,106,.55);
+    color:var(--gold);font-weight:800;font-size:2.2cqh;
+    opacity:0;transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #ctaline.on{opacity:1;transform:translate(-50%,0)}
+
+  footer{
+    position:absolute;right:3.5cqw;bottom:.9cqh;
+    font-size:1.6cqh;color:rgba(255,255,255,.35);font-weight:600;
+    z-index:5;font-variant-numeric:tabular-nums;
+  }
+
+  /* celebration burst */
+  #burst{position:absolute;inset:0;pointer-events:none;z-index:7}
+
+  /* start overlay */
+  #start{
+    position:absolute;inset:0;z-index:20;
+    display:grid;place-items:center;
+    background:radial-gradient(60% 40% at 50% 42%,rgba(10,20,40,.72),rgba(2,4,10,.94));
+    backdrop-filter:blur(2px);
+    transition:opacity .5s;
+  }
+  #start.gone{opacity:0;pointer-events:none}
+  #start .box{text-align:center;padding:0 8cqw}
+  #start h1{
+    margin:0 0 2cqh;font-size:4.6cqh;font-weight:900;color:var(--gold);
+    text-shadow:0 0 4cqh rgba(255,183,51,.5);
+  }
+  #start p{margin:0 0 4cqh;font-size:2.4cqh;color:#c8d6f0;line-height:1.5}
+  #start button{
+    font:inherit;font-size:2.9cqh;font-weight:900;
+    padding:2.2cqh 8cqw;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);color:#25160a;
+    box-shadow:0 1.6cqh 4cqh rgba(240,169,29,.5);
+  }
+  #start button:active{transform:scale(.97)}
+  #report{position:absolute;left:0;right:0;bottom:0;font:12px/1.3 monospace;color:#0f0;white-space:pre-wrap;z-index:99;background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <canvas id="burst"></canvas>
+
+  <header>
+    <div id="brand">క్విజ్</div>
+    <div id="sub"><span id="topic">ప్రశ్నలు</span> • <b id="prog">1 / 1</b></div>
+  </header>
+
+  <div id="stage">
+    <div id="qcard">
+      <div id="qtext"></div>
+      <div id="ring" class="hide">
+        <svg width="100%" height="100%" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/>
+              <stop offset="100%" stop-color="#f0a91d"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="50" cy="50" r="42"/>
+          <circle class="prog" id="ringProg" cx="50" cy="50" r="42"/>
+        </svg>
+        <span id="tnum">15</span>
+      </div>
+    </div>
+
+  <ul id="opts">
+    <li data-i="0"><span class="badge">ఎ</span><span class="txt"></span></li>
+    <li data-i="1"><span class="badge">బి</span><span class="txt"></span></li>
+    <li data-i="2"><span class="badge">సి</span><span class="txt"></span></li>
+    <li data-i="3"><span class="badge">డి</span><span class="txt"></span></li>
+  </ul>
+
+  <div id="explain"></div>
+  </div>
+
+  <div id="cta"><span class="bell">🔔</span><span>సబ్‌స్క్రైబ్ చేయండి<small>కొత్త క్విజ్ మిస్ అవ్వకండి</small></span></div>
+  <div id="ctaline">సమాధానాలు కామెంట్స్‌లో పెట్టండి</div>
+
+  <div id="commentzone">
+    <div id="bokeh"></div>
+    <div id="commenttag">లైవ్ కామెంట్స్ ఇక్కడ</div>
+  </div>
+
+  <footer id="foot">1 / 1</footer>
+
+  <div id="start">
+    <div class="box">
+      <h1 id="startTitle">క్విజ్</h1>
+      <p id="startSub">ప్రతి ప్రశ్నకు 15 సెకన్లు. సరైన సమాధానాన్ని కామెంట్‌లో పెట్టండి.</p>
+      <button id="startBtn">ప్రారంభించండి</button>
+    </div>
+  </div>
+  <div id="report"></div>
+</div>
+
+<script src="bank.js"></script>
+<script src="audio.js"></script>
+<script src="manifest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
