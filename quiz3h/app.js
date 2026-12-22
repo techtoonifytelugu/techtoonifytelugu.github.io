@@ -419,14 +419,25 @@
     // 1) question + options voiced
     await playFile(qUrl(it.id), clipDur(it.id + "_q", it.q + " " + (it.o || []).join(" ")));
 
-    // 2) guess window starts only now
-    await startTimer(GUESS_SEC * SPEED);
-
-    // 3) Bubu picks only now, then the answer is revealed
+    // 2) guess window starts only now; Bubu picks somewhere inside it (4-11 s in)
     var pick = pickOption(it);
-    markPick(pick);
-    bubuState("think", "నా పిక్ ఇదే...", "బూబు పిక్: " + LETTERS[pick] + ") " + ((it.o || [])[pick] || ""));
-    await wait(700);
+    var winMs = GUESS_SEC * 1000;
+    var pickAt = 4000 + Math.random() * 7000;
+    if (pickAt > winMs - 900) pickAt = Math.max(500, winMs - 900);
+    var pickShown = false;
+    function showPick() {
+      if (pickShown) return;
+      pickShown = true;
+      markPick(pick);
+      bubuState("think", "నా పిక్ ఇదే...", "బూబు పిక్: " + LETTERS[pick] + ") " + ((it.o || [])[pick] || ""));
+    }
+    var pickTimer = setTimeout(showPick, pickAt * SPEED);
+
+    // 3) window ends -> result voice + face, then the answer is revealed
+    await startTimer(GUESS_SEC * SPEED);
+    clearTimeout(pickTimer);
+    showPick();
+    await wait(400);
     var bubuRight = pick === (typeof it.a === "number" ? it.a : 0);
     bubuState(bubuRight ? "ok" : "no",
       bubuRight ? "కంగ్రాచ్యులేషన్స్ బూబు!" : "ఈ సారి కాదు బూబు!",
