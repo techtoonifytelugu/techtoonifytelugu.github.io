@@ -375,6 +375,21 @@
     if (el.bubuPick) { el.bubuPick.textContent = ""; el.bubuPick.classList.remove("on"); }
   }
 
+  function fitStage() {
+    var st = document.getElementById("stage");
+    if (!st) return;
+    st.style.overflow = "hidden";
+    var baseQ = 3.4, baseO = 2.72, k = 1, i, over, need;
+    for (i = 0; i < 9; i++) {
+      el.qtext.style.fontSize = (baseQ * k).toFixed(2) + "cqh";
+      el.opts.forEach(function (x) { x.style.fontSize = (baseO * k).toFixed(2) + "cqh"; });
+      over = st.scrollHeight - st.clientHeight;
+      if (over <= 1) return;
+      need = st.clientHeight / Math.max(1, st.scrollHeight);
+      k = k * Math.max(0.72, Math.min(0.98, need));
+    }
+  }
+
   function showItem(it) {
     el.qtext.textContent = it.q || "";
     var opts = it.o || [];
@@ -385,6 +400,7 @@
     el.ring.classList.add("hide");
     el.tnum.textContent = String(GUESS_SEC);
     el.ringProg.style.strokeDashoffset = 0;
+    fitStage();
   }
 
   function reveal(it) {
