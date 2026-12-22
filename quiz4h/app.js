@@ -577,16 +577,14 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
 /* ===== auto-playing mini games in the bottom band ===== */
 (function () {
   var CSS = '#stage{bottom:46cqh}' +
-    '#explain{top:58.8cqh;max-height:12.6cqh}' +
+    '#explain{top:55cqh;max-height:9.6cqh;font-size:2.0cqh}' +
     '#cta{top:90.2cqh}' +
     '#ctaline{top:90.2cqh}' +
-    '#agwrap{position:absolute;left:4cqw;right:4cqw;top:72cqh;height:17cqh;z-index:3;' +
+    '#agwrap{position:absolute;left:4cqw;right:4cqw;top:66.5cqh;height:22.5cqh;z-index:3;' +
     'border-radius:2cqh;overflow:hidden;background:rgba(6,12,26,.82);' +
     'border:1px solid rgba(255,255,255,.12);box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.5)}' +
     '#agwrap canvas{display:block;width:100%;height:100%}' +
-    '#agtag{position:absolute;left:2.4cqw;top:1.1cqh;font-size:1.5cqh;font-weight:800;' +
-    'letter-spacing:.06em;color:rgba(255,255,255,.62);text-transform:uppercase;' +
-    'pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}';
+    '#agtag{display:none}'
   var st = document.createElement('style');
   st.textContent = CSS;
   document.head.appendChild(st);
@@ -638,8 +636,46 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
     cur = GAMES[idx];
     cur.state = {};
     if (cur.init) cur.init(cur.state, W, H);
-    if (tagEl) tagEl.textContent = cur.name;
+    if (tagEl) tagEl.textContent = '';
+    setTitle(cur.name);
     t0 = performance.now();
+  }
+
+  /* drifting translucent game name drawn on the canvas (never DOM text) */
+  var title = { text: '', x: 0.5, y: 0.5, vx: 0.06, vy: 0.04, turn: 0, a: 0.18 };
+  function setTitle(name) {
+    title.text = name || '';
+    title.x = 0.5; title.y = 0.5; title.turn = 0;
+    var ang = Math.random() * Math.PI * 2, sp = 0.06 + Math.random() * 0.05;
+    title.vx = Math.cos(ang) * sp; title.vy = Math.sin(ang) * sp * 0.7;
+  }
+  function drawTitle(c, w, h, dt) {
+    if (!title.text) return;
+    title.turn -= dt;
+    if (title.turn <= 0) {
+      title.turn = 1.5 + Math.random() * 3;
+      var ang = Math.random() * Math.PI * 2, sp = 0.05 + Math.random() * 0.06;
+      title.vx = Math.cos(ang) * sp; title.vy = Math.sin(ang) * sp * 0.7;
+    }
+    var fs = Math.max(16, Math.round(h * 0.30));
+    c.save();
+    c.font = '900 ' + fs + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    var tw = c.measureText(title.text).width;
+    var halfW = tw / 2 + 8, halfH = fs / 2 + 6;
+    title.x += title.vx * dt; title.y += title.vy * dt;
+    var minX = halfW / w, maxX = 1 - halfW / w, minY = halfH / h, maxY = 1 - halfH / h;
+    if (minX > maxX) { minX = maxX = 0.5; }
+    if (minY > maxY) { minY = maxY = 0.5; }
+    if (title.x < minX) { title.x = minX; title.vx = Math.abs(title.vx); }
+    else if (title.x > maxX) { title.x = maxX; title.vx = -Math.abs(title.vx); }
+    if (title.y < minY) { title.y = minY; title.vy = Math.abs(title.vy); }
+    else if (title.y > maxY) { title.y = maxY; title.vy = -Math.abs(title.vy); }
+    c.globalAlpha = title.a;
+    c.fillStyle = '#ffffff';
+    c.shadowColor = 'rgba(255,215,106,.4)'; c.shadowBlur = fs * 0.3;
+    c.fillText(title.text, title.x * w, title.y * h);
+    c.restore();
   }
 
   function start(cv, tag, sc) {
@@ -672,8 +708,9 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
       cur.step(cur.state, dt, W, H);
       ctx.clearRect(0, 0, W, H);
       cur.draw(ctx, cur.state, W, H);
+      drawTitle(ctx, W, H, dt);
       if (scoreEl) scoreEl.textContent = cur.score ? cur.score(cur.state) : '';
-    } catch (e) { load(pick()); }
+    } catch (e) { document.title='ERR '+e.message; load(pick()); }
     requestAnimationFrame(loop);
   }
 
