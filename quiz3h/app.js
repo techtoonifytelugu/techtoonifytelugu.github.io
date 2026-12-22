@@ -600,7 +600,7 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
 
 /* ===== auto-playing mini games in the bottom band ===== */
 (function () {
-  var CSS = '#stage{bottom:47cqh}' +
+  var CSS = '#stage{bottom:53cqh}' +
     '#bubu{top:47cqh;height:11cqh}' +
     '#bubuGlow{width:10.6cqh;height:10.6cqh}' +
     '#bubuImg{height:9.4cqh;max-width:10cqh}' +
