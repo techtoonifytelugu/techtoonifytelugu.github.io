@@ -59,33 +59,33 @@
   /* ---------- header ---------- */
   header{
     position:absolute;top:0;left:0;right:0;
-    padding:3.2cqh 4cqw 0;
+    padding:2cqh 4cqw 0;
     text-align:center;
     z-index:5;
   }
   #brand{
-    font-size:3.5cqh;font-weight:800;letter-spacing:.02em;
+    font-size:3.1cqh;font-weight:800;letter-spacing:.02em;
     color:var(--gold);
     text-shadow:0 0.35cqh 1.2cqh rgba(0,0,0,.85),0 0 3cqh rgba(255,183,51,.45);
     line-height:1.15;
   }
   #sub{
-    margin-top:.9cqh;
+    margin-top:.55cqh;
     display:inline-flex;align-items:center;gap:1.4cqw;
-    font-size:2.2cqh;font-weight:600;
+    font-size:2.05cqh;font-weight:600;
     color:#dbe7ff;opacity:.92;
     background:rgba(6,12,26,.55);
     border:1px solid rgba(255,255,255,.12);
     border-radius:999px;
-    padding:.55cqh 3cqw;
+    padding:.45cqh 3cqw;
     backdrop-filter:blur(16px);
   }
   #sub b{color:var(--gold);font-weight:800}
 
   /* ---------- question ---------- */
   #stage{
-    position:absolute;left:4cqw;right:4cqw;top:13.5cqh;bottom:24cqh;
-    display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;
+    position:absolute;left:4cqw;right:4cqw;top:9cqh;bottom:49cqh;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:1.1cqh;
     z-index:4;
   }
   #qcard{
@@ -93,13 +93,13 @@
     background:var(--card);
     border:1px solid var(--card-b);
     border-radius:2.6cqh;
-    padding:1.9cqh 3cqw 1.9cqh 4cqw;
+    padding:1.6cqh 3cqw 1.6cqh 4cqw;
     backdrop-filter:blur(10px);
     box-shadow:0 2cqh 5cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03);
   }
   #qtext{
     flex:1;
-    font-size:2.9cqh;font-weight:700;line-height:1.38;
+    font-size:2.7cqh;font-weight:700;line-height:1.34;
     text-wrap:balance;
     min-height:6.2cqh;
     display:flex;align-items:center;
@@ -126,7 +126,7 @@
   /* ---------- options ---------- */
   #opts{
     list-style:none;margin:0;padding:0;
-    display:flex;flex-direction:column;gap:1.25cqh;
+    display:flex;flex-direction:column;gap:1cqh;
   }
   #opts li{
     flex:0 0 auto;
@@ -134,18 +134,18 @@
     background:var(--card);
     border:1px solid var(--card-b);
     border-radius:2.1cqh;
-    padding:1.25cqh 3cqw;
-    font-size:2.5cqh;font-weight:650;line-height:1.3;
+    padding:.95cqh 3cqw;
+    font-size:2.35cqh;font-weight:650;line-height:1.3;
     backdrop-filter:blur(8px);
     box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
     transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
     transform-origin:center;
   }
   #opts li .badge{
-    width:4.9cqh;height:4.9cqh;flex:0 0 auto;
+    width:4.2cqh;height:4.2cqh;flex:0 0 auto;
     border-radius:50%;
     display:grid;place-items:center;
-    font-size:2.5cqh;font-weight:900;color:#0a0f1c;
+    font-size:2.2cqh;font-weight:900;color:#0a0f1c;
     box-shadow:0 .5cqh 1.4cqh rgba(0,0,0,.5);
   }
   #opts li[data-i="0"] .badge{background:var(--opt-a)}
@@ -170,7 +170,8 @@
 
   /* ---------- explanation ---------- */
   #explain{
-    background:rgba(6,12,26,.86);
+    position:absolute;left:4cqw;right:4cqw;top:67.5cqh;
+    background:rgba(6,12,26,.88);
     border:1px solid rgba(255,255,255,.14);
     border-left:.8cqw solid var(--gold);
     border-radius:1.6cqh;
@@ -180,14 +181,48 @@
     backdrop-filter:blur(8px);
     opacity:0;transform:translateY(1.2cqh);
     transition:opacity .35s,transform .35s;
-    max-height:13.5cqh;overflow:hidden;
-    font-size:1.9cqh;line-height:1.38;flex:0 0 auto;
+    max-height:8.2cqh;overflow:hidden;
+    font-size:1.85cqh;line-height:1.34;
   }
   #explain.on{opacity:1;transform:none}
 
+  /* ---------- Bubu panel ---------- */
+  #bubu{
+    position:absolute;left:4cqw;right:4cqw;top:51.5cqh;height:15cqh;
+    display:flex;align-items:center;gap:2.4cqw;
+    background:rgba(8,14,30,.86);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:2.2cqh;
+    padding:1cqh 3cqw;
+    backdrop-filter:blur(10px);
+    box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.5);
+    z-index:4;
+  }
+  #bubuImg{
+    height:12.5cqh;width:auto;object-fit:contain;
+    filter:drop-shadow(0 .7cqh 1.6cqh rgba(0,0,0,.65));
+    transition:transform .3s;
+  }
+  #bubuImg.think{animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  #bubuImg.ok{transform:scale(1.05)}
+  #bubuBox{flex:1;min-width:0}
+  #bubuLine{font-size:2.4cqh;font-weight:800;line-height:1.3;color:#eef4ff}
+  #bubuPick{
+    margin-top:.6cqh;font-size:2.05cqh;font-weight:800;color:var(--gold);
+    opacity:0;transform:translateY(.6cqh);transition:opacity .25s,transform .25s;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #bubuPick.on{opacity:1;transform:none}
+  #opts li.pick{
+    outline:.45cqh solid var(--gold);
+    box-shadow:0 0 3.4cqh rgba(255,215,106,.65);
+    transform:scale(1.015);
+  }
+
   /* ---------- bottom comment space ---------- */
   #commentzone{
-    position:absolute;left:0;right:0;bottom:0;height:21cqh;
+    position:absolute;left:0;right:0;bottom:0;height:22cqh;
     z-index:2;
     background:linear-gradient(180deg,rgba(3,6,14,0) 0%,rgba(3,6,14,.35) 30%,rgba(3,6,14,.75) 100%);
   }
@@ -316,8 +351,17 @@
     <li data-i="3"><span class="badge">డి</span><span class="txt"></span></li>
   </ul>
 
-  <div id="explain"></div>
   </div>
+
+  <div id="bubu">
+    <img id="bubuImg" alt="" src="https://techtoonifytelugu.github.io/mb/bubu4k.png">
+    <div id="bubuBox">
+      <div id="bubuLine">హమ్... ఆలోచిస్తున్నాను</div>
+      <div id="bubuPick"></div>
+    </div>
+  </div>
+
+  <div id="explain"></div>
 
   <div id="cta"><span class="bell">🔔</span><span>సబ్‌స్క్రైబ్ చేయండి<small>కొత్త క్విజ్ మిస్ అవ్వకండి</small></span></div>
   <div id="ctaline">సమాధానాలు కామెంట్స్‌లో పెట్టండి</div>
