@@ -198,10 +198,29 @@
     box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.5);
     z-index:4;
   }
+  #bubuGlow{
+    position:relative;flex:0 0 auto;
+    width:15cqh;height:15cqh;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(56,214,255,.55), transparent 62%),
+      radial-gradient(circle at 70% 74%, rgba(255,95,210,.5), transparent 60%),
+      radial-gradient(circle at 50% 50%, rgba(255,215,106,.35), transparent 68%);
+    box-shadow:0 0 3.2cqh rgba(56,214,255,.35), 0 0 5cqh rgba(255,95,210,.22);
+  }
+  #bubuGlow::after{
+    content:"";position:absolute;inset:-.5cqh;border-radius:50%;
+    background:conic-gradient(from 0deg,#38d6ff,#ff5fd2,#ffc247,#9b8bff,#38d6ff);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .55cqh),#000 calc(100% - .5cqh));
+    mask:radial-gradient(farthest-side,transparent calc(100% - .55cqh),#000 calc(100% - .5cqh));
+    opacity:.85;
+  }
   #bubuImg{
-    height:12.5cqh;width:auto;object-fit:contain;
-    filter:drop-shadow(0 .7cqh 1.6cqh rgba(0,0,0,.65));
+    height:13.2cqh;width:auto;max-width:14cqh;object-fit:contain;
+    filter:drop-shadow(0 .5cqh 1.2cqh rgba(0,0,0,.85)) saturate(1.12) contrast(1.06);
     transition:transform .3s;
+    position:relative;z-index:1;
   }
   #bubuImg.think{animation:breathe 2.2s ease-in-out infinite}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
@@ -354,7 +373,7 @@
   </div>
 
   <div id="bubu">
-    <img id="bubuImg" alt="" src="https://techtoonifytelugu.github.io/mb/bubu4k.png">
+    <div id="bubuGlow"><img id="bubuImg" alt="" src="https://techtoonifytelugu.github.io/myth/bubu4k.png"></div>
     <div id="bubuBox">
       <div id="bubuLine">హమ్... ఆలోచిస్తున్నాను</div>
       <div id="bubuPick"></div>
