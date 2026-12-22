@@ -450,7 +450,7 @@
     await wait(300);
 
     // 4) CTA every 4th
-    if ((i + 1) % 4 === 0) {
+    if ((i + 1) % 3 === 0) {
       el.cta.classList.add("on");
       await playFile(sUrl("cta"), (MAN.shared && MAN.shared.cta) || 8);
       el.cta.classList.remove("on");
@@ -458,7 +458,7 @@
     }
 
     // 5) answers-in-comments line every 5th
-    if ((i + 1) % 5 === 0) {
+    if ((i + 1) % 6 === 0) {
       el.ctaLine.classList.add("on");
       await playFile(sUrl("comments"), (MAN.shared && MAN.shared.comments) || 5);
       el.ctaLine.classList.remove("on");
