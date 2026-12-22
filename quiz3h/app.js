@@ -316,7 +316,7 @@
   }
 
   /* ---------------- Bubu ---------------- */
-  var LETTERS = ["ఎ", "బి", "సి", "డి"];
+  var LETTERS = ["A", "B", "C", "D"];
   var BUBU_FACE = {
     think: "https://techtoonifytelugu.github.io/myth/bubu4k.png",
     ok: "https://techtoonifytelugu.github.io/myth/bubu4k_happy.png",
