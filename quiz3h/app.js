@@ -359,7 +359,7 @@
     var has = (window.__AUD && window.__AUD[key]) || (window.__AUD_PART && window.__AUD_PART[key]);
     if (!has) return Promise.resolve();
     var d = (MAN.clips && MAN.clips[key]) || (MAN.shared && MAN.shared[key]) || 2.2;
-    return playFile("audio/sh/" + key + ".opus", d);
+    return playFile("audio/sh/" + key + ".mp3", d);
   }
 
   /* ---------------- item rendering ---------------- */
@@ -506,7 +506,7 @@
       await wait(250);
       await playFile(sUrl("welcome2b"), 6);
       await wait(3000);
-      if ((MAN.shared && MAN.shared.start) || (window.__AUD_PART && window.__AUD_PART.start)) {
+      if ((MAN.shared && MAN.shared.start) || (window.__AUD_PART && window.__AUD_PART.start) || (window.__AUD && window.__AUD.start)) {
         await playFile(sUrl("start"), 3);
       }
       await wait(700);
