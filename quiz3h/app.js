@@ -615,6 +615,9 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
   var st = document.createElement('style');
   st.textContent = CSS;
   document.head.appendChild(st);
+  var st2 = document.createElement('style');
+  st2.textContent = '#agscore{position:absolute;right:2.4cqw;top:1.1cqh;font-size:1.7cqh;font-weight:900;letter-spacing:.04em;color:#ffd54a;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.85);font-variant-numeric:tabular-nums}';
+  document.head.appendChild(st2);
 
   function ready() {
     var frame = document.getElementById('frame');
@@ -624,21 +627,24 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
     var cv = document.createElement('canvas');
     var tag = document.createElement('div');
     tag.id = 'agtag';
+    var sc = document.createElement('div');
+    sc.id = 'agscore';
     wrap.appendChild(cv);
     wrap.appendChild(tag);
+    wrap.appendChild(sc);
     frame.appendChild(wrap);
-    start(cv, tag);
+    start(cv, tag, sc);
     return true;
   }
 
   var GAMES = [
-    { name: 'Brick Breaker', init: initBrick, step: stepBrick, draw: drawBrick },
-    { name: 'Pong', init: initPong, step: stepPong, draw: drawPong },
-    { name: 'Snake', init: initSnake, step: stepSnake, draw: drawSnake },
-    { name: 'Car Dodge', init: initDodge, step: stepDodge, draw: drawDodge }
+    { name: 'Brick Breaker', init: initBrick, step: stepBrick, draw: drawBrick, score: function (s) { return String(s.score || 0); } },
+    { name: 'Pong', init: initPong, step: stepPong, draw: drawPong, score: function (s) { return s.sl + ' : ' + s.sr; } },
+    { name: 'Snake', init: initSnake, step: stepSnake, draw: drawSnake, score: function (s) { return 'x' + (s.body.length - 2); } },
+    { name: 'Car Dodge', init: initDodge, step: stepDodge, draw: drawDodge, score: function (s) { return Math.floor(s.t) + 's'; } }
   ];
   var SWITCH_MS = 45000;
-  var bag = [], cur = null, curIdx = -1, t0 = 0, last = 0, W = 0, H = 0, ctx = null, tagEl = null, cvEl = null;
+  var bag = [], cur = null, curIdx = -1, t0 = 0, last = 0, W = 0, H = 0, ctx = null, tagEl = null, cvEl = null, scoreEl = null;
 
   function pick() {
     if (!bag.length) {
@@ -657,12 +663,12 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
     cur = GAMES[idx];
     cur.state = {};
     if (cur.init) cur.init(cur.state, W, H);
-    if (tagEl) tagEl.textContent = cur.name + '  •  auto';
+    if (tagEl) tagEl.textContent = cur.name;
     t0 = performance.now();
   }
 
-  function start(cv, tag) {
-    cvEl = cv; tagEl = tag;
+  function start(cv, tag, sc) {
+    cvEl = cv; tagEl = tag; scoreEl = sc;
     ctx = cv.getContext('2d');
     size();
     window.addEventListener('resize', size);
@@ -691,6 +697,7 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
       cur.step(cur.state, dt, W, H);
       ctx.clearRect(0, 0, W, H);
       cur.draw(ctx, cur.state, W, H);
+      if (scoreEl) scoreEl.textContent = cur.score ? cur.score(cur.state) : '';
     } catch (e) { load(pick()); }
     requestAnimationFrame(loop);
   }
@@ -701,7 +708,7 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
     s.padW = Math.max(46, w * 0.17); s.padH = 6; s.padY = h - 9;
     s.padX = w / 2;
     s.ball = { x: w / 2, y: h * 0.62, vx: (Math.random() < 0.5 ? -1 : 1) * w * 0.34, vy: -h * 0.55, r: 4 };
-    s.bricks = [];
+    s.bricks = []; s.score = 0;
     var bw = (w - 16) / s.cols, bh = (h * 0.42) / s.rows;
     for (var r = 0; r < s.rows; r++) for (var c = 0; c < s.cols; c++) {
       s.bricks.push({ x: 8 + c * bw, y: 8 + r * bh, w: bw - 3, h: bh - 3, on: true, hue: 190 + r * 46 });
@@ -723,7 +730,7 @@ window.__AUD["outro"]="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACCeUFpAAAAAIzM/N0
       var k = s.bricks[i];
       if (!k.on) continue;
       if (b.x > k.x && b.x < k.x + k.w && b.y > k.y && b.y < k.y + k.h) {
-        k.on = false; b.vy = -b.vy;
+        k.on = false; s.score++; b.vy = -b.vy;
         if (s.bricks.every(function (z) { return !z.on; })) { initBrick(s, w, h); }
         break;
       }
