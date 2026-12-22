@@ -154,6 +154,12 @@
   #opts li[data-i="2"] .badge{background:var(--opt-c)}
   #opts li[data-i="3"] .badge{background:var(--opt-d)}
   #opts li .txt{flex:1}
+  #opts li .mk{display:none;margin-left:auto;font-size:2.9cqh;font-weight:900;line-height:1;padding-left:1.5cqw}
+  #opts li.correct .mk::before{content:"\2713"}
+  #opts li.wrong .mk::before{content:"\2717"}
+  #opts li.correct .mk,#opts li.wrong .mk{display:block}
+  #opts li.correct .mk{color:#fff;text-shadow:0 0 1.2cqh rgba(0,0,0,.6)}
+  #opts li.wrong .mk{color:#ffd7dc}
   #opts li[data-i="0"] .txt{color:#8fe6ff}
   #opts li[data-i="1"] .txt{color:#ff9ee2}
   #opts li[data-i="2"] .txt{color:#ffd98a}
@@ -363,10 +369,10 @@
     </div>
 
   <ul id="opts">
-    <li data-i="0"><span class="badge">ఎ</span><span class="txt"></span></li>
-    <li data-i="1"><span class="badge">బి</span><span class="txt"></span></li>
-    <li data-i="2"><span class="badge">సి</span><span class="txt"></span></li>
-    <li data-i="3"><span class="badge">డి</span><span class="txt"></span></li>
+    <li data-i="0"><span class="badge">A</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="1"><span class="badge">B</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="2"><span class="badge">C</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="3"><span class="badge">D</span><span class="txt"></span><span class="mk"></span></li>
   </ul>
 
   </div>
