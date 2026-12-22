@@ -84,8 +84,8 @@
 
   /* ---------- question ---------- */
   #stage{
-    position:absolute;left:4cqw;right:4cqw;top:8.5cqh;bottom:51.5cqh;
-    display:flex;flex-direction:column;justify-content:flex-start;gap:.95cqh;
+    position:absolute;left:4cqw;right:4cqw;top:7.9cqh;bottom:51.9cqh;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:.62cqh;
     z-index:4;
   }
   #qcard{
@@ -93,16 +93,16 @@
     background:var(--card);
     border:1px solid var(--card-b);
     border-radius:2.6cqh;
-    padding:1.6cqh 3cqw 1.6cqh 4cqw;
+    padding:1.15cqh 3cqw 1.15cqh 3.6cqw;
     backdrop-filter:blur(10px);
     box-shadow:0 2cqh 5cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03);
   }
   #qtext{
     flex:1;
-    font-size:3.05cqh;font-weight:800;line-height:1.32;color:var(--gold);
+    font-size:3.4cqh;font-weight:800;line-height:1.28;color:var(--gold);
     text-shadow:0 .3cqh 1cqh rgba(0,0,0,.85);
     text-wrap:balance;
-    min-height:6.2cqh;
+    min-height:5.4cqh;
     display:flex;align-items:center;
   }
   /* timer ring */
@@ -127,7 +127,7 @@
   /* ---------- options ---------- */
   #opts{
     list-style:none;margin:0;padding:0;
-    display:flex;flex-direction:column;gap:1cqh;
+    display:flex;flex-direction:column;gap:.66cqh;
   }
   #opts li{
     flex:0 0 auto;
@@ -135,8 +135,8 @@
     background:var(--card);
     border:1px solid var(--card-b);
     border-radius:2.1cqh;
-    padding:1.05cqh 3cqw;
-    font-size:2.65cqh;font-weight:800;font-weight:650;line-height:1.3;
+    padding:.78cqh 2.8cqw;
+    font-size:2.72cqh;font-weight:800;font-weight:650;line-height:1.26;
     backdrop-filter:blur(8px);
     box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
     transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
@@ -165,43 +165,38 @@
   #opts li[data-i="2"] .txt{color:#ffd98a}
   #opts li[data-i="3"] .txt{color:#c4b8ff}
   #opts li .txt{text-shadow:0 .25cqh .8cqh rgba(0,0,0,.9)}
-  #opts li.correct .txt,#opts li.wrong .txt{color:#fff}
+  /* reveal keeps each option's own colour; the correct one gets a green ring + glow */
   #opts li.correct{
-    background:linear-gradient(90deg,rgba(37,211,102,.92),rgba(20,160,80,.86));
-    border-color:rgba(160,255,200,.85);
-    box-shadow:0 0 4cqh rgba(37,211,102,.6);
+    background:linear-gradient(90deg,rgba(37,211,102,.26),rgba(37,211,102,.10)),var(--card);
+    border-color:rgba(90,255,160,.95);
+    box-shadow:0 0 0 .45cqh rgba(37,211,102,.35),0 0 5cqh rgba(37,211,102,.7),0 1.2cqh 3cqh rgba(0,0,0,.45);
     transform:scale(1.02);
   }
-  #opts li.correct .badge{background:#fff;color:#0a7a3d}
-  #opts li.wrong{
-    background:rgba(120,16,28,.62);
-    border-color:rgba(255,90,110,.55);
-    opacity:.85;
-  }
-  #opts li.wrong .badge{background:#ff4d5e;color:#fff}
+  #opts li.correct .badge{box-shadow:0 0 .8cqh 2px rgba(90,255,160,.9)}
+  #opts li.wrong{opacity:.9}
   #opts li.dim{opacity:.45}
 
   /* ---------- explanation ---------- */
   #explain{
-    position:absolute;left:4cqw;right:4cqw;top:66.7cqh;
+    position:absolute;left:4cqw;right:4cqw;top:66.3cqh;
     background:rgba(6,12,26,.88);
     border:1px solid rgba(255,255,255,.14);
     border-left:.8cqw solid var(--gold);
     border-radius:1.6cqh;
-    padding:1.2cqh 3cqw;
-    font-size:1.9cqh;line-height:1.38;font-weight:600;
+    padding:1.0cqh 2.8cqw;
+    font-size:1.9cqh;line-height:1.34;font-weight:600;
     color:#eaf1ff;
     backdrop-filter:blur(8px);
     opacity:0;transform:translateY(1.2cqh);
     transition:opacity .35s,transform .35s;
-    max-height:9.2cqh;overflow:hidden;
-    font-size:2.0cqh;line-height:1.36;
+    max-height:10.4cqh;overflow:hidden;
+    font-size:2.05cqh;line-height:1.34;
   }
   #explain.on{opacity:1;transform:none}
 
   /* ---------- Bubu panel ---------- */
   #bubu{
-    position:absolute;left:4cqw;right:4cqw;top:51.8cqh;height:14.6cqh;
+    position:absolute;left:4cqw;right:4cqw;top:51.9cqh;height:13.4cqh;
     display:flex;align-items:center;gap:2.4cqw;
     background:rgba(8,14,30,.86);
     border:1px solid rgba(255,255,255,.10);
@@ -213,7 +208,7 @@
   }
   #bubuGlow{
     position:relative;flex:0 0 auto;
-    width:14cqh;height:14cqh;
+    width:12.8cqh;height:12.8cqh;
     display:grid;place-items:center;
     border-radius:50%;
     background:
@@ -222,7 +217,7 @@
   }
 
   #bubuImg{
-    height:12.4cqh;width:auto;max-width:13cqh;object-fit:contain;
+    height:11.4cqh;width:auto;max-width:12cqh;object-fit:contain;
     filter:drop-shadow(0 .5cqh 1.2cqh rgba(0,0,0,.85)) saturate(1.12) contrast(1.06);
     transition:transform .3s;
     position:relative;z-index:1;
@@ -231,7 +226,7 @@
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
   #bubuImg.ok{transform:scale(1.05)}
   #bubuBox{flex:1;min-width:0}
-  #bubuLine{font-size:2.55cqh;font-weight:800;line-height:1.3;color:#eef4ff}
+  #bubuLine{font-size:2.62cqh;font-weight:800;line-height:1.3;color:#eef4ff}
   #bubuPick{
     margin-top:.45cqh;font-size:2.15cqh;font-weight:800;color:var(--gold);
     opacity:0;transform:translateY(.6cqh);transition:opacity .25s,transform .25s;
