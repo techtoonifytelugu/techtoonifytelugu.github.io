@@ -19,15 +19,37 @@
     --card-b:rgba(255,255,255,.14);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a1424;background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%)}
   body{
     font-family:"Noto Sans Telugu","Gautami","Nirmala UI","Segoe UI",system-ui,sans-serif;
     color:#fff;
     display:flex;align-items:center;justify-content:center;
   }
-  /* 9:16 stage, letterboxed on wide screens, full-bleed on phones */
+  /* full-window ambient backdrop: mirrors the stage's own photo (blurred) so a wide window reads as one presentation */
+  #backdrop{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:#0a1424;
+    background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%);
+  }
+  .bdlayer{
+    position:absolute;inset:-7%;width:114%;height:114%;
+    object-fit:cover;object-position:center;
+    filter:blur(26px) saturate(1.15) brightness(.72);
+    transform:translateZ(0);
+    opacity:0;transition:opacity .85s ease;
+    will-change:opacity;
+  }
+  .bdlayer.on{opacity:1}
+  #bdveil{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(58% 74% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.26) 58%,rgba(3,7,14,.60) 100%),
+      linear-gradient(180deg,rgba(4,9,18,.34) 0%,rgba(4,9,18,.08) 34%,rgba(3,7,14,.16) 66%,rgba(2,5,10,.52) 100%);
+  }
+
+  /* 9:16 stage, centred; the ambient backdrop fills the rest of the window */
   #frame{
-    position:relative;
+    position:relative;z-index:1;
     height:100vh;
     aspect-ratio:9/16;
     max-width:100vw;
@@ -35,6 +57,7 @@
     container-type:size;
     background:#05070d;
     isolation:isolate;
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 1.6vh 0 rgba(0,0,0,.55),0 0 7vh 0 rgba(0,0,0,.40);
   }
   @media (max-aspect-ratio:9/16){
     #frame{width:100vw;height:auto;aspect-ratio:9/16}
@@ -289,6 +312,11 @@
 </style>
 </head>
 <body>
+<div id="backdrop" aria-hidden="true">
+  <img id="bdA" class="bdlayer" alt="">
+  <img id="bdB" class="bdlayer" alt="">
+  <div id="bdveil"></div>
+</div>
 <div id="frame">
   <img id="bgA" class="bglayer" alt="">
   <img id="bgB" class="bglayer" alt="">
@@ -356,5 +384,41 @@
 <script src="audio.js"></script>
 <script src="manifest.js"></script>
 <script src="app.js"></script>
+<script>
+/* keep the full-window backdrop on the same photo as the stage, with the same crossfade */
+(function () {
+  var pairs = [[document.getElementById("bgA"), document.getElementById("bdA")],
+               [document.getElementById("bgB"), document.getElementById("bdB")]];
+  if (!pairs[0][0] || !pairs[1][0] || !pairs[0][1] || !pairs[1][1]) return;
+
+  function apply(stage, back) {
+    var src = stage.getAttribute("src") || "";
+    var on = stage.classList.contains("on");
+    if (!src) { back.classList.remove("on"); return; }
+    if (back.getAttribute("src") === src) { back.classList.toggle("on", on); return; }
+    var probe = new Image();
+    probe.onload = function () { back.src = src; back.classList.toggle("on", on); };
+    probe.onerror = function () { /* keep the photo already showing */ };
+    probe.src = src;
+  }
+  function sync() { apply(pairs[0][0], pairs[0][1]); apply(pairs[1][0], pairs[1][1]); }
+
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < pairs.length; i++) {
+    mo.observe(pairs[i][0], { attributes: true, attributeFilter: ["src", "class"] });
+  }
+
+  var seed = (window.BANK && window.BANK.bgs && window.BANK.bgs[0]) || "";
+  if (seed) {
+    /* first paint: no fade, so the window is covered the moment the page opens */
+    pairs[0][1].style.transition = "none";
+    pairs[0][1].src = seed;
+    pairs[0][1].classList.add("on");
+    void pairs[0][1].offsetWidth;
+    pairs[0][1].style.transition = "";
+  }
+  sync();
+})();
+</script>
 </body>
 </html>
