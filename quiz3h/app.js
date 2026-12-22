@@ -35,7 +35,8 @@
     explain: $("#explain"), cta: $("#cta"), ctaLine: $("#ctaline"),
     foot: $("#foot"), start: $("#start"), startBtn: $("#startBtn"),
     startTitle: $("#startTitle"), startSub: $("#startSub"), bokeh: $("#bokeh"),
-    report: $("#report")
+    report: $("#report"),
+    bubu: $("#bubu"), bubuImg: $("#bubuImg"), bubuLine: $("#bubuLine"), bubuPick: $("#bubuPick")
   };
 
   /* ---------------- progress ---------------- */
@@ -314,6 +315,49 @@
     });
   }
 
+  /* ---------------- Bubu ---------------- */
+  var LETTERS = ["ఎ", "బి", "సి", "డి"];
+  var BUBU_FACE = {
+    think: "https://techtoonifytelugu.github.io/mb/bubu4k.png",
+    ok: "https://techtoonifytelugu.github.io/mb/bubu4k_happy.png",
+    no: "https://techtoonifytelugu.github.io/mb/bubu4k_sad.png"
+  };
+  var facesPreloaded = false;
+  function preloadFaces() {
+    if (facesPreloaded) return;
+    facesPreloaded = true;
+    Object.keys(BUBU_FACE).forEach(function (k) { var i = new Image(); i.src = BUBU_FACE[k]; });
+  }
+  function bubuState(mode, line, pickText) {
+    if (!el.bubuImg) return;
+    el.bubuImg.src = BUBU_FACE[mode] || BUBU_FACE.think;
+    el.bubuImg.classList.toggle("think", mode === "think");
+    el.bubuImg.classList.toggle("ok", mode === "ok");
+    if (line != null) el.bubuLine.textContent = line;
+    if (pickText != null) {
+      el.bubuPick.textContent = pickText;
+      el.bubuPick.classList.toggle("on", !!pickText);
+    }
+  }
+  function pickOption(it) {
+    var n = (it.o || []).length;
+    if (!n) return 0;
+    if (Math.random() < 0.5) return typeof it.a === "number" ? it.a : 0;
+    var others = [];
+    for (var i = 0; i < n; i++) if (i !== it.a) others.push(i);
+    return others.length ? others[Math.floor(Math.random() * others.length)] : 0;
+  }
+  function markPick(idx) {
+    el.opts.forEach(function (li, i) { li.classList.toggle("pick", i === idx); });
+  }
+  function playBubu(ok) {
+    var key = ok ? "bubu_ok" : "bubu_no";
+    var has = (window.__AUD && window.__AUD[key]) || (window.__AUD_PART && window.__AUD_PART[key]);
+    if (!has) return Promise.resolve();
+    var d = (MAN.clips && MAN.clips[key]) || (MAN.shared && MAN.shared[key]) || 2.2;
+    return playFile("audio/sh/" + key + ".opus", d);
+  }
+
   /* ---------------- item rendering ---------------- */
   function clearMarks() {
     el.opts.forEach(function (li) {
@@ -323,6 +367,8 @@
     el.explain.textContent = "";
     el.cta.classList.remove("on");
     el.ctaLine.classList.remove("on");
+    el.opts.forEach(function (li) { li.classList.remove("pick"); });
+    if (el.bubuPick) { el.bubuPick.textContent = ""; el.bubuPick.classList.remove("on"); }
   }
 
   function showItem(it) {
@@ -360,7 +406,9 @@
     setScene(i);
 
     clearMarks();
+    preloadFaces();
     showItem(it);
+    bubuState("think", "హమ్... ఆలోచిస్తున్నాను", "");
     el.prog.textContent = (i + 1) + " / " + ITEMS.length;
     el.foot.textContent = (i + 1) + " / " + ITEMS.length;
 
@@ -370,11 +418,21 @@
     // 2) guess window starts only now
     await startTimer(GUESS_SEC * SPEED);
 
-    // 3) reveal + answer / reaction / explanation voiced
+    // 3) Bubu picks only now, then the answer is revealed
+    var pick = pickOption(it);
+    markPick(pick);
+    bubuState("think", "నా పిక్ ఇదే...", "బూబు పిక్: " + LETTERS[pick] + ") " + ((it.o || [])[pick] || ""));
+    await wait(700);
+    var bubuRight = pick === (typeof it.a === "number" ? it.a : 0);
+    bubuState(bubuRight ? "ok" : "no",
+      bubuRight ? "కంగ్రాచ్యులేషన్స్ బూబు!" : "ఈ సారి కాదు బూబు!",
+      bubuRight ? "బూబు పిక్: " + LETTERS[pick] + ") " + ((it.o || [])[pick] || "")
+                : "సరైన సమాధానం: " + LETTERS[it.a] + ") " + ((it.o || [])[it.a] || ""));
+    await playBubu(bubuRight);
     reveal(it);
     await playFile(aUrl(it.id), clipDur(it.id + "_a", (it.ex || "") + " " + (it.o || [])[it.a]));
 
-    await wait(900);
+    await wait(300);
 
     // 4) CTA every 4th
     if ((i + 1) % 4 === 0) {
