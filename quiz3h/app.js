@@ -318,15 +318,19 @@
   /* ---------------- Bubu ---------------- */
   var LETTERS = ["ఎ", "బి", "సి", "డి"];
   var BUBU_FACE = {
-    think: "https://techtoonifytelugu.github.io/mb/bubu4k.png",
-    ok: "https://techtoonifytelugu.github.io/mb/bubu4k_happy.png",
-    no: "https://techtoonifytelugu.github.io/mb/bubu4k_sad.png"
+    think: "https://techtoonifytelugu.github.io/myth/bubu4k.png",
+    ok: "https://techtoonifytelugu.github.io/myth/bubu4k_happy.png",
+    no: "https://techtoonifytelugu.github.io/myth/bubu4k_sad.png"
   };
   var facesPreloaded = false;
   function preloadFaces() {
     if (facesPreloaded) return;
     facesPreloaded = true;
-    Object.keys(BUBU_FACE).forEach(function (k) { var i = new Image(); i.src = BUBU_FACE[k]; });
+    var a = new Image(); a.src = BUBU_FACE.think;
+    setTimeout(function () {
+      var b = new Image(); b.src = BUBU_FACE.ok;
+      var c = new Image(); c.src = BUBU_FACE.no;
+    }, 1500);
   }
   function bubuState(mode, line, pickText) {
     if (!el.bubuImg) return;
