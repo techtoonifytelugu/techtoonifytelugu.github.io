@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>క్విజ్ — 6 రౌండ్లు</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Noto+Serif+Telugu:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6c96b'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23231603'%3E%E0%B0%95%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <div id="bg">
+    <div class="bgimg" id="bgA"></div>
+    <div class="bgimg" id="bgB"></div>
+    <div class="shade"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header id="hdr">
+    <div class="pill">
+      <span class="bell" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-5.6V11a7 7 0 0 0-5.2-6.75V3.5a1.8 1.8 0 1 0-3.6 0v.75A7 7 0 0 0 5 11v5.4l-1.6 1.9v1h17.2v-1Z"/></svg>
+      </span>
+      <span class="pill-t">Subscribe చెయ్యండి</span>
+      <span class="pill-s">కొత్త ప్రశ్నలు మిస్ అవ్వకండి</span>
+    </div>
+    <div class="hrow">
+      <div id="roundName"></div>
+      <div id="counter"></div>
+    </div>
+    <div class="pbar"><div id="pfill"></div></div>
+  </header>
+
+  <main id="mid">
+    <section id="qcard"><h1 id="qtext"></h1></section>
+    <div id="ringwrap">
+      <svg viewBox="0 0 140 140">
+        <circle class="track" cx="70" cy="70" r="61"></circle>
+        <circle id="ringfg" cx="70" cy="70" r="61"></circle>
+      </svg>
+      <div id="ringnum">15</div>
+    </div>
+    <div id="exband"><div class="exlabel">వివరణ</div><div id="extext"></div></div>
+    <div id="opts"></div>
+  </main>
+
+  <div id="overlay" class="hide"></div>
+
+  <div id="tap" class="hide">
+    <div class="tapcard">
+      <div class="tapicon">🔊</div>
+      <div class="tapt">సౌండ్ కోసం ఇక్కడ ట్యాప్ చేయండి</div>
+      <button id="tapbtn">ప్రారంభించండి</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="manifest.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
