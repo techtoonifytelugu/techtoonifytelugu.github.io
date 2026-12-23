@@ -27,7 +27,7 @@
     /* keep the stage out of the notch and the home-indicator strip (0 on desktop) */
     padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
   }
-  /* full-window ambient backdrop: mirrors the stage's own photo (blurred) so a wide window reads as one presentation */
+  /* full-window ambient backdrop: mirrors the stage's own photo, softened only slightly so a wide window reads as one presentation */
   #backdrop{
     position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
     background:#0a1424;
@@ -36,7 +36,7 @@
   .bdlayer{
     position:absolute;inset:-7%;width:114%;height:114%;
     object-fit:cover;object-position:center;
-    filter:blur(26px) saturate(1.15) brightness(.72);
+    filter:blur(3px) saturate(1.15) brightness(.72);
     transform:translateZ(0);
     opacity:0;transition:opacity .85s ease;
     will-change:opacity;
@@ -51,7 +51,7 @@
   /* taller than 9:16 (a phone): the stage is centred and the backdrop is the only thing showing
      above and below it, so there it carries the photo as a soft ambilight instead of a flat black band */
   @media (max-aspect-ratio:0.5624){
-    .bdlayer{filter:blur(34px) saturate(1.3) brightness(1.02)}
+    .bdlayer{filter:blur(2.5px) saturate(1.3) brightness(1.02)}
     #bdveil{
       background:
         radial-gradient(64% 80% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.12) 56%,rgba(3,7,14,.62) 100%),
