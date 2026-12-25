@@ -91,8 +91,9 @@
   .bglayer{
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;object-position:center;
-    /* lift the ten local backgrounds: they are dark art, so the grade has to raise them, not dim them */
-    filter:brightness(1.5) saturate(1.25);
+    /* these ten are photo-real daylight frames, already bright: keep them near as shot and let
+       the scrim do the work of holding the question card */
+    filter:brightness(1.02) saturate(1.14);
     opacity:0;transition:opacity .85s ease;
     will-change:opacity;
   }

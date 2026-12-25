@@ -644,7 +644,7 @@
   function boot() {
     buildWelcome();
     buildBokeh();
-    el.brand.textContent = BANK.title || "క్విజ్";
+    el.brand.textContent = BANK.brand || BANK.title || "క్విజ్";
     el.topic.textContent = BANK.topic || "ప్రశ్నలు";
     el.startTitle.textContent = BANK.title || "క్విజ్";
     if (BANK.subtitle) el.startSub.textContent = BANK.subtitle;
