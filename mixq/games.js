@@ -37,7 +37,7 @@
        shrink-wraps to the canvas and the game only paints a narrow panel on the left.
        Percentages of the same stage give identical geometry everywhere. */
     wrap.style.left = '4%';
-    wrap.style.right = '4%';
+    wrap.style.right = 'auto';
     wrap.style.top = '60.4%';
     wrap.style.height = '16.8%';
     wrap.style.width = 'auto';
@@ -60,20 +60,23 @@
   function size() {
     if (!cv) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    var r = wrap.getBoundingClientRect();
     var host = wrap.parentElement;
-    var hr = host ? host.getBoundingClientRect() : r;
-    var w = Math.round(r.width), h = Math.round(r.height);
-    /* if the band has collapsed to its content, take the stage width instead of a sliver */
-    if (!w || w < hr.width * 0.6) w = Math.round(hr.width * 0.92);
-    if (!h || h < 40) h = Math.round(hr.height * 0.168);
-    w = Math.max(160, w); h = Math.max(48, h);
-    if (cv.style.width !== w + 'px') cv.style.width = w + 'px';
-    if (cv.style.height !== h + 'px') cv.style.height = h + 'px';
-    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-    }
+    var hr = host ? host.getBoundingClientRect() : null;
+    var r = wrap.getBoundingClientRect();
+    /* the band box comes from the stage, never from the canvas, so the canvas can
+       never shrink-wrap the band down to half its width on a phone */
+    var w = Math.round((hr && hr.width ? hr.width : r.width) * 0.92);
+    var h = Math.round(r.height);
+    if (!h || h < 40) h = Math.round((hr && hr.height ? hr.height : r.height) * 0.168);
+    if (!w || w < 80) w = Math.round(r.width);
+    w = Math.max(160, w);
+    h = Math.max(48, h);
+    if (wrap.style.width !== w + 'px') wrap.style.width = w + 'px';
+    if (wrap.style.height !== h + 'px') wrap.style.height = h + 'px';
+    if (cv.style.width !== '100%') cv.style.width = '100%';
+    if (cv.style.height !== '100%') cv.style.height = '100%';
+    var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
     if (W !== w || H !== h) { W = w; H = h; return true; }
     return false;
   }
