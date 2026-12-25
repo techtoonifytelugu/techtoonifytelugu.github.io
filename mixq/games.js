@@ -1068,6 +1068,10 @@
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     try {
+      /* the backing store is dpr times the CSS box, so every frame starts by mapping
+         the CSS-pixel coordinate system onto it; without this the scene paints only
+         the top-left corner of the buffer and reads as half the band on a phone */
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cur.step(cur, dt);
       cur.draw(cur, ctx);
     } catch (e) {
