@@ -599,7 +599,7 @@
     idx = loadPos();
     if (idx === 0) {
       await countdown(10);
-      if (hasClip("welcome2a")) { await playFile(sUrl("welcome2a"), 6); await wait(250); }
+      if (hasClip("welcome2a")) { await playFile(sUrl("welcome2a"), 14); await wait(250); }
       if (hasClip("welcome2b")) { await playFile(sUrl("welcome2b"), 6); await wait(3000); }
       if ((MAN.shared && MAN.shared.start) || (window.__AUD_PART && window.__AUD_PART.start) || (window.__AUD && window.__AUD.start)) {
         await playFile(sUrl("start"), 3);
