@@ -17,7 +17,8 @@
   var AUTO = QS.get("auto") === "1";
   var START_AT = parseInt(QS.get("start") || "0", 10) || 0;
   var LIMIT = parseInt(QS.get("n") || "0", 10) || 0;
-  var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 15;
+  var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
+  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 10;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
@@ -533,7 +534,7 @@
     // 1) question + options voiced
     await playFile(qUrl(it.id), clipDur(it.id + "_q", it.q + " " + (it.o || []).join(" ")));
 
-    // 2) the 15 s guess window starts only after the question clip ends
+    // 2) the 20 s guess window starts only after the question clip ends
     await startTimer(GUESS_SEC * SPEED);
     await wait(400);
     reveal(it);
@@ -561,6 +562,9 @@
       el.ctaLine.classList.remove("on");
       await wait(250);
     }
+
+    // 6) 10 s breath before the next question
+    if (!lastItem) { await wait(GAP_SEC * 1000); }
 
     var cyc = (performance.now() - itemStart) / 1000;
     cycles.push(cyc);
