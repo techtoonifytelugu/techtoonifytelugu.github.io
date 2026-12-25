@@ -433,7 +433,19 @@
     begin(i);
   }
 
-  window.__agNext = function () { nextGame(); };
+  /* app.js installs its own __agNext when the DOM is ready, which lands after this file.
+     A guarded property keeps this page's games in place whatever order the two run in. */
+  function myNext() { nextGame(); }
+  try {
+    Object.defineProperty(window, '__agNext', {
+      configurable: true,
+      get: function () { return myNext; },
+      set: function () { /* the old engine's assignment is ignored */ }
+    });
+  } catch (e) {
+    window.__agNext = myNext;
+    document.addEventListener('DOMContentLoaded', function () { window.__agNext = myNext; });
+  }
   window.__agForce = function (name) {
     for (var i = 0; i < GAMES.length; i++) { if (GAMES[i].name === name) { begin(i); return name; } }
     return 'unknown';
