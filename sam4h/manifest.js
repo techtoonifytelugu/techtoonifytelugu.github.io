@@ -1,1 +1,0 @@
-window.MAN={clips:{},shared:{}};
