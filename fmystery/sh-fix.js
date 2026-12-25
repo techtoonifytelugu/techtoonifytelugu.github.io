@@ -31,3 +31,35 @@ delete window.__AUD["start"];
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", go); } else { go(); }
 })();
+
+/* end of the run: the page clears the question but leaves its empty card up and drops the
+   thanks line into the small mini-game slot. At 9:16 that reads as a broken card, so once
+   the run is finished the question card and options are hidden and the thanks card is
+   centred in the stage. */
+(function () {
+  function endState() {
+    if (document.getElementById("endfix")) { return; }
+    var st = document.createElement("style");
+    st.id = "endfix";
+    st.textContent =
+      "#qcard{display:none!important}" +
+      "#opts{display:none!important}" +
+      "#explain{top:35cqh!important;left:7cqw!important;right:7cqw!important;text-align:center;" +
+      "font-size:3.0cqh!important;line-height:1.45;padding:4.4cqh 5cqw!important;max-height:none!important;" +
+      "border-radius:2.2cqh;border-left:1px solid rgba(255,255,255,.16)!important;" +
+      "border-top:.9cqw solid var(--gold)!important}";
+    document.head.appendChild(st);
+  }
+  function arm() {
+    var prog = document.getElementById("prog");
+    if (!prog) { return; }
+    var check = function () {
+      if ((prog.textContent || "").indexOf("\u0c2e\u0c41\u0c17\u0c3f\u0c38\u0c3f\u0c02\u0c26\u0c3f") >= 0) { endState(); }
+    };
+    try {
+      new MutationObserver(check).observe(prog, { childList: true, characterData: true, subtree: true });
+    } catch (e) {}
+    check();
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", arm); } else { arm(); }
+})();
