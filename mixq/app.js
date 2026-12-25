@@ -423,12 +423,12 @@
     }
     var k = 1;
     guard = 0;
-    while (over() > 1 && k > 0.62 && guard++ < 14) {
-      k = Math.max(0.62, k - 0.03);
+    while (over() > 1 && k > 0.55 && guard++ < 18) {
+      k = Math.max(0.55, k - 0.03);
       setText(k);
     }
     guard = 0;
-    while (over() > 1 && emPx > 20 && guard++ < 6) {
+    while (over() > 1 && emPx > 16 && guard++ < 8) {
       emPx -= 1;
       em.style.fontSize = emPx + "px";
     }
