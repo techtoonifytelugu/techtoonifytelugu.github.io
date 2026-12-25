@@ -613,7 +613,7 @@
       await runItem(ITEMS[i], i, i === n - 1);
     }
     savePos(0);
-    if ((MAN.shared && MAN.shared.outro) || (window.__AUD_PART && window.__AUD_PART.outro)) {
+    if ((MAN.shared && MAN.shared.outro) || (window.__AUD_PART && window.__AUD_PART.outro) || (window.__AUD && window.__AUD.outro)) {
       el.qtext.textContent = "";
       el.opts.forEach(function (li) { li.style.display = "none"; });
       el.explain.textContent = BANK.outro || "ధన్యవాదాలు! మళ్లీ కలుద్దాం.";
