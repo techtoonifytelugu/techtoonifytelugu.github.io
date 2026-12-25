@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>మన ఆంధ్రా కుర్రాడు - సామెతల క్విజ్</title>
+<style>
+  :root{
+    --gold:#ffd76a;
+    --gold-2:#ffb733;
+    --ink:#08101e;
+    --opt-a:#38d6ff;
+    --opt-b:#ff5fd2;
+    --opt-c:#ffc247;
+    --opt-d:#9b8bff;
+    --ok:#25d366;
+    --no:#ff4d5e;
+    --card:rgba(6,11,24,.9);
+    --card-b:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#0a1424;background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%)}
+  body{
+    font-family:"Noto Sans Telugu","Gautami","Nirmala UI","Segoe UI",system-ui,sans-serif;
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    /* keep the stage out of the notch and the home-indicator strip (0 on desktop) */
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  }
+  /* full-window ambient backdrop: mirrors the stage's own photo, softened only slightly so a wide window reads as one presentation */
+  #backdrop{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:#0a1424;
+    background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%);
+  }
+  .bdlayer{
+    position:absolute;inset:-7%;width:114%;height:114%;
+    object-fit:cover;object-position:center;
+    filter:blur(3px) saturate(1.15) brightness(.72);
+    transform:translateZ(0);
+    opacity:0;transition:opacity .85s ease;
+    will-change:opacity;
+  }
+  .bdlayer.on{opacity:1}
+  #bdveil{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(58% 74% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.26) 58%,rgba(3,7,14,.60) 100%),
+      linear-gradient(180deg,rgba(4,9,18,.34) 0%,rgba(4,9,18,.08) 34%,rgba(3,7,14,.16) 66%,rgba(2,5,10,.52) 100%);
+  }
+  /* taller than 9:16 (a phone): the stage is centred and the backdrop is the only thing showing
+     above and below it, so there it carries the photo as a soft ambilight instead of a flat black band */
+  @media (max-aspect-ratio:0.5624){
+    .bdlayer{filter:blur(2.5px) saturate(1.3) brightness(1.02)}
+    #bdveil{
+      background:
+        radial-gradient(64% 80% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.12) 56%,rgba(3,7,14,.62) 100%),
+        linear-gradient(180deg,rgba(4,9,18,.52) 0%,rgba(4,9,18,.05) 14%,rgba(3,7,14,.05) 86%,rgba(2,5,10,.58) 100%);
+    }
+    /* a gold hairline and a soft dark halo seat the stage in the backdrop instead of letting it float */
+    #frame{
+      box-shadow:0 0 0 1px rgba(255,215,106,.20),0 0 2.2vh 0 rgba(0,0,0,.55),0 0 9vh 1.2vh rgba(0,0,0,.45);
+    }
+  }
+
+  /* 9:16 stage, centred; the ambient backdrop fills the rest of the window */
+  /* the visible viewport: 100dvh follows the browser UI instead of hiding behind it,
+     100vh is the fallback for engines without dvh */
+  :root{
+    --vph:100vh;
+    --vpw:100vw;
+    /* what is left after the notch / home-indicator insets (both 0 on desktop) */
+    --sah:calc(var(--vph) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    --saw:calc(var(--vpw) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+  }
+  @supports (height:100dvh){
+    :root{--vph:100dvh}
+  }
+  #frame{
+    position:relative;z-index:1;
+    /* 9:16 stage that always fits the visible area: whichever of width/height runs out first wins */
+    width:min(var(--saw), calc(var(--sah) * 0.5625));
+    height:min(var(--sah), calc(var(--saw) * 1.7777778));
+    aspect-ratio:9/16;
+    overflow:hidden;
+    container-type:size;
+    background:#05070d;
+    isolation:isolate;
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 1.6vh 0 rgba(0,0,0,.55),0 0 7vh 0 rgba(0,0,0,.40);
+  }
+  .bglayer{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    /* lift the ten local backgrounds: they are dark art, so the grade has to raise them, not dim them */
+    filter:brightness(1.5) saturate(1.25);
+    opacity:0;transition:opacity .85s ease;
+    will-change:opacity;
+  }
+  .bglayer.on{opacity:1}
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.55),transparent 60%),
+      radial-gradient(90% 50% at 50% 100%,rgba(0,0,0,.45),transparent 65%),
+      linear-gradient(180deg,rgba(4,8,18,.58) 0%,rgba(4,8,18,.44) 18%,rgba(4,8,18,.42) 55%,rgba(4,8,18,.42) 72%,rgba(2,4,10,.60) 100%);
+  }
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 18cqw 6cqw rgba(0,0,0,.55)}
+
+  /* ---------- header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;
+    padding:1.7cqh 4cqw 0;
+    text-align:center;
+    z-index:5;
+  }
+  /* the header keeps its own band: a short hairline under the counter, then clear air
+     before the question card, so the chip never sits on the card's edge */
+  header::after{
+    content:"";display:block;height:1px;
+    margin:1.05cqh auto 0;width:24cqw;
+    background:linear-gradient(90deg,transparent,rgba(255,215,106,.40),transparent);
+  }
+  #brand{
+    font-size:2.35cqh;font-weight:800;letter-spacing:0;white-space:nowrap;
+    color:var(--gold);
+    text-shadow:0 0.35cqh 1.2cqh rgba(0,0,0,.85),0 0 3cqh rgba(255,183,51,.45);
+    line-height:1.12;
+  }
+  #sub{
+    margin-top:.5cqh;
+    display:inline-flex;align-items:center;gap:1.3cqw;
+    font-size:1.9cqh;font-weight:600;
+    color:#dbe7ff;opacity:.92;
+    background:rgba(6,12,26,.58);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    padding:.42cqh 2.9cqw;
+    backdrop-filter:blur(16px);
+  }
+  #sub b{color:var(--gold);font-weight:800}
+
+  /* ---------- question ---------- */
+  #stage{
+    position:absolute;left:4cqw;right:4cqw;top:10.7cqh;bottom:41cqh;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:1.7cqh;
+    z-index:4;
+  }
+  #qcard{
+    display:flex;align-items:center;gap:2.5cqw;
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:2.6cqh;
+    padding:1.4cqh 3cqw 1.4cqh 3.6cqw;
+    backdrop-filter:blur(10px);
+    box-shadow:0 2cqh 5cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  #qtext{
+    flex:1;
+    font-size:3.85cqh;font-weight:800;line-height:1.26;color:var(--gold);
+    text-shadow:0 .3cqh 1cqh rgba(0,0,0,.85);
+    text-wrap:balance;
+    min-height:6.0cqh;
+    display:flex;align-items:center;
+  }
+  /* timer ring */
+  #ring{position:relative;width:10cqh;height:10cqh;flex:0 0 auto}
+  #ring svg{transform:rotate(-90deg);display:block}
+  #ring .track{stroke:rgba(255,255,255,.14);fill:none;stroke-width:9}
+  #ring .prog{
+    stroke:url(#ringGrad);fill:none;stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:264;stroke-dashoffset:0;
+    filter:drop-shadow(0 0 .9cqh rgba(255,183,51,.75));
+    transition:stroke-dashoffset .25s linear;
+  }
+  #tnum{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:3.5cqh;font-weight:800;color:#fff;
+    text-shadow:0 0 1.6cqh rgba(255,183,51,.9);
+    font-variant-numeric:tabular-nums;
+  }
+  #ring.hide{opacity:0;transform:scale(.82)}
+  #ring{transition:opacity .3s,transform .3s}
+
+  /* ---------- options ---------- */
+  #opts{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:1cqh;
+  }
+  #opts li{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:2.6cqw;
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:2.1cqh;
+    padding:1.15cqh 2.8cqw;
+    font-size:3.0cqh;font-weight:800;font-weight:650;line-height:1.26;
+    backdrop-filter:blur(8px);
+    box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
+    transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
+    transform-origin:center;
+  }
+  #opts li .badge{
+    width:4.8cqh;height:4.8cqh;flex:0 0 auto;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-size:2.4cqh;font-weight:900;color:#0a0f1c;
+    box-shadow:0 .5cqh 1.4cqh rgba(0,0,0,.5);
+  }
+  #opts li[data-i="0"] .badge{background:var(--opt-a)}
+  #opts li[data-i="1"] .badge{background:var(--opt-b)}
+  #opts li[data-i="2"] .badge{background:var(--opt-c)}
+  #opts li[data-i="3"] .badge{background:var(--opt-d)}
+  #opts li .txt{flex:1}
+  #opts li .mk{display:none;margin-left:auto;font-size:2.9cqh;font-weight:900;line-height:1;padding-left:1.5cqw}
+  #opts li.correct .mk::before{content:"\2713"}
+  #opts li.wrong .mk::before{content:"\2717"}
+  #opts li.correct .mk,#opts li.wrong .mk{display:block}
+  #opts li.correct .mk{color:#fff;text-shadow:0 0 1.2cqh rgba(0,0,0,.6)}
+  #opts li.wrong .mk{color:#ffd7dc}
+  #opts li[data-i="0"] .txt{color:#8fe6ff}
+  #opts li[data-i="1"] .txt{color:#ff9ee2}
+  #opts li[data-i="2"] .txt{color:#ffd98a}
+  #opts li[data-i="3"] .txt{color:#c4b8ff}
+  #opts li .txt{text-shadow:0 .25cqh .8cqh rgba(0,0,0,.9)}
+  /* reveal keeps each option's own colour; the correct one gets a green ring + glow */
+  #opts li.correct{
+    background:linear-gradient(90deg,rgba(37,211,102,.26),rgba(37,211,102,.10)),var(--card);
+    border-color:rgba(90,255,160,.95);
+    box-shadow:0 0 0 .45cqh rgba(37,211,102,.35),0 0 5cqh rgba(37,211,102,.7),0 1.2cqh 3cqh rgba(0,0,0,.45);
+    transform:scale(1.02);
+  }
+  #opts li.correct .badge{box-shadow:0 0 .8cqh 2px rgba(90,255,160,.9)}
+  #opts li.wrong{opacity:.9}
+  #opts li.dim{opacity:.45}
+
+  /* ---------- explanation ---------- */
+  #explain{
+    position:absolute;left:4cqw;right:4cqw;top:60.4cqh;
+    background:rgba(6,12,26,.88);
+    border:1px solid rgba(255,255,255,.14);
+    border-left:.8cqw solid var(--gold);
+    border-radius:1.6cqh;
+    padding:1.0cqh 2.8cqw;
+    font-size:1.9cqh;line-height:1.34;font-weight:600;
+    color:#eaf1ff;
+    backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(1.2cqh);
+    transition:opacity .35s,transform .35s;
+    max-height:16.8cqh;overflow:hidden;
+    font-size:2.0cqh;line-height:1.34;
+  }
+  /* the explanation and the welcome card share the mini-game's slot: while either is up
+     the game fades back, so nothing is ever drawn over anything else */
+  #frame.gamehide #agwrap{opacity:0}
+  #explain.on{opacity:1;transform:none}
+
+
+  /* ---------- bottom comment space ---------- */
+  #commentzone{
+    position:absolute;left:0;right:0;bottom:0;height:22cqh;
+    z-index:2;
+    background:linear-gradient(180deg,rgba(3,6,14,0) 0%,rgba(3,6,14,.35) 30%,rgba(3,6,14,.75) 100%);
+  }
+  #bokeh{position:absolute;inset:0;overflow:hidden;opacity:.85}
+  #bokeh i{
+    position:absolute;border-radius:50%;
+    filter:blur(16px);
+    animation:float linear infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes float{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.25}
+    50%{opacity:.7}
+    100%{transform:translate3d(2cqw,-16cqh,0) scale(1.25);opacity:0}
+  }
+  #strip{
+    position:absolute;left:0;right:0;bottom:0;height:9.5cqh;width:100%;
+    display:block;opacity:.85;
+    filter:blur(.35cqh) saturate(1.05);
+    pointer-events:none;
+  }
+  #commenttag{
+    position:absolute;left:50%;bottom:10.5cqh;transform:translateX(-50%);
+    font-size:1.85cqh;font-weight:700;letter-spacing:.02em;
+    color:rgba(219,231,255,.5);
+    white-space:nowrap;
+  }
+
+  /* ---------- CTA / comments line ---------- */
+  #cta{
+    position:absolute;left:50%;top:90.2cqh;transform:translate(-50%,1.5cqh) scale(.94);
+    display:flex;align-items:center;gap:2cqw;
+    padding:1.5cqh 4cqw;
+    border-radius:999px;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);
+    color:#25160a;font-weight:900;font-size:2.5cqh;
+    box-shadow:0 1.4cqh 4cqh rgba(240,169,29,.55),inset 0 .4cqh 0 rgba(255,255,255,.55);
+    opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #cta.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  #cta .bell{font-size:2.8cqh;line-height:1}
+  #cta small{display:block;font-size:1.55cqh;font-weight:700;opacity:.8;letter-spacing:.01em}
+
+  #ctaline{
+    position:absolute;left:50%;top:90.2cqh;transform:translate(-50%,1.5cqh);
+    padding:1.2cqh 3.4cqw;border-radius:1.4cqh;
+    background:rgba(6,12,26,.86);
+    border:1px solid rgba(255,215,106,.55);
+    color:var(--gold);font-weight:800;font-size:2.2cqh;
+    opacity:0;transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #ctaline.on{opacity:1;transform:translate(-50%,0)}
+
+  footer{
+    position:absolute;right:3.5cqw;bottom:.9cqh;
+    font-size:1.6cqh;color:rgba(255,255,255,.35);font-weight:600;
+    z-index:5;font-variant-numeric:tabular-nums;
+  }
+
+  /* celebration burst */
+  #burst{position:absolute;inset:0;pointer-events:none;z-index:7}
+
+  /* start overlay */
+  #start{
+    position:absolute;inset:0;z-index:20;
+    display:grid;place-items:center;
+    background:radial-gradient(60% 40% at 50% 42%,rgba(10,20,40,.72),rgba(2,4,10,.94));
+    backdrop-filter:blur(2px);
+    transition:opacity .5s;
+  }
+  #start.gone{opacity:0;pointer-events:none}
+  #start .box{text-align:center;padding:0 8cqw}
+  #chbrand{font-size:2.2cqh;letter-spacing:.06em;color:var(--gold);font-weight:700;margin:0 0 1.4cqh;opacity:.95}
+  #start h1{
+    margin:0 0 2cqh;font-size:4.6cqh;font-weight:900;color:var(--gold);
+    text-shadow:0 0 4cqh rgba(255,183,51,.5);
+  }
+  #start p{margin:0 0 4cqh;font-size:2.4cqh;color:#c8d6f0;line-height:1.5}
+  #start button{
+    font:inherit;font-size:2.9cqh;font-weight:900;
+    padding:2.2cqh 8cqw;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);color:#25160a;
+    box-shadow:0 1.6cqh 4cqh rgba(240,169,29,.5);
+  }
+  #start button:active{transform:scale(.97)}
+  #report{position:absolute;left:0;right:0;bottom:0;font:12px/1.3 monospace;color:#0f0;white-space:pre-wrap;z-index:99;background:rgba(0,0,0,.6)}
+
+/* ---- cinematic background layer (tq9 v1) ---- */
+.bglayer{transform-origin:50% 50%;will-change:transform,opacity}
+.bglayer.on{animation:kbA 34s linear infinite alternate both}
+.bglayer.on.kbb{animation:kbB 41s linear infinite alternate both}
+@keyframes kbA{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.4%,-1%,0)}}
+@keyframes kbB{from{transform:scale(1.14) translate3d(1.4%,1%,0)}to{transform:scale(1.03) translate3d(0,0,0)}}
+#cineFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#cineFx>div{position:absolute;inset:0}
+#cineFx .haze{top:-20%;bottom:-20%;left:-60%;width:220%;inset:auto;background:linear-gradient(105deg,transparent 40%,rgba(255,244,214,.13) 47%,rgba(255,236,190,.05) 52%,transparent 60%);mix-blend-mode:screen;animation:haze 27s linear infinite}
+@keyframes haze{from{transform:translate3d(-22%,0,0)}to{transform:translate3d(22%,0,0)}}
+#cineFx .bokeh{inset:-10%;background-image:radial-gradient(circle at 18% 24%,rgba(255,232,180,.20) 0 1.6px,transparent 2.4px),radial-gradient(circle at 72% 38%,rgba(200,225,255,.16) 0 2px,transparent 3px),radial-gradient(circle at 44% 76%,rgba(255,210,160,.14) 0 1.8px,transparent 2.6px);background-size:210px 190px,290px 260px,340px 300px;opacity:.5;animation:bok 96s linear infinite}
+@keyframes bok{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,-4%,0) scale(1.06)}}
+#cineFx .grade{background:linear-gradient(165deg,rgba(255,186,120,.10),rgba(24,44,92,.14) 60%,rgba(255,170,110,.08));mix-blend-mode:soft-light}
+/* ---- tq9b: extra moving light on top of the tq9 cinematic layer ---- */
+#cineFx .aurora{
+  inset:-25%;
+  background:
+    radial-gradient(46% 30% at 20% 28%,rgba(0,229,255,.20),transparent 70%),
+    radial-gradient(40% 28% at 78% 62%,rgba(255,64,180,.17),transparent 70%),
+    radial-gradient(50% 34% at 55% 10%,rgba(140,80,255,.15),transparent 72%);
+  filter:blur(26px) saturate(1.2);
+  mix-blend-mode:screen;
+  animation:aur 46s ease-in-out infinite alternate;
+}
+@keyframes aur{
+  0%{transform:translate3d(-6%,2%,0) scale(1.05) rotate(-2deg)}
+  50%{transform:translate3d(4%,-3%,0) scale(1.12) rotate(2deg)}
+  100%{transform:translate3d(7%,3%,0) scale(1.06) rotate(-1deg)}
+}
+#cineFx .rays2{
+  inset:-30%;
+  background:repeating-linear-gradient(118deg,transparent 0 26px,rgba(198,238,255,.055) 26px 30px,transparent 30px 58px);
+  mix-blend-mode:screen;
+  animation:rays2 38s linear infinite;
+}
+@keyframes rays2{from{transform:translate3d(-8%,0,0)}to{transform:translate3d(8%,0,0)}}
+@media (prefers-reduced-motion:reduce){#cineFx .aurora,#cineFx .rays2{animation:none}}
+
+@media (prefers-reduced-motion:reduce){.bglayer.on,#cineFx .haze,#cineFx .bokeh{animation:none}}
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true">
+  <img id="bdA" class="bdlayer" alt="">
+  <img id="bdB" class="bdlayer" alt="">
+  <div id="bdveil"></div>
+</div>
+<div id="frame">
+  <img id="bgA" class="bglayer" alt="">
+  <img id="bgB" class="bglayer" alt="">
+  <div class="scrim"></div>
+  <div class="vignette"></div><div id="cineFx"><div class="grade"></div><div class="haze"></div><div class="bokeh"></div><div class="aurora"></div><div class="rays2"></div></div>
+  <canvas id="burst"></canvas>
+
+  <header>
+    <div id="brand">మన ఆంధ్రా కుర్రాడు</div>
+    <div id="sub"><span id="topic">ప్రశ్నలు</span> • <b id="prog">1 / 1</b></div>
+  </header>
+
+  <div id="stage">
+    <div id="qcard">
+      <div id="qtext"></div>
+      <div id="ring" class="hide">
+        <svg width="100%" height="100%" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/>
+              <stop offset="100%" stop-color="#f0a91d"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="50" cy="50" r="42"/>
+          <circle class="prog" id="ringProg" cx="50" cy="50" r="42"/>
+        </svg>
+        <span id="tnum">15</span>
+      </div>
+    </div>
+
+  <ul id="opts">
+    <li data-i="0"><span class="badge">A</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="1"><span class="badge">B</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="2"><span class="badge">C</span><span class="txt"></span><span class="mk"></span></li>
+    <li data-i="3"><span class="badge">D</span><span class="txt"></span><span class="mk"></span></li>
+  </ul>
+
+  </div>
+
+
+  <div id="explain"></div>
+
+  <div id="cta"><span class="bell">🔔</span><span>Subscribe చెయ్యండి<small>కొత్త క్విజ్ మిస్ అవ్వకండి</small></span></div>
+  <div id="ctaline">సమాధానాలు కామెంట్స్‌లో పెట్టండి</div>
+
+  <div id="commentzone">
+    <canvas id="strip" width="216" height="120"></canvas>
+    <div id="bokeh"></div>
+    <div id="commenttag">లైవ్ కామెంట్స్ ఇక్కడ</div>
+  </div>
+
+  <footer id="foot">1 / 1</footer>
+
+  <div id="start">
+    <div class="box">
+      <div id="chbrand">మన ఆంధ్రా కుర్రాడు</div>
+      <h1 id="startTitle">సామెతల క్విజ్</h1>
+      <p id="startSub">ప్రతి ప్రశ్నకు 15 సెకన్లు. సరైన సమాధానాన్ని కామెంట్‌లో పెట్టండి.</p>
+      <button id="startBtn">ప్రారంభించండి</button>
+    </div>
+  </div>
+  <div id="report"></div>
+</div>
+
+<script src="bank.js"></script>
+<script src="audio.js"></script>
+<script src="manifest.js"></script>
+<script src="app.js"></script>
+<script>
+/* keep the full-window backdrop on the same photo as the stage, with the same crossfade */
+(function () {
+  var pairs = [[document.getElementById("bgA"), document.getElementById("bdA")],
+               [document.getElementById("bgB"), document.getElementById("bdB")]];
+  if (!pairs[0][0] || !pairs[1][0] || !pairs[0][1] || !pairs[1][1]) return;
+
+  function apply(stage, back) {
+    var src = stage.getAttribute("src") || "";
+    var on = stage.classList.contains("on");
+    if (!src) { back.classList.remove("on"); return; }
+    if (back.getAttribute("src") === src) { back.classList.toggle("on", on); return; }
+    var probe = new Image();
+    probe.onload = function () { back.src = src; back.classList.toggle("on", on); };
+    probe.onerror = function () { /* keep the photo already showing */ };
+    probe.src = src;
+  }
+  function sync() { apply(pairs[0][0], pairs[0][1]); apply(pairs[1][0], pairs[1][1]); }
+
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < pairs.length; i++) {
+    mo.observe(pairs[i][0], { attributes: true, attributeFilter: ["src", "class"] });
+  }
+
+  var seed = (window.BANK && window.BANK.bgs && window.BANK.bgs[0]) || "";
+  if (seed) {
+    /* first paint: no fade, so the window is covered the moment the page opens */
+    pairs[0][1].style.transition = "none";
+    pairs[0][1].src = seed;
+    pairs[0][1].classList.add("on");
+    void pairs[0][1].offsetWidth;
+    pairs[0][1].style.transition = "";
+  }
+  sync();
+})();
+</script>
+<script>
+/* the explanation card and the welcome card live in the mini-game's slot: while either is
+   up the game fades back, so the page never draws one panel over another */
+(function () {
+  var frame = document.getElementById("frame");
+  if (!frame) return;
+  function isOn(el) { return !!(el && el.classList && el.classList.contains("on")); }
+  function sync() {
+    var ex = document.getElementById("explain");
+    var wc = document.getElementById("wcard");
+    frame.classList.toggle("gamehide", isOn(ex) || isOn(wc));
+  }
+  var mo = new MutationObserver(sync);
+  mo.observe(frame, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  sync();
+})();
+</script>
+</body>
+</html>
