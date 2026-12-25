@@ -391,26 +391,46 @@
     if (!st) return;
     st.style.overflow = "hidden";
     var em = el.qemoji;
-    var emOn = !!(em && em.style.display !== "none" && em.textContent);
-    if (emOn) {
-      /* about a fifth of the card, readable on a phone, capped so the text still fits */
-      var f = Math.max(24, Math.round(Math.min(st.clientHeight * 0.18, 88)));
-      em.style.fontSize = f + "px";
+    var emOn = !!(em && em.textContent);
+    if (em) { em.style.display = emOn ? "block" : "none"; }
+    if (document.body) { document.body.classList.toggle("emojiq", emOn); }
+    var baseQ = 3.85, baseO = 3.0;
+    function setText(k) {
+      el.qtext.style.fontSize = (baseQ * k).toFixed(2) + "cqh";
+      el.opts.forEach(function (x) { x.style.fontSize = (baseO * k).toFixed(2) + "cqh"; });
     }
-    var baseQ = 3.85, baseO = 3.0, k = 1, i, over, need, pass;
-    for (pass = 0; pass < 3; pass++) {
-      for (i = 0; i < 9; i++) {
-        el.qtext.style.fontSize = (baseQ * k).toFixed(2) + "cqh";
-        el.opts.forEach(function (x) { x.style.fontSize = (baseO * k).toFixed(2) + "cqh"; });
-        over = st.scrollHeight - st.clientHeight;
-        if (over <= 1) return;
-        need = st.clientHeight / Math.max(1, st.scrollHeight);
-        k = k * Math.max(0.72, Math.min(0.98, need));
+    function over() { return st.scrollHeight - st.clientHeight; }
+    var i, guard;
+    if (!emOn) {
+      /* plain items: shrink the text until the stage fits, as before */
+      var k0 = 1;
+      for (i = 0; i < 12; i++) {
+        setText(k0);
+        if (over() <= 1) return;
+        k0 = k0 * Math.max(0.72, Math.min(0.98, st.clientHeight / Math.max(1, st.scrollHeight)));
       }
-      if (!emOn) return;
-      var cur = parseFloat(em.style.fontSize) || 40;
-      if (cur <= 24) return;
-      em.style.fontSize = Math.max(24, Math.round(cur * 0.78)) + "px";
+      return;
+    }
+    /* emoji items: the emoji takes about a fifth of the question area, then it and
+       the text share the squeeze so nothing is pushed out of the card */
+    var emPx = Math.round(Math.max(28, Math.min(st.clientHeight * 0.20, 72)));
+    em.style.fontSize = emPx + "px";
+    setText(1);
+    guard = 0;
+    while (over() > 1 && emPx > 26 && guard++ < 8) {
+      emPx = Math.max(26, emPx - Math.max(2, Math.round(emPx * 0.12)));
+      em.style.fontSize = emPx + "px";
+    }
+    var k = 1;
+    guard = 0;
+    while (over() > 1 && k > 0.62 && guard++ < 14) {
+      k = Math.max(0.62, k - 0.03);
+      setText(k);
+    }
+    guard = 0;
+    while (over() > 1 && emPx > 20 && guard++ < 6) {
+      emPx -= 1;
+      em.style.fontSize = emPx + "px";
     }
   }
 
