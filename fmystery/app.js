@@ -17,7 +17,7 @@
   var AUTO = QS.get("auto") === "1";
   var START_AT = parseInt(QS.get("start") || "0", 10) || 0;
   var LIMIT = parseInt(QS.get("n") || "0", 10) || 0;
-  var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 10;
+  var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 15;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
