@@ -399,7 +399,48 @@
     el.opts.forEach(function (li) { li.classList.remove("pick"); });
   }
 
+  /* a long question is allowed three lines; past that the question text steps down so the
+     card cannot push the options into the explanation band */
+  function capQuestion() {
+    var fr = document.getElementById("frame");
+    var fh = (fr && fr.clientHeight) || 640;
+    var q = el.qtext;
+    if (!q) return;
+    for (var g = 0; g < 16; g++) {
+      var cs = getComputedStyle(q);
+      var fs = parseFloat(cs.fontSize) || 20;
+      var lh = parseFloat(cs.lineHeight) || fs * 1.28;
+      var lines = Math.round(q.getBoundingClientRect().height / lh);
+      if (lines <= 3) return;
+      var cqh = fs / fh * 100;
+      if (cqh <= 2.6) return;
+      q.style.fontSize = Math.max(2.6, cqh - 0.15).toFixed(2) + "cqh";
+    }
+  }
+
+  /* the explanation sits directly under the options whatever height the card took */
+  function placeExplain() {
+    var ex = el.explain, fr = document.getElementById("frame");
+    if (!ex || !fr) return;
+    var fh = fr.clientHeight || 640, ftop = fr.getBoundingClientRect().top;
+    var bottom = 0;
+    el.opts.forEach(function (li) {
+      if (li.style.display === "none") return;
+      var r = li.getBoundingClientRect();
+      if (r.height > 0 && r.bottom - ftop > bottom) bottom = r.bottom - ftop;
+    });
+    var top = Math.max(0.476 * fh, bottom + 0.012 * fh);
+    if (top > 0.74 * fh) top = 0.74 * fh;
+    ex.style.top = (top / fh * 100).toFixed(2) + "cqh";
+  }
+
   function fitStage() {
+    fitStageInner();
+    capQuestion();
+    placeExplain();
+  }
+
+  function fitStageInner() {
     var st = document.getElementById("stage");
     if (!st) return;
     st.style.overflow = "hidden";
@@ -469,6 +510,7 @@
   function reveal(it) {
     var ans = typeof it.a === "number" ? it.a : -1;
     el.ring.classList.add("hide");
+    placeExplain();
     el.opts.forEach(function (li, i) {
       if (i === ans) li.classList.add("correct");
       else li.classList.add("wrong");
