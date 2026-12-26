@@ -57,7 +57,7 @@
          The band is only ~74 px tall on a phone, so the sprites as authored read as a
          few pixels of dust. Every shape keeps its position and its motion; only its
          size, stroke weight and glow are raised so the scene reads at 405 px wide. */
-      var BOOST = 1.85, LW = 1.4, GLOW = 1.7;
+      var BOOST = 2.2, LW = 1.5, GLOW = 1.9;
       function wrapMethod(name, adj) {
         var orig = ctx[name];
         if (typeof orig !== 'function') return;
@@ -1113,6 +1113,16 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cur.step(cur, dt);
       cur.draw(cur, ctx);
+      /* a lit stage floor: every game shares one warm glow along the bottom of the band,
+         so the scene reads bright-on-dark at phone size whatever the game is doing */
+      var fg = ctx.createLinearGradient(0, H * 0.58, 0, H);
+      fg.addColorStop(0, 'rgba(255,183,51,0)');
+      fg.addColorStop(0.55, 'rgba(255,183,51,0.14)');
+      fg.addColorStop(1, 'rgba(255,214,120,0.34)');
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, H * 0.58, W, H * 0.42);
+      ctx.globalCompositeOperation = 'source-over';
     } catch (e) {
       cur = null;
     }
