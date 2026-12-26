@@ -43,15 +43,40 @@
 
   /* ---------------- progress ---------------- */
   var KEY = "qz3h:" + (BANK.id || "bank") + ":pos";
-  function loadPos() {
-    if (QS.get("fresh") === "1") { try { localStorage.removeItem(KEY); } catch (e) {} return 0; }
-    var v = 0;
-    try { v = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { v = 0; }
-    if (START_AT > 0) v = START_AT;
-    if (v >= ITEMS.length) v = 0;
-    return v;
+  var KEY_T = KEY + ":t";
+  var RESUME_MS = 45 * 60 * 1000;
+  /* the saved position carries a timestamp and is honoured only inside a session:
+     a normal open starts at item 1, a reload while the page is live picks up where it
+     was, and ?fresh=1 always starts at item 1. */
+  function clearPos() {
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) {}
+    try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY_T); } catch (e) {}
   }
-  function savePos(i) { try { localStorage.setItem(KEY, String(i)); } catch (e) {} }
+  function readPos() {
+    var best = null, stores = [];
+    try { stores.push(window.localStorage); } catch (e) {}
+    try { stores.push(window.sessionStorage); } catch (e) {}
+    for (var i = 0; i < stores.length; i++) {
+      try {
+        var v = parseInt(stores[i].getItem(KEY) || "0", 10) || 0;
+        var t = parseInt(stores[i].getItem(KEY_T) || "0", 10) || 0;
+        if (v && t && (!best || t > best.t)) { best = { v: v, t: t }; }
+      } catch (e) {}
+    }
+    return best;
+  }
+  function loadPos() {
+    if (QS.get("fresh") === "1") { clearPos(); return START_AT > 0 ? START_AT : 0; }
+    if (START_AT > 0) { return START_AT; }
+    var p = readPos();
+    if (!p || (Date.now() - p.t) > RESUME_MS || p.v >= ITEMS.length) { return 0; }
+    return p.v;
+  }
+  function savePos(i) {
+    var now = String(Date.now());
+    try { localStorage.setItem(KEY, String(i)); localStorage.setItem(KEY_T, now); } catch (e) {}
+    try { sessionStorage.setItem(KEY, String(i)); sessionStorage.setItem(KEY_T, now); } catch (e) {}
+  }
 
   /* ---------------- photographic backgrounds (one change per item) ---------------- */
   var BGS = BANK.bgs || [];
