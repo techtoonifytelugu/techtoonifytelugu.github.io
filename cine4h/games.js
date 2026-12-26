@@ -57,7 +57,7 @@
          The band is only ~74 px tall on a phone, so the sprites as authored read as a
          few pixels of dust. Every shape keeps its position and its motion; only its
          size, stroke weight and glow are raised so the scene reads at 405 px wide. */
-      var BOOST = 1.95, LW = 1.45, GLOW = 1.8;
+      var BOOST = 1.85, LW = 1.4, GLOW = 1.7;
       function wrapMethod(name, adj) {
         var orig = ctx[name];
         if (typeof orig !== 'function') return;
@@ -123,7 +123,7 @@
   /* ---------- shared bits ---------- */
   function glow(c, col, blur) {
     c.shadowColor = col;
-    c.shadowBlur = (blur == null ? 12 : blur) * 1.8;
+    c.shadowBlur = (blur == null ? 12 : blur) * 1.7;
   }
   function noGlow(c) { c.shadowBlur = 0; c.shadowColor = 'transparent'; }
 
@@ -231,9 +231,9 @@
     },
     draw: function (s, c) {
       var sky = c.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#122135');
-      sky.addColorStop(0.55, '#1a3250');
-      sky.addColorStop(1, '#234668');
+      sky.addColorStop(0, '#0d1a2c');
+      sky.addColorStop(0.55, '#152b45');
+      sky.addColorStop(1, '#1d3c5a');
       c.fillStyle = sky; c.fillRect(0, 0, W, H);
       for (var i = 0; i < s.stars.length; i++) {
         var st = s.stars[i];
@@ -347,9 +347,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#142238');
-      g.addColorStop(0.42, '#1b3a55');
-      g.addColorStop(1, '#24496b');
+      g.addColorStop(0, '#101d2f');
+      g.addColorStop(0.42, '#17334b');
+      g.addColorStop(1, '#203f5e');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* crowd band */
       for (var i = 0; i < 46; i++) {
@@ -479,8 +479,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#1e2a3f');
-      g.addColorStop(1, '#453322');
+      g.addColorStop(0, '#1c2739');
+      g.addColorStop(1, '#402e1d');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* court mat */
       c.fillStyle = 'rgba(214,183,132,.14)';
@@ -587,9 +587,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#14243c');
-      g.addColorStop(0.6, '#1c3856');
-      g.addColorStop(1, '#1a3550');
+      g.addColorStop(0, '#101f34');
+      g.addColorStop(0.6, '#182f49');
+      g.addColorStop(1, '#162d45');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* clouds drifting */
       c.fillStyle = 'rgba(160,190,255,.08)';
@@ -676,9 +676,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#16203c');
-      g.addColorStop(0.5, '#24405e');
-      g.addColorStop(1, '#121a30');
+      g.addColorStop(0, '#111a33');
+      g.addColorStop(0.5, '#1f3751');
+      g.addColorStop(1, '#0e1629');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* distant mesas, parallax */
       c.fillStyle = 'rgba(120,90,150,.35)';
@@ -775,9 +775,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#16374e');
-      g.addColorStop(0.35, '#122a3e');
-      g.addColorStop(1, '#0d1e2c');
+      g.addColorStop(0, '#112e42');
+      g.addColorStop(0.35, '#0e2435');
+      g.addColorStop(1, '#0a1926');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* surface shimmer */
       c.strokeStyle = 'rgba(190,240,255,.35)';
@@ -901,9 +901,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#1c1620');
-      g.addColorStop(0.55, '#4a2418');
-      g.addColorStop(1, '#160e12');
+      g.addColorStop(0, '#18131c');
+      g.addColorStop(0.55, '#421f15');
+      g.addColorStop(1, '#130c10');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* volcano cone */
       c.fillStyle = '#160a14';
@@ -979,8 +979,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#16324a');
-      g.addColorStop(1, '#1e4c6c');
+      g.addColorStop(0, '#12293d');
+      g.addColorStop(1, '#1a4059');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* sleepers scrolling for speed */
       var off = (s.a * 0.5) % 14;
@@ -1061,9 +1061,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#1c1c3e');
-      g.addColorStop(0.45, '#24385e');
-      g.addColorStop(1, '#142238');
+      g.addColorStop(0, '#181835');
+      g.addColorStop(0.45, '#202f50');
+      g.addColorStop(1, '#101d2f');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* temple arch silhouette */
       c.strokeStyle = 'rgba(255,210,140,.35)';
