@@ -442,6 +442,47 @@
     ex.style.top = (top / fh * 100).toFixed(2) + "cqh";
   }
 
+  /* Every option renders in full: two lines where it fits, then the font shrinks,
+
+     and past that the card grows. Nothing is ever ellipsized. */
+
+  function fitOpts() {
+
+    el.opts.forEach(function (li) {
+
+      if (li.style.display === "none") return;
+
+      var tx = li.querySelector(".txt");
+
+      if (!tx) return;
+
+      var start = parseFloat(li.style.fontSize) || 2.75;
+
+      tx.style.fontSize = "";
+
+      var v = start;
+
+      for (var step = 0; step < 12; step++) {
+
+        tx.style.fontSize = v.toFixed(2) + "cqh";
+
+        var lh = parseFloat(getComputedStyle(tx).lineHeight) || 0;
+
+        var fits = tx.scrollWidth <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
+
+        if (fits) break;
+
+        if (v <= 1.85) break;
+
+        v = Math.max(1.85, v - 0.16);
+
+      }
+
+    });
+
+  }
+
+
   function fitStage() {
     fitStageInner();
     capQuestion();
@@ -509,6 +550,7 @@
       li.querySelector(".txt").textContent = opts[i] != null ? opts[i] : "";
       li.style.display = opts[i] != null ? "" : "none";
     });
+    fitOpts();
     el.ring.classList.add("hide");
     el.tnum.textContent = String(GUESS_SEC);
     el.ringProg.style.strokeDashoffset = 0;

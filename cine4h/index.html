@@ -200,7 +200,7 @@
     backdrop-filter:blur(8px);
     box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
     transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
-    overflow:hidden;
+    overflow:visible;height:auto;
   }
   #opts li .badge{
     width:4.4cqh;height:4.4cqh;flex:0 0 auto;
@@ -215,8 +215,8 @@
   #opts li[data-i="3"] .badge{background:var(--opt-d);color:#08101e}
   #opts li .txt{
     flex:1;color:#fff;
-    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
-    overflow:hidden;
+    display:block;overflow:visible;
+    word-break:break-word;overflow-wrap:anywhere;hyphens:auto;
     text-shadow:0 .25cqh .8cqh rgba(0,0,0,.9);
   }
   #opts li .mk{display:none;margin-left:auto;font-size:2.6cqh;font-weight:900;line-height:1;padding-left:1cqw}
@@ -433,7 +433,7 @@
 <script src="bank.js?v=3"></script>
 <script src="audio.js?v=3"></script>
 <script src="manifest.js?v=3"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="sh.js?v=2"></script>
 <script src="games.js?v=17"></script>
 <script>
