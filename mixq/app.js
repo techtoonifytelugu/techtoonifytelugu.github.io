@@ -50,8 +50,9 @@
   function loadPos() {
     if (QS.get("fresh") === "1") {
       try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) {}
-      return 0;
+      return START_AT || 0;
     }
+    if (START_AT) { return START_AT; }
     var v = 0, t = 0;
     try {
       v = parseInt(localStorage.getItem(KEY) || "0", 10) || 0;
