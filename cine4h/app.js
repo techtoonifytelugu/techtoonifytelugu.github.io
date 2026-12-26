@@ -18,6 +18,7 @@
   var START_AT = parseInt(QS.get("start") || "0", 10) || 0;
   var LIMIT = parseInt(QS.get("n") || "0", 10) || 0;
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
+  try { document.documentElement.setAttribute("data-guess", String(GUESS_SEC)); } catch (e) {}
   var GAP_SEC = parseFloat(QS.get("gap") || "0") || 10;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
@@ -329,10 +330,17 @@
       timerState.on = true;
       el.ring.classList.remove("hide");
       el.tnum.textContent = String(Math.ceil(sec));
-      function step(now) {
-        var p = Math.min(1, (now - t0) / dur);
+      function step() {
+        /* measured from performance.now(), not the animation-frame timestamp: a frame
+           timestamp that predates t0 makes p negative and the ring would read past 20 */
+        var p = (performance.now() - t0) / dur;
+        if (!(p >= 0)) p = 0;
+        if (p > 1) p = 1;
         el.ringProg.style.strokeDashoffset = RING_LEN * p;
-        el.tnum.textContent = String(Math.max(0, Math.ceil(sec * (1 - p))));
+        var left = Math.ceil(sec * (1 - p));
+        if (left < 0) left = 0;
+        if (left > sec) left = sec;
+        el.tnum.textContent = String(left);
         if (p >= 1) { timerState.on = false; el.ring.classList.add("hide"); res(); return; }
         timerState.raf = requestAnimationFrame(step);
       }

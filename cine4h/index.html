@@ -325,10 +325,11 @@
     position:absolute;inset:0;z-index:20;
     display:grid;place-items:center;
     background:radial-gradient(60% 40% at 50% 42%,rgba(10,20,40,.72),rgba(2,4,10,.94));
-    backdrop-filter:blur(2px);
-    transition:opacity .5s;
+    transition:opacity .45s ease,visibility 0s linear 0s;
   }
-  #start.gone{opacity:0;pointer-events:none}
+  /* once the run starts the card is gone for good: no backdrop filter to ghost over the
+     question, and visibility takes it out of the paint as well as the hit test */
+  #start.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
   #start .box{text-align:center;padding:0 8cqw}
   #chbrand{font-size:2.2cqh;letter-spacing:.06em;color:var(--gold);font-weight:700;margin:0 0 1.4cqh;opacity:.95}
   #start h1{
@@ -433,7 +434,7 @@
 <script src="bank.js?v=2"></script>
 <script src="audio.js?v=2"></script>
 <script src="manifest.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="sh.js?v=2"></script>
 <script src="games.js?v=2"></script>
 <script>
