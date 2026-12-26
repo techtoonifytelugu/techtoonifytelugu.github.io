@@ -51,6 +51,43 @@
       ctx = cv.getContext('2d');
     }
     if (old && old !== cv) { old.parentNode.removeChild(old); }
+    if (ctx && !ctx.__boosted) {
+      ctx.__boosted = true;
+      /* ---- presentation boost ----
+         The band is only ~74 px tall on a phone, so the sprites as authored read as a
+         few pixels of dust. Every shape keeps its position and its motion; only its
+         size, stroke weight and glow are raised so the scene reads at 405 px wide. */
+      var BOOST = 1.95, LW = 1.45, GLOW = 1.8;
+      function wrapMethod(name, adj) {
+        var orig = ctx[name];
+        if (typeof orig !== 'function') return;
+        ctx[name] = function () {
+          var a = Array.prototype.slice.call(arguments);
+          adj(a);
+          return orig.apply(ctx, a);
+        };
+      }
+      function growRect(a) {
+        var cx = a[0] + a[2] / 2, cy = a[1] + a[3] / 2;
+        a[2] *= BOOST; a[3] *= BOOST;
+        a[0] = cx - a[2] / 2; a[1] = cy - a[3] / 2;
+      }
+      wrapMethod('arc', function (a) { if (typeof a[2] === 'number') a[2] *= BOOST; });
+      wrapMethod('fillRect', growRect);
+      wrapMethod('strokeRect', growRect);
+      wrapMethod('rect', growRect);
+      wrapMethod('roundRect', function (a) {
+        growRect(a);
+        if (typeof a[4] === 'number') a[4] *= BOOST;
+      });
+      try {
+        var lwDesc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth');
+        Object.defineProperty(ctx, 'lineWidth', {
+          get: function () { return lwDesc.get.call(ctx); },
+          set: function (v) { lwDesc.set.call(ctx, Math.max(1.7, (v || 1) * LW)); }
+        });
+      } catch (e) {}
+    }
     /* the old layer put a game title and a score on the band; keep the band textless */
     ['agtag', 'agscore'].forEach(function (id) {
       var e = document.getElementById(id);
@@ -86,7 +123,7 @@
   /* ---------- shared bits ---------- */
   function glow(c, col, blur) {
     c.shadowColor = col;
-    c.shadowBlur = blur == null ? 12 : blur;
+    c.shadowBlur = (blur == null ? 12 : blur) * 1.8;
   }
   function noGlow(c) { c.shadowBlur = 0; c.shadowColor = 'transparent'; }
 
@@ -194,9 +231,9 @@
     },
     draw: function (s, c) {
       var sky = c.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#081222');
-      sky.addColorStop(0.55, '#0f2338');
-      sky.addColorStop(1, '#17334c');
+      sky.addColorStop(0, '#122135');
+      sky.addColorStop(0.55, '#1a3250');
+      sky.addColorStop(1, '#234668');
       c.fillStyle = sky; c.fillRect(0, 0, W, H);
       for (var i = 0; i < s.stars.length; i++) {
         var st = s.stars[i];
@@ -310,9 +347,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0a1626');
-      g.addColorStop(0.42, '#123049');
-      g.addColorStop(1, '#1b4260');
+      g.addColorStop(0, '#142238');
+      g.addColorStop(0.42, '#1b3a55');
+      g.addColorStop(1, '#24496b');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* crowd band */
       for (var i = 0; i < 46; i++) {
@@ -442,8 +479,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#1a2233');
-      g.addColorStop(1, '#3a2a18');
+      g.addColorStop(0, '#1e2a3f');
+      g.addColorStop(1, '#453322');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* court mat */
       c.fillStyle = 'rgba(214,183,132,.14)';
@@ -550,9 +587,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0b1630');
-      g.addColorStop(0.6, '#132a4a');
-      g.addColorStop(1, '#122a44');
+      g.addColorStop(0, '#14243c');
+      g.addColorStop(0.6, '#1c3856');
+      g.addColorStop(1, '#1a3550');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* clouds drifting */
       c.fillStyle = 'rgba(160,190,255,.08)';
@@ -639,9 +676,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0d1430');
-      g.addColorStop(0.5, '#1b2f4e');
-      g.addColorStop(1, '#0a1122');
+      g.addColorStop(0, '#16203c');
+      g.addColorStop(0.5, '#24405e');
+      g.addColorStop(1, '#121a30');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* distant mesas, parallax */
       c.fillStyle = 'rgba(120,90,150,.35)';
@@ -738,9 +775,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0d2b40');
-      g.addColorStop(0.35, '#0b2032');
-      g.addColorStop(1, '#061420');
+      g.addColorStop(0, '#16374e');
+      g.addColorStop(0.35, '#122a3e');
+      g.addColorStop(1, '#0d1e2c');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* surface shimmer */
       c.strokeStyle = 'rgba(190,240,255,.35)';
@@ -864,9 +901,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#141018');
-      g.addColorStop(0.55, '#3a1a14');
-      g.addColorStop(1, '#100a0c');
+      g.addColorStop(0, '#1c1620');
+      g.addColorStop(0.55, '#4a2418');
+      g.addColorStop(1, '#160e12');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* volcano cone */
       c.fillStyle = '#160a14';
@@ -942,8 +979,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0e2438');
-      g.addColorStop(1, '#16405c');
+      g.addColorStop(0, '#16324a');
+      g.addColorStop(1, '#1e4c6c');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* sleepers scrolling for speed */
       var off = (s.a * 0.5) % 14;
@@ -1024,9 +1061,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#141432');
-      g.addColorStop(0.45, '#1c2c52');
-      g.addColorStop(1, '#0c1a2c');
+      g.addColorStop(0, '#1c1c3e');
+      g.addColorStop(0.45, '#24385e');
+      g.addColorStop(1, '#142238');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* temple arch silhouette */
       c.strokeStyle = 'rgba(255,210,140,.35)';
