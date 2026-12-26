@@ -228,9 +228,9 @@
     },
     draw: function (s, c) {
       var sky = c.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#0d1a2c');
-      sky.addColorStop(0.55, '#152b45');
-      sky.addColorStop(1, '#1d3c5a');
+      sky.addColorStop(0, '#191d24');
+      sky.addColorStop(0.55, '#212e3d');
+      sky.addColorStop(1, '#293f52');
       c.fillStyle = sky; c.fillRect(0, 0, W, H);
       for (var i = 0; i < s.stars.length; i++) {
         var st = s.stars[i];
@@ -344,9 +344,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0f1d2f');
-      g.addColorStop(0.42, '#17334b');
-      g.addColorStop(1, '#203f5e');
+      g.addColorStop(0, '#1b2027');
+      g.addColorStop(0.42, '#233643');
+      g.addColorStop(1, '#2c4256');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* crowd band */
       for (var i = 0; i < 46; i++) {
@@ -476,8 +476,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#1c2739');
-      g.addColorStop(1, '#402e1d');
+      g.addColorStop(0, '#282a31');
+      g.addColorStop(1, '#4c3115');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* court mat */
       c.fillStyle = 'rgba(214,183,132,.14)';
@@ -584,9 +584,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#101f34');
-      g.addColorStop(0.6, '#182f49');
-      g.addColorStop(1, '#162d45');
+      g.addColorStop(0, '#1c222c');
+      g.addColorStop(0.6, '#243241');
+      g.addColorStop(1, '#22303d');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* clouds drifting */
       c.fillStyle = 'rgba(198,166,115,.08)';
@@ -673,9 +673,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#111a33');
-      g.addColorStop(0.5, '#1f3751');
-      g.addColorStop(1, '#0e1629');
+      g.addColorStop(0, '#1d1d2b');
+      g.addColorStop(0.5, '#2b3a49');
+      g.addColorStop(1, '#1a1921');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* distant mesas, parallax */
       c.fillStyle = 'rgba(118,99,68,.35)';
@@ -772,9 +772,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#112e42');
-      g.addColorStop(0.35, '#0e2435');
-      g.addColorStop(1, '#0a1926');
+      g.addColorStop(0, '#1d313a');
+      g.addColorStop(0.35, '#1a272d');
+      g.addColorStop(1, '#161c1e');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* surface shimmer */
       c.strokeStyle = 'rgba(224,188,130,.35)';
@@ -898,9 +898,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#18131c');
-      g.addColorStop(0.55, '#421f15');
-      g.addColorStop(1, '#130c10');
+      g.addColorStop(0, '#241614');
+      g.addColorStop(0.55, '#4e220d');
+      g.addColorStop(1, '#1f0f08');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* volcano cone */
       c.fillStyle = '#160a14';
@@ -976,8 +976,8 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#12293d');
-      g.addColorStop(1, '#1a4059');
+      g.addColorStop(0, '#1e2c35');
+      g.addColorStop(1, '#264351');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* sleepers scrolling for speed */
       var off = (s.a * 0.5) % 14;
@@ -1058,9 +1058,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#181835');
-      g.addColorStop(0.45, '#202f50');
-      g.addColorStop(1, '#101d2f');
+      g.addColorStop(0, '#241b2d');
+      g.addColorStop(0.45, '#2c3248');
+      g.addColorStop(1, '#1c2027');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* temple arch silhouette */
       c.strokeStyle = 'rgba(255,210,140,.35)';
@@ -1112,13 +1112,15 @@
       cur.draw(cur, ctx);
       /* a lit stage floor: one warm glow along the bottom of every game, so the band
          reads bright-on-dark at phone size whatever the game is doing */
+      ctx.fillStyle = 'rgba(6,10,18,0.06)';
+      ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = 'rgba(255,138,44,0.06)';
       ctx.fillRect(0, 0, W, H);
       var fg = ctx.createLinearGradient(0, H * 0.55, 0, H);
       fg.addColorStop(0, 'rgba(255,150,40,0.02)');
-      fg.addColorStop(0.6, 'rgba(255,150,40,0.12)');
-      fg.addColorStop(1, 'rgba(255,170,60,0.26)');
+      fg.addColorStop(0.6, 'rgba(255,150,40,0.11)');
+      fg.addColorStop(1, 'rgba(255,170,60,0.22)');
       ctx.fillStyle = fg;
       ctx.fillRect(0, H * 0.55, W, H * 0.45);
       ctx.globalCompositeOperation = 'source-over';
