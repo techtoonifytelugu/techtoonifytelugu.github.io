@@ -1115,13 +1115,13 @@
       cur.draw(cur, ctx);
       /* a lit stage floor: every game shares one warm glow along the bottom of the band,
          so the scene reads bright-on-dark at phone size whatever the game is doing */
-      var fg = ctx.createLinearGradient(0, H * 0.58, 0, H);
-      fg.addColorStop(0, 'rgba(255,183,51,0)');
-      fg.addColorStop(0.55, 'rgba(255,183,51,0.14)');
-      fg.addColorStop(1, 'rgba(255,214,120,0.34)');
+      var fg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+      fg.addColorStop(0, 'rgba(255,183,51,0.03)');
+      fg.addColorStop(0.55, 'rgba(255,183,51,0.22)');
+      fg.addColorStop(1, 'rgba(255,214,120,0.50)');
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = fg;
-      ctx.fillRect(0, H * 0.58, W, H * 0.42);
+      ctx.fillRect(0, H * 0.5, W, H * 0.5);
       ctx.globalCompositeOperation = 'source-over';
     } catch (e) {
       cur = null;
