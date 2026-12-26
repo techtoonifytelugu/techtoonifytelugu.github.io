@@ -983,7 +983,7 @@
       train(s.a, H * 0.66, s.win ? s.col[0] : '#4a6480', 1);
       train(s.b, H * 0.84, s.win ? '#4a6480' : s.col[1], 1);
       if (s.done) {
-        c.fillStyle = 'rgba(255,255,255,' + Math.max(0, 0.22 - s.t * 0.05) + ')';
+        c.fillStyle = 'rgba(255,183,51,' + Math.max(0, 0.12 - s.t * 0.03) + ')';
         c.fillRect(0, 0, W, H);
       }
       drawParticles(c, s);
