@@ -43,15 +43,27 @@
 
   /* ---------------- progress ---------------- */
   var KEY = "qz3h:" + (BANK.id || "bank") + ":pos";
+  var KEY_T = KEY + ":t";
+  var RESUME_MS = 45 * 60 * 1000;
+  /* resume only inside a session: a normal open starts at item 1, a reload while the
+     page is still live picks up where it was. ?fresh=1 always starts at item 1. */
   function loadPos() {
-    if (QS.get("fresh") === "1") { try { localStorage.removeItem(KEY); } catch (e) {} return 0; }
-    var v = 0;
-    try { v = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { v = 0; }
-    if (START_AT > 0) v = START_AT;
-    if (v >= ITEMS.length) v = 0;
+    if (QS.get("fresh") === "1") {
+      try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) {}
+      return 0;
+    }
+    var v = 0, t = 0;
+    try {
+      v = parseInt(localStorage.getItem(KEY) || "0", 10) || 0;
+      t = parseInt(localStorage.getItem(KEY_T) || "0", 10) || 0;
+    } catch (e) { v = 0; t = 0; }
+    if (!v || !t || (Date.now() - t) > RESUME_MS || v >= ITEMS.length) {
+      try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) {}
+      return 0;
+    }
     return v;
   }
-  function savePos(i) { try { localStorage.setItem(KEY, String(i)); } catch (e) {} }
+  function savePos(i) { try { localStorage.setItem(KEY, String(i)); localStorage.setItem(KEY_T, String(Date.now())); } catch (e) {} }
 
   /* ---------------- photographic backgrounds (one change per item) ---------------- */
   var BGS = BANK.bgs || [];
