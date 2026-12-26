@@ -524,6 +524,8 @@
       else li.classList.add("wrong");
     });
     if (it.ex) { el.explain.textContent = it.ex; el.explain.classList.add("on"); }
+    /* measure again now the correct row has its reveal styling, so the panel sits under it */
+    placeExplain();
     burst("ok");
     requestAnimationFrame(burstLoop);
   }
