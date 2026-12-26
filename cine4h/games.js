@@ -585,7 +585,7 @@
         c.stroke();
       }
       kite(s.a, s.col[0], Math.sin(s.t * 2) * 0.2);
-      kite(s.b, s.cut ? '#f472b6' : s.col[1], Math.sin(s.t * 1.6 + 1) * 0.2);
+      kite(s.b, s.cut ? '#ff9f43' : s.col[1], Math.sin(s.t * 1.6 + 1) * 0.2);
       drawParticles(c, s);
     }
   });
@@ -864,9 +864,9 @@
     },
     draw: function (s, c) {
       var g = c.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#2a1030');
-      g.addColorStop(0.55, '#5c1a2c');
-      g.addColorStop(1, '#1d0d18');
+      g.addColorStop(0, '#141018');
+      g.addColorStop(0.55, '#3a1a14');
+      g.addColorStop(1, '#100a0c');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
       /* volcano cone */
       c.fillStyle = '#160a14';
