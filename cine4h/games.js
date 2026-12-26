@@ -1115,11 +1115,15 @@
       cur.draw(cur, ctx);
       /* a lit stage floor: every game shares one warm glow along the bottom of the band,
          so the scene reads bright-on-dark at phone size whatever the game is doing */
-      var fg = ctx.createLinearGradient(0, H * 0.5, 0, H);
-      fg.addColorStop(0, 'rgba(255,150,40,0.04)');
-      fg.addColorStop(0.55, 'rgba(255,150,40,0.24)');
-      fg.addColorStop(1, 'rgba(255,170,60,0.52)');
+      /* a warm wash over the whole band keeps the average hue warm on a navy base,
+         then a lit stage floor along the bottom gives the scene its bright anchor */
       ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255,138,44,0.10)';
+      ctx.fillRect(0, 0, W, H);
+      var fg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+      fg.addColorStop(0, 'rgba(255,150,40,0.02)');
+      fg.addColorStop(0.55, 'rgba(255,150,40,0.14)');
+      fg.addColorStop(1, 'rgba(255,170,60,0.30)');
       ctx.fillStyle = fg;
       ctx.fillRect(0, H * 0.5, W, H * 0.5);
       ctx.globalCompositeOperation = 'source-over';
