@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>మన ఆంధ్రా కుర్రాడు - సినిమా &amp; GK క్విజ్</title>
+<style>
+  :root{
+    --gold:#ffd76a;
+    --gold-2:#ffb733;
+    --ink:#08101e;
+    --opt-a:#ff4d5e;
+    --opt-b:#38b6ff;
+    --opt-c:#25d366;
+    --opt-d:#9b7bff;
+    --ok:#25d366;
+    --no:#ff4d5e;
+    --card:rgba(6,11,24,.90);
+    --card-b:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#0a1424;background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%)}
+  body{
+    font-family:"Noto Sans Telugu","Gautami","Nirmala UI","Segoe UI",system-ui,sans-serif;
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  }
+  /* full-window ambient backdrop: mirrors the stage's own photo */
+  #backdrop{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:#0a1424;
+    background-image:radial-gradient(120% 85% at 50% 42%,#122036 0%,#0a1424 48%,#050a13 100%);
+  }
+  .bdlayer{
+    position:absolute;inset:-7%;width:114%;height:114%;
+    object-fit:cover;object-position:center;
+    filter:blur(3px) saturate(1.15) brightness(.72);
+    transform:translateZ(0);
+    opacity:0;transition:opacity .85s ease;
+    will-change:opacity;
+  }
+  .bdlayer.on{opacity:1}
+  #bdveil{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(58% 74% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.26) 58%,rgba(3,7,14,.60) 100%),
+      linear-gradient(180deg,rgba(4,9,18,.34) 0%,rgba(4,9,18,.08) 34%,rgba(3,7,14,.16) 66%,rgba(2,5,10,.52) 100%);
+  }
+  @media (max-aspect-ratio:0.5624){
+    .bdlayer{filter:blur(2.5px) saturate(1.3) brightness(1.02)}
+    #bdveil{
+      background:
+        radial-gradient(64% 80% at 50% 50%,rgba(6,12,24,0) 0%,rgba(5,10,20,.12) 56%,rgba(3,7,14,.62) 100%),
+        linear-gradient(180deg,rgba(4,9,18,.52) 0%,rgba(4,9,18,.05) 14%,rgba(3,7,14,.05) 86%,rgba(2,5,10,.58) 100%);
+    }
+    #frame{
+      box-shadow:0 0 0 1px rgba(255,215,106,.20),0 0 2.2vh 0 rgba(0,0,0,.55),0 0 9vh 1.2vh rgba(0,0,0,.45);
+    }
+  }
+
+  :root{
+    --vph:100vh;
+    --vpw:100vw;
+    --sah:calc(var(--vph) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    --saw:calc(var(--vpw) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+  }
+  @supports (height:100dvh){
+    :root{--vph:100dvh}
+  }
+  #frame{
+    position:relative;z-index:1;
+    width:min(var(--saw), calc(var(--sah) * 0.5625));
+    height:min(var(--sah), calc(var(--saw) * 1.7777778));
+    aspect-ratio:9/16;
+    overflow:hidden;
+    container-type:size;
+    background:#05070d;
+    isolation:isolate;
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 1.6vh 0 rgba(0,0,0,.55),0 0 7vh 0 rgba(0,0,0,.40);
+  }
+  .bglayer{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    filter:brightness(1.02) saturate(1.12);
+    opacity:0;transition:opacity .85s ease;
+    will-change:opacity;
+  }
+  .bglayer.on{opacity:1}
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.58),transparent 60%),
+      radial-gradient(90% 50% at 50% 100%,rgba(0,0,0,.42),transparent 65%),
+      linear-gradient(180deg,rgba(4,8,18,.62) 0%,rgba(4,8,18,.48) 18%,rgba(4,8,18,.44) 55%,rgba(4,8,18,.40) 74%,rgba(2,4,10,.58) 100%);
+  }
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 18cqw 6cqw rgba(0,0,0,.55)}
+
+  /* ---------- header: dark rounded pill, channel name in gold ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;
+    padding:1.5cqh 0 0;
+    display:flex;flex-direction:column;align-items:center;gap:.9cqh;
+    z-index:5;
+  }
+  #brand{
+    display:inline-block;
+    font-size:2.35cqh;font-weight:800;white-space:nowrap;
+    color:var(--gold);
+    background:rgba(6,11,24,.78);
+    border:1px solid rgba(255,215,106,.30);
+    border-radius:999px;
+    padding:.85cqh 5.2cqw;
+    backdrop-filter:blur(14px);
+    box-shadow:0 .6cqh 2cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.04);
+    text-shadow:0 .2cqh .9cqh rgba(0,0,0,.85),0 0 2.6cqh rgba(255,183,51,.35);
+    line-height:1.15;
+  }
+  #sub{
+    display:inline-flex;align-items:center;gap:1.3cqw;
+    font-size:1.75cqh;font-weight:600;
+    color:#dbe7ff;opacity:.92;
+    background:rgba(6,12,26,.52);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:999px;
+    padding:.32cqh 2.6cqw;
+    backdrop-filter:blur(14px);
+  }
+  #sub b{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* ---------- question card: thin gradient border, white question, ring inside ---------- */
+  #stage{
+    position:absolute;left:4cqw;right:4cqw;top:12.4cqh;bottom:44cqh;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:1.5cqh;
+    z-index:4;
+  }
+  #qcard{
+    position:relative;
+    display:flex;align-items:center;gap:2.2cqw;
+    background:var(--card);
+    border-radius:2.4cqh;
+    padding:1.5cqh 2.4cqw 1.5cqh 3.4cqw;
+    backdrop-filter:blur(10px);
+    box-shadow:0 2cqh 5cqh rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  /* the thin gradient border: a padded pseudo-element behind the card face */
+  #qcard::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(135deg,rgba(255,215,106,.85),rgba(56,182,255,.45) 42%,rgba(155,123,255,.55) 72%,rgba(255,215,106,.55));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    pointer-events:none;
+  }
+  #qemoji{
+    flex:0 0 100%;display:none;text-align:center;line-height:1;
+    font-size:8cqh;margin-bottom:.4cqh;
+    filter:drop-shadow(0 .5cqh 1.4cqh rgba(0,0,0,.75));
+  }
+  #qtext{
+    flex:1;
+    font-size:3.5cqh;font-weight:800;line-height:1.28;color:#fff;
+    text-shadow:0 .3cqh 1cqh rgba(0,0,0,.85);
+    text-wrap:balance;
+    min-height:5.4cqh;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  /* countdown ring, inside the card on the right */
+  #ring{position:relative;width:9.6cqh;height:9.6cqh;flex:0 0 auto;transition:opacity .3s,transform .3s}
+  #ring svg{transform:rotate(-90deg);display:block}
+  #ring .track{stroke:rgba(255,255,255,.14);fill:none;stroke-width:9}
+  #ring .prog{
+    stroke:url(#ringGrad);fill:none;stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:264;stroke-dashoffset:0;
+    filter:drop-shadow(0 0 .9cqh rgba(255,183,51,.75));
+    transition:stroke-dashoffset .25s linear;
+  }
+  #tnum{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:3.3cqh;font-weight:800;color:#fff;
+    text-shadow:0 0 1.6cqh rgba(255,183,51,.9);
+    font-variant-numeric:tabular-nums;
+  }
+  #ring.hide{opacity:0;transform:scale(.82)}
+
+  /* ---------- options: 2 x 2 grid ---------- */
+  #opts{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:1.1cqh 2.2cqw;
+  }
+  #opts li{
+    display:flex;align-items:center;gap:1.9cqw;
+    min-height:8.2cqh;
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:1.8cqh;
+    padding:1.1cqh 2.2cqw;
+    font-size:2.75cqh;font-weight:700;line-height:1.24;
+    backdrop-filter:blur(8px);
+    box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45);
+    transition:transform .18s,background .25s,border-color .25s,box-shadow .25s,opacity .25s;
+    overflow:hidden;
+  }
+  #opts li .badge{
+    width:4.4cqh;height:4.4cqh;flex:0 0 auto;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-size:2.2cqh;font-weight:900;color:#08101e;
+    box-shadow:0 .5cqh 1.4cqh rgba(0,0,0,.5);
+  }
+  #opts li[data-i="0"] .badge{background:var(--opt-a);color:#fff}
+  #opts li[data-i="1"] .badge{background:var(--opt-b);color:#08101e}
+  #opts li[data-i="2"] .badge{background:var(--opt-c);color:#08101e}
+  #opts li[data-i="3"] .badge{background:var(--opt-d);color:#08101e}
+  #opts li .txt{
+    flex:1;color:#fff;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    overflow:hidden;
+    text-shadow:0 .25cqh .8cqh rgba(0,0,0,.9);
+  }
+  #opts li .mk{display:none;margin-left:auto;font-size:2.6cqh;font-weight:900;line-height:1;padding-left:1cqw}
+  #opts li.correct .mk::before{content:"\2713"}
+  #opts li.wrong .mk::before{content:"\2717"}
+  #opts li.correct .mk,#opts li.wrong .mk{display:block}
+  #opts li.correct .mk{color:#fff}
+  #opts li.wrong .mk{color:#ffd7dc}
+  /* reveal: the right answer glows green, the other three dim */
+  #opts li.correct{
+    background:linear-gradient(135deg,rgba(37,211,102,.30),rgba(37,211,102,.10)),var(--card);
+    border-color:rgba(90,255,160,.95);
+    box-shadow:0 0 0 .42cqh rgba(37,211,102,.32),0 0 4.6cqh rgba(37,211,102,.72),0 1.2cqh 3cqh rgba(0,0,0,.45);
+    transform:scale(1.02);
+  }
+  #opts li.correct .badge{box-shadow:0 0 .8cqh 2px rgba(90,255,160,.9)}
+  #opts li.wrong{opacity:.42;border-color:rgba(255,255,255,.08)}
+
+  /* ---------- one-line explanation ---------- */
+  #explain{
+    position:absolute;left:4cqw;right:4cqw;top:47.6cqh;
+    background:rgba(6,12,26,.90);
+    border:1px solid rgba(255,255,255,.13);
+    border-left:.8cqw solid var(--gold);
+    border-radius:1.5cqh;
+    padding:1.0cqh 2.6cqw;
+    font-size:2.0cqh;line-height:1.3;font-weight:700;
+    color:#eaf1ff;
+    backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(1.2cqh);
+    transition:opacity .35s,transform .35s;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    z-index:5;
+  }
+  #explain.on{opacity:1;transform:none}
+
+  /* ---------- the clear band for live comments ---------- */
+  #commentzone{
+    position:absolute;left:0;right:0;top:54cqh;bottom:0;
+    z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,rgba(3,6,14,0) 0%,rgba(3,6,14,.10) 40%,rgba(3,6,14,.30) 100%);
+  }
+  /* one small neon shape drifting through the empty band */
+  #neon{
+    position:absolute;left:12%;top:26%;
+    width:9cqh;height:9cqh;border-radius:50%;
+    background:radial-gradient(circle at 40% 38%,rgba(56,182,255,.85),rgba(155,123,255,.55) 46%,rgba(255,95,210,.18) 70%,transparent 78%);
+    filter:blur(2.2cqh) saturate(1.25);
+    opacity:.5;mix-blend-mode:screen;
+    animation:neondrift 26s ease-in-out infinite alternate;
+    will-change:transform,opacity;
+  }
+  @keyframes neondrift{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.34}
+    45%{opacity:.62}
+    100%{transform:translate3d(62cqw,-9cqh,0) scale(1.35);opacity:.42}
+  }
+  #commenttag{
+    position:absolute;left:50%;top:2.2cqh;transform:translateX(-50%);
+    font-size:1.8cqh;font-weight:700;letter-spacing:.02em;
+    color:rgba(219,231,255,.34);
+    white-space:nowrap;
+  }
+
+  /* ---------- subscribe pill ---------- */
+  #cta{
+    position:absolute;left:50%;top:78.4cqh;transform:translate(-50%,1.5cqh) scale(.94);
+    display:flex;align-items:center;gap:2cqw;
+    padding:1.35cqh 4.2cqw;
+    border-radius:999px;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);
+    color:#25160a;font-weight:900;font-size:2.4cqh;
+    box-shadow:0 1.4cqh 4cqh rgba(240,169,29,.55),inset 0 .4cqh 0 rgba(255,255,255,.55);
+    opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #cta.on{opacity:1;transform:translate(-50%,0) scale(1)}
+  #cta .bell{font-size:2.7cqh;line-height:1}
+  #cta small{display:block;font-size:1.5cqh;font-weight:700;opacity:.8}
+
+  #ctaline{
+    position:absolute;left:50%;top:70cqh;transform:translate(-50%,1.5cqh);
+    padding:1.1cqh 3.2cqw;border-radius:1.3cqh;
+    background:rgba(6,12,26,.88);
+    border:1px solid rgba(255,215,106,.55);
+    color:var(--gold);font-weight:800;font-size:2.1cqh;
+    opacity:0;transition:opacity .3s,transform .3s;
+    z-index:6;white-space:nowrap;
+  }
+  #ctaline.on{opacity:1;transform:translate(-50%,0)}
+
+  /* the nine-game band sits at the very bottom, full width */
+  #agwrap{position:absolute;left:4cqw;right:4cqw;top:85.2cqh;height:11.6cqh;z-index:3;
+    border-radius:1.6cqh;overflow:hidden;
+    box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);
+    background:rgba(4,8,18,.42)}
+  #agwrap canvas{display:block;width:100%;height:100%}
+
+  footer{display:none}
+
+  #burst{position:absolute;inset:0;pointer-events:none;z-index:7}
+
+  /* start overlay */
+  #start{
+    position:absolute;inset:0;z-index:20;
+    display:grid;place-items:center;
+    background:radial-gradient(60% 40% at 50% 42%,rgba(10,20,40,.72),rgba(2,4,10,.94));
+    backdrop-filter:blur(2px);
+    transition:opacity .5s;
+  }
+  #start.gone{opacity:0;pointer-events:none}
+  #start .box{text-align:center;padding:0 8cqw}
+  #chbrand{font-size:2.2cqh;letter-spacing:.06em;color:var(--gold);font-weight:700;margin:0 0 1.4cqh;opacity:.95}
+  #start h1{
+    margin:0 0 2cqh;font-size:4.4cqh;font-weight:900;color:var(--gold);
+    text-shadow:0 0 4cqh rgba(255,183,51,.5);line-height:1.2;
+  }
+  #start p{margin:0 0 4cqh;font-size:2.3cqh;color:#c8d6f0;line-height:1.5}
+  #start button{
+    font:inherit;font-size:2.9cqh;font-weight:900;
+    padding:2.2cqh 8cqw;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#ffd76a,#f0a91d);color:#25160a;
+    box-shadow:0 1.6cqh 4cqh rgba(240,169,29,.5);
+  }
+  #start button:active{transform:scale(.97)}
+  #report{position:absolute;left:0;right:0;bottom:0;font:12px/1.3 monospace;color:#0f0;white-space:pre-wrap;z-index:99;background:rgba(0,0,0,.6)}
+
+/* ---- cinematic background layer ---- */
+.bglayer{transform-origin:50% 50%;will-change:transform,opacity}
+.bglayer.on{animation:kbA 34s linear infinite alternate both}
+.bglayer.on.kbb{animation:kbB 41s linear infinite alternate both}
+@keyframes kbA{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.4%,-1%,0)}}
+@keyframes kbB{from{transform:scale(1.14) translate3d(1.4%,1%,0)}to{transform:scale(1.03) translate3d(0,0,0)}}
+#cineFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#cineFx>div{position:absolute;inset:0}
+#cineFx .haze{top:-20%;bottom:-20%;left:-60%;width:220%;inset:auto;background:linear-gradient(105deg,transparent 40%,rgba(255,244,214,.12) 47%,rgba(255,236,190,.05) 52%,transparent 60%);mix-blend-mode:screen;animation:haze 27s linear infinite}
+@keyframes haze{from{transform:translate3d(-22%,0,0)}to{transform:translate3d(22%,0,0)}}
+#cineFx .bokeh{inset:-10%;background-image:radial-gradient(circle at 18% 24%,rgba(255,232,180,.18) 0 1.6px,transparent 2.4px),radial-gradient(circle at 72% 38%,rgba(200,225,255,.15) 0 2px,transparent 3px),radial-gradient(circle at 44% 76%,rgba(255,210,160,.13) 0 1.8px,transparent 2.6px);background-size:210px 190px,290px 260px,340px 300px;opacity:.5;animation:bok 96s linear infinite}
+@keyframes bok{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,-4%,0) scale(1.06)}}
+#cineFx .grade{background:linear-gradient(165deg,rgba(255,186,120,.10),rgba(24,44,92,.14) 60%,rgba(255,170,110,.08));mix-blend-mode:soft-light}
+@media (prefers-reduced-motion:reduce){.bglayer.on,#cineFx .haze,#cineFx .bokeh,#neon{animation:none}}
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true">
+  <img id="bdA" class="bdlayer" alt="">
+  <img id="bdB" class="bdlayer" alt="">
+  <div id="bdveil"></div>
+</div>
+<div id="frame">
+  <img id="bgA" class="bglayer" alt="">
+  <img id="bgB" class="bglayer" alt="">
+  <div class="scrim"></div>
+  <div class="vignette"></div><div id="cineFx"><div class="grade"></div><div class="haze"></div><div class="bokeh"></div></div>
+  <canvas id="burst"></canvas>
+
+  <header>
+    <div id="brand">మన ఆంధ్రా కుర్రాడు</div>
+    <div id="sub"><span id="topic">సినిమా &amp; GK</span> • <b id="prog">1 / 1</b></div>
+  </header>
+
+  <div id="stage">
+    <div id="qcard">
+      <div id="qemoji"></div>
+      <div id="qtext"></div>
+      <div id="ring" class="hide">
+        <svg width="100%" height="100%" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/>
+              <stop offset="100%" stop-color="#f0a91d"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="50" cy="50" r="42"/>
+          <circle class="prog" id="ringProg" cx="50" cy="50" r="42"/>
+        </svg>
+        <span id="tnum">20</span>
+      </div>
+    </div>
+
+    <ul id="opts">
+      <li data-i="0"><span class="badge">A</span><span class="txt"></span><span class="mk"></span></li>
+      <li data-i="1"><span class="badge">B</span><span class="txt"></span><span class="mk"></span></li>
+      <li data-i="2"><span class="badge">C</span><span class="txt"></span><span class="mk"></span></li>
+      <li data-i="3"><span class="badge">D</span><span class="txt"></span><span class="mk"></span></li>
+    </ul>
+  </div>
+
+  <div id="explain"></div>
+
+  <div id="commentzone">
+    <div id="neon"></div>
+    <div id="commenttag">లైవ్ కామెంట్స్ ఇక్కడ</div>
+  </div>
+
+  <div id="ctaline">సమాధానాలు కామెంట్స్‌లో పెట్టండి</div>
+  <div id="cta"><span class="bell">🔔</span><span>Subscribe చెయ్యండి<small>కొత్త క్విజ్ మిస్ అవ్వకండి</small></span></div>
+
+  <div id="start">
+    <div class="box">
+      <div id="chbrand">మన ఆంధ్రా కుర్రాడు</div>
+      <h1 id="startTitle">సినిమా &amp; GK క్విజ్</h1>
+      <p id="startSub">ప్రతి ప్రశ్నకు 20 సెకన్లు. సరైన సమాధానాన్ని కామెంట్‌లో పెట్టండి.</p>
+      <button id="startBtn">ప్రారంభించండి</button>
+    </div>
+  </div>
+  <div id="report"></div>
+</div>
+
+<script src="bank.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="manifest.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="sh.js?v=1"></script>
+<script src="games.js?v=1"></script>
+<script>
+/* keep the full-window backdrop on the same photo as the stage, with the same crossfade */
+(function () {
+  var pairs = [[document.getElementById("bgA"), document.getElementById("bdA")],
+               [document.getElementById("bgB"), document.getElementById("bdB")]];
+  if (!pairs[0][0] || !pairs[1][0] || !pairs[0][1] || !pairs[1][1]) return;
+
+  function apply(stage, back) {
+    var src = stage.getAttribute("src") || "";
+    var on = stage.classList.contains("on");
+    if (!src) { back.classList.remove("on"); return; }
+    if (back.getAttribute("src") === src) { back.classList.toggle("on", on); return; }
+    var probe = new Image();
+    probe.onload = function () { back.src = src; back.classList.toggle("on", on); };
+    probe.onerror = function () { };
+    probe.src = src;
+  }
+  function sync() { apply(pairs[0][0], pairs[0][1]); apply(pairs[1][0], pairs[1][1]); }
+
+  var mo = new MutationObserver(sync);
+  for (var i = 0; i < pairs.length; i++) {
+    mo.observe(pairs[i][0], { attributes: true, attributeFilter: ["src", "class"] });
+  }
+
+  var seed = (window.BANK && window.BANK.bgs && window.BANK.bgs[0]) || "";
+  if (seed) {
+    pairs[0][1].style.transition = "none";
+    pairs[0][1].src = seed;
+    pairs[0][1].classList.add("on");
+    void pairs[0][1].offsetWidth;
+    pairs[0][1].style.transition = "";
+  }
+  sync();
+})();
+</script>
+</body>
+</html>
