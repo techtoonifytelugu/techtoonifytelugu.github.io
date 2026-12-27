@@ -715,8 +715,17 @@
         var bi = (typeof it.bg === "number" ? it.bg : i) % bgs.length;
         if (el.scene.getAttribute("data-bg") !== String(bi)) {
           el.scene.setAttribute("data-bg", String(bi));
-          el.scene.src = bgs[bi];
+          var su = (window.sceneUrl ? window.sceneUrl(bi) : bgs[bi]);
+          if (su) {
+            el.scene.src = su;
+          } else if (window.wantScene) {
+            /* part still in flight: keep the previous scene showing, swap when it lands */
+            window.wantScene(bi, function (u) {
+              if (u && el.scene.getAttribute("data-bg") === String(bi)) el.scene.src = u;
+            });
+          }
         }
+        if (window.prefetchScene) window.prefetchScene(bi);
       }
     }
     el.foot.textContent = (i + 1) + " / " + ITEMS.length;
