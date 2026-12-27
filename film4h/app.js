@@ -565,7 +565,10 @@
       if (i === ans) li.classList.add("correct");
       else li.classList.add("wrong");
     });
-    if (it.ex) { el.explain.textContent = it.ex; el.explain.classList.add("on"); }
+    var exLine = (it.ex || "").trim();
+    /* the bank carries the bare category word as the "line" on many items; that is not a line */
+    if (exLine && exLine !== "సినిమా") { el.explain.textContent = exLine; el.explain.classList.add("on"); }
+    else { el.explain.textContent = ""; el.explain.classList.remove("on"); }
     /* measure again now the correct row has its reveal styling, so the panel sits under it */
     placeExplain();
     burst("ok");
