@@ -573,8 +573,11 @@
     /* the bank carries the bare category word as the "line" on many items; that is not a line */
     if (exLine && exLine !== "సినిమా") { el.explain.textContent = exLine; el.explain.classList.add("on"); }
     else { el.explain.textContent = ""; el.explain.classList.remove("on"); }
-    /* measure again now the correct row has its reveal styling, so the panel sits under it */
+    /* the tick/cross markers take width, so the text has to be fitted again now they are on
+       screen: without this a long answer is clipped at the pill edge on the reveal */
+    fitOpts();
     placeExplain();
+    requestAnimationFrame(function () { fitOpts(); placeExplain(); });
     burst("ok");
     requestAnimationFrame(burstLoop);
   }
