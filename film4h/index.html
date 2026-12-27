@@ -312,7 +312,10 @@
   #ctaline.on{opacity:1;transform:translate(-50%,0)}
 
   /* the nine-game band sits at the very bottom, full width */
-  #agwrap{position:absolute;left:4cqw;right:4cqw;top:85.2cqh;height:11.6cqh;z-index:3;
+  /* film4h keeps the counter bar along the bottom edge, so the band is trimmed to end
+     above it: 84.6 + 7.4 = 92.0cqh, the counter bar starts at 92.5cqh, the CTA pill
+     above the band ends at 84.0cqh */
+  #agwrap{position:absolute;left:4cqw;right:4cqw;top:84.6cqh!important;height:7.4cqh!important;z-index:3;
     border-radius:1.6cqh;overflow:hidden;
     box-shadow:0 1.2cqh 3cqh rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);
     background:rgba(4,8,18,.42)}
