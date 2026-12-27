@@ -329,6 +329,7 @@
       var t0 = performance.now();
       timerState.on = true;
       el.ring.classList.remove("hide");
+      el.ring.classList.remove("idle");
       el.tnum.textContent = String(Math.ceil(sec));
       function step() {
         /* measured from performance.now(), not the animation-frame timestamp: a frame
@@ -551,7 +552,10 @@
       li.style.display = opts[i] != null ? "" : "none";
     });
     fitOpts();
-    el.ring.classList.add("hide");
+    /* the ring is on screen from the moment the card appears: full, idle, not counting.
+       It only starts moving once the question and the four options have been read out. */
+    el.ring.classList.remove("hide");
+    el.ring.classList.add("idle");
     el.tnum.textContent = String(GUESS_SEC);
     el.ringProg.style.strokeDashoffset = 0;
     fitStage();
@@ -690,14 +694,22 @@
     }
     el.foot.textContent = (i + 1) + " / " + ITEMS.length;
 
-    // 1) question + options voiced
-    await playFile(qUrl(it.id), clipDur(it.id + "_q", it.q + " " + (it.o || []).join(" ")));
+    // 1) question + options voiced. The ring is visible and idle through this; if the clip is
+    //    missing or fails, a short floor keeps the beat so the run never jumps straight to the timer.
+    await Promise.all([
+      playFile(qUrl(it.id), clipDur(it.id + "_q", it.q + " " + (it.o || []).join(" "))),
+      wait(1200)
+    ]);
 
-    // 2) the 20 s guess window starts only after the question clip ends
+    // 2) the guess window starts only after the question and options have finished being read
     await startTimer(GUESS_SEC * SPEED);
     await wait(400);
     reveal(it);
-    await playFile(aUrl(it.id), clipDur(it.id + "_a", (it.ex || "") + " " + (it.o || [])[it.a]));
+    var aDur = clipDur(it.id + "_a", (it.ex || "") + " " + (it.o || [])[it.a]);
+    await playFile(aUrl(it.id), aDur);
+    /* if the guard fired before the answer clip really ended, hold until it does, so the
+       next question never talks over it */
+    await waitAudioEnd(audio.a, (aDur + 3) * 1000);
 
     await wait(300);
 
@@ -733,6 +745,21 @@
   }
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms * SPEED); }); }
+  /* hold until a still-playing clip ends, capped so a stuck element cannot stall the run */
+  function waitAudioEnd(a, capMs) {
+    return new Promise(function (res) {
+      if (!a || a.paused || a.ended) return res();
+      var done = false;
+      var t = setTimeout(fin, capMs);
+      function fin() {
+        if (done) return; done = true;
+        clearTimeout(t);
+        try { a.removeEventListener("ended", fin); } catch (e) {}
+        res();
+      }
+      a.addEventListener("ended", fin, { once: true });
+    });
+  }
   function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
   function avg(a) { return a.length ? sum(a) / a.length : 0; }
 
