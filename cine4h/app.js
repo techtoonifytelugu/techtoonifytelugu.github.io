@@ -816,6 +816,65 @@
     if (e.code === "Space" && !running) { el.start.classList.add("gone"); run(); }
   });
 
+  /* ---- QA hook: render one item's options and report overflow ---- */
+  function auditItem(i) {
+    var it = ITEMS[i];
+    if (!it) return null;
+    if (el.qemoji) {
+      var cue = it && it.c ? String(it.c) : "";
+      el.qemoji.textContent = cue;
+      el.qemoji.style.display = cue ? "block" : "none";
+    }
+    el.qtext.textContent = it.q || "";
+    var opts = it.o || [];
+    el.opts.forEach(function (li, k) {
+      var tx = li.querySelector(".txt");
+      if (tx) tx.style.fontSize = "";
+      li.style.fontSize = "";
+      li.style.display = opts[k] != null ? "" : "none";
+      if (tx) tx.textContent = opts[k] != null ? opts[k] : "";
+    });
+    fitOpts();
+    fitStage();
+    var bad = [];
+    el.opts.forEach(function (li, k) {
+      if (li.style.display === "none") return;
+      var tx = li.querySelector(".txt");
+      if (!tx) return;
+      var sw = tx.scrollWidth, cw = tx.clientWidth;
+      var liSh = li.scrollHeight, liCh = li.clientHeight;
+      if (sw > cw + 1 || liSh > liCh + 1) {
+        bad.push({k: k, letter: "ABCD".charAt(k), chars: (opts[k] || "").length,
+          text: opts[k] || "", sw: sw, cw: cw, liSh: liSh, liCh: liCh,
+          font: getComputedStyle(tx).fontSize});
+      }
+    });
+    var st = document.getElementById("stage");
+    var stOver = st ? (st.scrollHeight - st.clientHeight) : 0;
+    return {slot: i + 1, bad: bad, stageOverflow: stOver};
+  }
+  window.__optAudit = function (slot) { return auditItem(slot - 1); };
+  window.__optAuditAll = function () {
+    var fails = [], stageFails = [], n = 0;
+    for (var i = 0; i < ITEMS.length; i++) {
+      var r = auditItem(i);
+      if (!r) continue;
+      n++;
+      if (r.bad.length) fails.push({slot: r.slot, opts: r.bad});
+      if (r.stageOverflow > 1) stageFails.push({slot: r.slot, over: r.stageOverflow});
+    }
+    var f = document.getElementById("frame");
+    return {checked: n, frame: [f.clientWidth, f.clientHeight],
+      fails: fails, stageFails: stageFails};
+  };
+  window.__setFrame = function (w, h) {
+    var f = document.getElementById("frame");
+    f.style.width = w + "px";
+    f.style.height = h + "px";
+    void f.offsetWidth;
+    return [f.clientWidth, f.clientHeight];
+  };
+
   boot();
 })();
 
