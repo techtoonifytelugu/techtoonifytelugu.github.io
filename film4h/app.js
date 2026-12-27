@@ -447,6 +447,16 @@
 
      and past that the card grows. Nothing is ever ellipsized. */
 
+  function textWidth(tx) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(tx);
+      var w = r.getBoundingClientRect().width;
+      if (w > 0) return w;
+    } catch (e) {}
+    return tx.scrollWidth;
+  }
+
   function fitOpts() {
 
     el.opts.forEach(function (li) {
@@ -469,13 +479,15 @@
 
         var lh = parseFloat(getComputedStyle(tx).lineHeight) || 0;
 
-        var fits = tx.scrollWidth <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
+        /* measure the ink, not the box: a single unbreakable word overflows its box while
+           scrollWidth still reports the box width, which let long answers get clipped */
+        var fits = textWidth(tx) <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
 
         if (fits) break;
 
-        if (v <= 1.85) break;
+        if (v <= 1.45) break;
 
-        v = Math.max(1.85, v - 0.16);
+        v = Math.max(1.45, v - 0.16);
 
       }
 
