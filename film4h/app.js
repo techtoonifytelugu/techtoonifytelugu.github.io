@@ -447,14 +447,26 @@
 
      and past that the card grows. Nothing is ever ellipsized. */
 
-  function textWidth(tx) {
-    try {
-      var r = document.createRange();
-      r.selectNodeContents(tx);
-      var w = r.getBoundingClientRect().width;
-      if (w > 0) return w;
-    } catch (e) {}
-    return tx.scrollWidth;
+  /* the widest unbreakable piece of the text, measured in a detached nowrap probe:
+     a long single word overflows the pill while the element box and even a Range still
+     report the box width, which is how a long answer got clipped */
+  function widestToken(tx) {
+    var probe = tx.__probe;
+    if (!probe) {
+      probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;left:-9999px;top:-9999px;visibility:hidden;white-space:nowrap";
+      document.body.appendChild(probe);
+      tx.__probe = probe;
+    }
+    probe.style.font = getComputedStyle(tx).font;
+    var words = String(tx.textContent || "").split(/\s+/), w = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (!words[i]) continue;
+      probe.textContent = words[i];
+      var bw = probe.getBoundingClientRect().width;
+      if (bw > w) w = bw;
+    }
+    return w;
   }
 
   function fitOpts() {
@@ -481,7 +493,7 @@
 
         /* measure the ink, not the box: a single unbreakable word overflows its box while
            scrollWidth still reports the box width, which let long answers get clipped */
-        var fits = textWidth(tx) <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
+        var fits = widestToken(tx) <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
 
         if (fits) break;
 
