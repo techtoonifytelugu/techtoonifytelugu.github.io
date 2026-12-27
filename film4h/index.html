@@ -248,7 +248,9 @@
     backdrop-filter:blur(8px);
     opacity:0;transform:translateY(1.2cqh);
     transition:opacity .35s,transform .35s;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    white-space:normal;overflow:hidden;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    max-height:calc(2 * 1.3em + 2.0cqh);
     z-index:5;
   }
   #explain.on{opacity:1;transform:none}
