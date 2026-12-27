@@ -19,7 +19,7 @@
   var LIMIT = parseInt(QS.get("n") || "0", 10) || 0;
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 15;
   try { document.documentElement.setAttribute("data-guess", String(GUESS_SEC)); } catch (e) {}
-  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 4;
+  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 5;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
