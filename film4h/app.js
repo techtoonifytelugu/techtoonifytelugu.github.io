@@ -493,7 +493,7 @@
 
         /* measure the ink, not the box: a single unbreakable word overflows its box while
            scrollWidth still reports the box width, which let long answers get clipped */
-        var fits = widestToken(tx) <= tx.clientWidth + 1 && tx.scrollHeight <= lh * 2 + 2;
+        var fits = widestToken(tx) <= tx.clientWidth * 0.92 && tx.scrollHeight <= lh * 2 + 2;
 
         if (fits) break;
 
