@@ -366,6 +366,45 @@
 #cineFx .grade{background:linear-gradient(165deg,rgba(255,186,120,.10),rgba(24,44,92,.14) 60%,rgba(255,170,110,.08));mix-blend-mode:soft-light}
 @media (prefers-reduced-motion:reduce){.bglayer.on,#cineFx .haze,#cineFx .bokeh,#neon{animation:none}}
 
+  /* ---------- trendy ambient layer: neon aurora drift + light streak + floating dust ---------- */
+  #neonFx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.85}
+  #neonFx .aur{position:absolute;border-radius:50%;filter:blur(9cqw);will-change:transform,opacity}
+  #neonFx .a1{left:-28cqw;top:2cqh;width:86cqw;height:52cqh;background:radial-gradient(closest-side,rgba(120,90,255,.55),rgba(120,90,255,0) 72%);animation:aurA 26s ease-in-out infinite alternate}
+  #neonFx .a2{right:-32cqw;top:26cqh;width:92cqw;height:56cqh;background:radial-gradient(closest-side,rgba(0,200,255,.42),rgba(0,200,255,0) 72%);animation:aurB 33s ease-in-out infinite alternate}
+  #neonFx .a3{left:6cqw;bottom:-14cqh;width:78cqw;height:44cqh;background:radial-gradient(closest-side,rgba(255,90,190,.40),rgba(255,90,190,0) 72%);animation:aurC 29s ease-in-out infinite alternate}
+  @keyframes aurA{from{transform:translate3d(-6%,-3%,0) scale(1)}to{transform:translate3d(10%,6%,0) scale(1.18)}}
+  @keyframes aurB{from{transform:translate3d(8%,4%,0) scale(1.1)}to{transform:translate3d(-8%,-6%,0) scale(.94)}}
+  @keyframes aurC{from{transform:translate3d(4%,6%,0) scale(.96)}to{transform:translate3d(-6%,-4%,0) scale(1.16)}}
+  #dustFx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.5}
+  #dustFx .streak{position:absolute;top:-30%;left:-40%;width:180%;height:150%;
+    background:linear-gradient(112deg,transparent 42%,rgba(190,225,255,.16) 49%,rgba(255,240,210,.10) 53%,transparent 61%);
+    animation:streakSweep 13s ease-in-out infinite}
+  @keyframes streakSweep{0%,100%{transform:translate3d(-26%,0,0);opacity:0}18%{opacity:.9}50%{transform:translate3d(24%,0,0);opacity:.35}82%{opacity:.6}}
+  #dustFx .dust{position:absolute;inset:-12%;opacity:.6;
+    background-image:radial-gradient(circle,rgba(255,244,220,.55) 0 1.1px,transparent 2.2px),radial-gradient(circle,rgba(200,230,255,.45) 0 1.3px,transparent 2.6px);
+    background-size:110px 130px,170px 190px;background-position:0 0,60px 90px;
+    animation:dustRise 34s linear infinite}
+  @keyframes dustRise{from{transform:translate3d(0,0,0)}to{transform:translate3d(-3%,-14%,0)}}
+  #screen img{animation:sceneBreath 46s ease-in-out infinite alternate}
+  @keyframes sceneBreath{from{transform:scale(1.02)}to{transform:scale(1.12) translate3d(-1%,-1%,0)}}
+  /* mode buttons on the start card */
+  #modes{display:flex;gap:2.2cqw;justify-content:center;margin-top:2.2cqh;flex-wrap:wrap}
+  #modes a{font:600 4.1cqw/1 "Noto Sans Telugu",system-ui,sans-serif;text-decoration:none;color:#ffe9b8;
+    padding:1.5cqh 3.4cqw;border-radius:99px;border:1px solid rgba(255,215,106,.45);
+    background:linear-gradient(180deg,rgba(255,215,106,.16),rgba(255,215,106,.05));
+    box-shadow:0 0 2.6cqw rgba(255,183,51,.18) inset}
+  #modes a:active{transform:scale(.97)}
+  #modeInfo{margin-top:1.6cqh;font:500 3.5cqw/1.35 "Noto Sans Telugu",system-ui,sans-serif;color:rgba(255,255,255,.72)}
+  /* difficulty phase banner */
+  #phase{position:absolute;left:0;right:0;top:46cqh;z-index:9;text-align:center;pointer-events:none;
+    font:800 8.6cqw/1.1 "Noto Sans Telugu",system-ui,sans-serif;letter-spacing:.6cqw;
+    color:#fff3c4;text-shadow:0 0 2.4cqw rgba(255,183,51,.95),0 0 7cqw rgba(255,120,40,.65),0 .6cqh 1.6cqh rgba(0,0,0,.85);
+    opacity:0;transform:translateY(1.2cqh) scale(.96)}
+  #phase.on{animation:phaseIn 3.4s ease forwards}
+  @keyframes phaseIn{0%{opacity:0;transform:translateY(1.4cqh) scale(.94)}12%{opacity:1;transform:translateY(0) scale(1)}72%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-1cqh) scale(1.02)}}
+  @media (prefers-reduced-motion:reduce){#phase.on{animation:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){#neonFx .aur,#dustFx .streak,#dustFx .dust,#screen img{animation:none}}
+
   /* ---------- film4h: red curtain stage, framed scene, counter bar ---------- */
   #curtainL,#curtainR{position:absolute;top:0;bottom:0;width:13cqw;z-index:3;pointer-events:none;
     background:
@@ -472,7 +511,10 @@
   <div id="ctaline" hidden></div><div id="cta" hidden></div>
   <div class="scrim"></div>
   <div class="vignette"></div><div id="cineFx"><div class="grade"></div><div class="haze"></div><div class="bokeh"></div></div>
+  <div id="neonFx"><span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span></div>
+  <div id="dustFx"><span class="streak"></span><span class="dust"></span></div>
   <canvas id="burst"></canvas>
+  <div id="phase"></div>
 
   <header>
     <div id="brand">మన ఆంధ్రా కుర్రాడు</div>
@@ -529,7 +571,7 @@
   <div id="report"></div>
 </div>
 
-<script src="bank.js?v=6"></script>
+<script src="bank.js?v=8"></script>
 <script src="scenes.js?v=5"></script>
 <script src="audio.js?v=5"></script>
 <script src="manifest.js?v=5"></script>
@@ -569,6 +611,30 @@
     pairs[0][1].style.transition = "";
   }
   sync();
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('phase');
+  var start=document.getElementById('start');
+  var labels={easy:'EASY MODE',medium:'MEDIUM MODE',hard:'TOUGH MODE'};
+  var last=null;
+  function tick(){
+    if(!el||!start) return;
+    if(start.className.indexOf('gone')<0) return;
+    var it=(window.BANK&&window.BANK.items)||[];
+    var pg=document.getElementById('prog');
+    if(!pg) return;
+    var n=parseInt((pg.textContent||'').split('/')[0],10);
+    var cur=it[n-1]; if(!cur) return;
+    var d=cur.d||'medium';
+    if(d!==last){
+      last=d;
+      el.textContent=labels[d]||'';
+      el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    }
+  }
+  setInterval(tick,400);
 })();
 </script>
 </body>
