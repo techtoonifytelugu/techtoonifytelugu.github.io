@@ -669,6 +669,38 @@
   #opts li .mk{position:absolute!important;right:2cqw!important;top:50%!important;
     transform:translateY(-50%)!important;margin:0!important;padding-left:0!important}
 
+  /* ---------- bottom strip: YouTube-style action buttons ---------- */
+  #counter{justify-content:center!important;gap:0!important;padding:.55cqh 2.2cqw!important}
+  #actions{display:flex!important;align-items:center!important;justify-content:space-between!important;
+    width:100%!important;gap:1.4cqw!important}
+  .act{display:flex!important;align-items:center!important;justify-content:center!important;gap:1.1cqw!important;
+    font-size:1.62cqh!important;font-weight:800!important;line-height:1!important;color:#ffe9b8!important;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;
+    border:.26cqw solid rgba(255,209,102,.62)!important;border-radius:999px!important;
+    padding:.62cqh 2cqw!important;white-space:nowrap!important;
+    box-shadow:0 .4cqh 1.2cqh rgba(0,0,0,.45)!important}
+  .act .ic{width:2.5cqh!important;height:2.5cqh!important;flex:0 0 auto!important;fill:#ffd166!important}
+  .act.sub{background:linear-gradient(180deg,#ff4040,#c00d24)!important;border-color:#ffd98a!important;color:#fff!important}
+  .act.sub .ic{fill:#fff!important}
+  /* ---------- question counter: top right, ring moved to the top left ---------- */
+  #qcount{position:absolute!important;right:3.2cqw!important;top:1.5cqh!important;z-index:9!important;
+    background:rgba(6,10,20,.92)!important;border:.28cqw solid rgba(255,209,102,.62)!important;
+    border-radius:999px!important;padding:.5cqh 2.6cqw!important;
+    font-size:1.95cqh!important;font-weight:900!important;color:#fff!important;
+    box-shadow:0 .7cqh 1.8cqh rgba(0,0,0,.62)!important}
+  #qcount b{color:#fff!important}
+  #ring{left:3.2cqw!important;right:auto!important}
+
+  /* the countdown ring must stay legible on the photo at 390 px */
+  #ring{background:radial-gradient(circle at 50% 42%,#0b1322,#05080f 78%)!important;
+    box-shadow:0 0 0 .32cqw rgba(255,209,102,.85),0 .9cqh 2.6cqh rgba(0,0,0,.82),inset 0 0 2.2cqh rgba(60,200,255,.18)!important;
+    opacity:1!important}
+  #ring.idle{opacity:1!important}
+  #ring.hide{opacity:0!important}
+  #ring .track{stroke:rgba(190,240,255,.34)!important}
+  #ring .prog{filter:drop-shadow(0 0 .7cqh rgba(80,230,255,.95))!important}
+  #tnum{color:#fff!important;text-shadow:0 0 1cqh rgba(0,0,0,.95)!important}
+
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -737,7 +769,13 @@
   </div>
   <footer id="foot" style="display:none"></footer>
 
-  <div id="counter"><span class="cl">ట్రెండింగ్ టాపిక్స్ క్విజ్</span><span class="cm">కామెంట్ చేయండి</span><b id="prog">1 / 300</b></div>
+  <div id="counter"><div id="actions">
+    <span class="act"><svg class="ic" viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21h8.6a3 3 0 0 0 2.9-2.2l1.5-5A3 3 0 0 0 18.1 10H14V5.4A2.4 2.4 0 0 0 11.6 3L8 10z"/></svg><span>Like &amp; Share</span></span>
+    <span class="act"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.6L7 22v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg><span>Comments</span></span>
+    <span class="act sub"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a2.2 2.2 0 0 1 2.2 2.2v1A7.2 7.2 0 0 1 19.2 12v4.6l2 2.2V20H2.8v-1.2l2-2.2V12a7.2 7.2 0 0 1 5-6.8v-1A2.2 2.2 0 0 1 12 2zm-2.2 20h4.4a2.2 2.2 0 0 1-4.4 0z"/></svg><span>Subscribe</span></span>
+  </div></div>
+
+  <div id="qcount"><b id="prog">1 / 300</b></div>
 
   <div id="start">
     <div class="box">
