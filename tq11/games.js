@@ -41,8 +41,8 @@
        Percentages of the same stage give identical geometry everywhere. */
     wrap.style.left = '4%';
     wrap.style.right = 'auto';
-    wrap.style.top = '85.2%';
-    wrap.style.height = '11.6%';
+    wrap.style.top = '82.4%';
+    wrap.style.height = '9.0%';
     wrap.style.width = '92%';
     var old = wrap.querySelector('canvas');
     if (!cv) {
@@ -58,7 +58,7 @@
          The band is ~74 px tall on a phone, so the sprites as authored read as dust.
          Every shape keeps its position and its motion; size, stroke weight and glow
          are raised so the scene reads at 405 px wide. */
-      var BOOST = 2.2, LW = 1.5, GLOW = 1.9;
+      var BOOST = 2.6, LW = 1.8, GLOW = 2.3;
       function wrapMethod(name, adj) {
         var orig = ctx[name];
         if (typeof orig !== 'function') return;
@@ -601,6 +601,21 @@
          the CSS-pixel coordinate system onto it; without this the scene paints only
          the top-left corner of the buffer and reads as half the band on a phone */
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* a lit panel behind the game so the band reads as a scene, not a dark bar */
+      var rr = 6;
+      ctx.save();
+      ctx.beginPath();
+      if (ctx.roundRect) { ctx.roundRect(0.5, 0.5, W - 1, H - 1, rr); }
+      else { ctx.rect(0.5, 0.5, W - 1, H - 1); }
+      var pg = ctx.createLinearGradient(0, 0, 0, H);
+      pg.addColorStop(0, 'rgba(10,16,30,0.62)');
+      pg.addColorStop(1, 'rgba(6,10,20,0.80)');
+      ctx.fillStyle = pg;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,209,102,0.40)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
       cur.step(cur, dt);
       cur.draw(cur, ctx);
       /* a lit stage floor: one warm glow along the bottom of every game, so the band
@@ -611,9 +626,9 @@
       ctx.fillStyle = 'rgba(255,138,44,0.06)';
       ctx.fillRect(0, 0, W, H);
       var fg = ctx.createLinearGradient(0, H * 0.55, 0, H);
-      fg.addColorStop(0, 'rgba(255,150,40,0.02)');
-      fg.addColorStop(0.6, 'rgba(255,150,40,0.11)');
-      fg.addColorStop(1, 'rgba(255,170,60,0.22)');
+      fg.addColorStop(0, 'rgba(255,150,40,0.04)');
+      fg.addColorStop(0.6, 'rgba(255,150,40,0.16)');
+      fg.addColorStop(1, 'rgba(255,170,60,0.30)');
       ctx.fillStyle = fg;
       ctx.fillRect(0, H * 0.55, W, H * 0.45);
       ctx.globalCompositeOperation = 'source-over';
@@ -664,7 +679,13 @@
      question advances: paint a game as soon as the frame exists */
   function boot() {
     try {
-      if (!cur) { size(); nextGame(); }
+      if (cur) return;
+      size();
+      /* start on a scene that is fully lit from its first frame, so the band never
+         reads as an empty dark bar before the first question */
+      var i = 0;
+      for (var k = 0; k < GAMES.length; k++) { if (GAMES[k].name === 'ferris') { i = k; break; } }
+      begin(i);
     } catch (e) {}
   }
   if (document.readyState === 'loading') {
