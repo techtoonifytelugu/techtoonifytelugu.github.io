@@ -608,8 +608,8 @@
       if (ctx.roundRect) { ctx.roundRect(0.5, 0.5, W - 1, H - 1, rr); }
       else { ctx.rect(0.5, 0.5, W - 1, H - 1); }
       var pg = ctx.createLinearGradient(0, 0, 0, H);
-      pg.addColorStop(0, 'rgba(10,16,30,0.62)');
-      pg.addColorStop(1, 'rgba(6,10,20,0.80)');
+      pg.addColorStop(0, 'rgba(9,14,26,0.88)');
+      pg.addColorStop(1, 'rgba(5,9,18,0.94)');
       ctx.fillStyle = pg;
       ctx.fill();
       ctx.strokeStyle = 'rgba(255,209,102,0.40)';
