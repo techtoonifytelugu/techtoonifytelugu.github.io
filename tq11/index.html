@@ -647,6 +647,11 @@
       inset 0 0 4cqh rgba(0,0,0,.55),
       0 0 1.6vh 0 rgba(0,0,0,.55)!important;
   }
+  /* full bleed: the stage fills the viewport at any phone size instead of
+     letterboxing a locked 9:16 box, so there are no black bars top or bottom */
+  #frame{
+    width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;
+    max-width:none!important;max-height:none!important;border-radius:0!important}
   #phase{top:9.1cqh!important;font-size:4.5cqw!important;letter-spacing:.3cqw!important;line-height:1.1!important;
     color:#ffd98a!important;font-weight:900!important;z-index:3!important;
     text-shadow:0 0 .6cqh #000,0 .5cqh 1.2cqh rgba(0,0,0,.98)!important}
@@ -675,11 +680,11 @@
   #counter{justify-content:center!important;gap:0!important;padding:.55cqh 2.2cqw!important}
   #actions{display:flex!important;align-items:center!important;justify-content:space-between!important;
     width:100%!important;gap:1.4cqw!important}
-  .act{display:flex!important;align-items:center!important;justify-content:center!important;gap:1.1cqw!important;
-    font-size:1.62cqh!important;font-weight:800!important;line-height:1!important;color:#ffe9b8!important;
+  .act{display:flex!important;align-items:center!important;justify-content:center!important;gap:.9cqw!important;
+    font-size:min(1.62cqh,3.25vw)!important;font-weight:800!important;line-height:1!important;color:#ffe9b8!important;
     background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;
     border:.26cqw solid rgba(255,209,102,.62)!important;border-radius:999px!important;
-    padding:.62cqh 2cqw!important;white-space:nowrap!important;
+    padding:.55cqh 1.5cqw!important;white-space:nowrap!important;
     box-shadow:0 .4cqh 1.2cqh rgba(0,0,0,.45)!important}
   .act .ic{width:2.5cqh!important;height:2.5cqh!important;flex:0 0 auto!important;fill:#ffd166!important}
   .act.sub{background:linear-gradient(180deg,#ff4040,#c00d24)!important;border-color:#ffd98a!important;color:#fff!important}
@@ -790,13 +795,13 @@
   <div id="report"></div>
 </div>
 
-<script src="bank.js?v=4"></script>
-<script src="scenes.js?v=4"></script>
-<script src="audio.js?v=4"></script>
-<script src="manifest.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script src="sh.js?v=4"></script>
-<script src="games.js?v=4"></script>
+<script src="bank.js?v=6"></script>
+<script src="scenes.js?v=6"></script>
+<script src="audio.js?v=6"></script>
+<script src="manifest.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="sh.js?v=6"></script>
+<script src="games.js?v=6"></script>
 <script>
 /* keep the full-window backdrop on the same photo as the stage, with the same crossfade */
 (function () {
