@@ -1,0 +1,30 @@
+name: tq11-publish
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tq11-*.dat'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          set -e
+          ls tq11-*.dat | sort > parts.lst
+          n=$(wc -l < parts.lst)
+          echo "parts $n"
+          [ "$n" -ge 1 ] || { echo "waiting for parts"; exit 0; }
+          cat $(cat parts.lst) > /tmp/tq11.tar.gz
+          tar xzf /tmp/tq11.tar.gz -C .
+          echo "files in tq11: $(ls tq11 | wc -l)"
+          rm -f parts.lst tq11-*.dat
+          git config user.name "techtoonifytelugu"
+          git config user.email "techtoonifytelugu@users.noreply.github.com"
+          git add -A tq11
+          git add -A tq11-*.dat 2>/dev/null || true
+          git commit -m "tq11: publish trending topics quiz live" || exit 0
+          git push
