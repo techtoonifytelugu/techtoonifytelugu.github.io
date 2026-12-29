@@ -17,7 +17,7 @@ jobs:
           ls tq10-*.dat | sort > parts.lst
           n=$(wc -l < parts.lst)
           echo "parts $n"
-          [ "$n" = "2" ] || { echo "waiting for 2 parts"; exit 0; }
+          [ "$n" -ge 2 ] || { echo "waiting for parts"; exit 0; }
           cat $(cat parts.lst) > /tmp/tq10.tar.gz
           tar xzf /tmp/tq10.tar.gz -C .
           echo "files in tq10: $(ls tq10 | wc -l)"
