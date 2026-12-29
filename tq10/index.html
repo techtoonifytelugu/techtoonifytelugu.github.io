@@ -490,6 +490,93 @@
 
   #commentzone,#commenttag{display:none!important}
   #screen img{object-fit:cover;object-position:center;opacity:1}
+
+  /* ================= reference restyle: gold centred question, one colour option per row ================= */
+  #qcard{
+    position:relative!important;
+    flex:0 0 auto!important;
+    display:block!important;
+    background:rgba(10,14,26,.93)!important;
+    border:0!important;
+    border-radius:3cqh!important;
+    padding:1.6cqh 2.2cqw!important;
+    box-shadow:0 1.8cqh 4.4cqh rgba(0,0,0,.62)!important;
+  }
+  #qcard::before{display:none!important}
+  #ring{
+    position:absolute!important;
+    right:2.4cqw!important;
+    top:50%!important;
+    margin-top:-4.8cqh!important;
+    z-index:2;
+  }
+  #qtext{
+    flex:1!important;
+    padding:0 calc(8.6cqh + 2.4cqw)!important;
+    text-align:center!important;
+    justify-content:center!important;
+    font-size:2.55cqh!important;
+    font-weight:800!important;
+    line-height:1.3!important;
+    color:#ffd76a!important;
+    text-shadow:0 .35cqh 1.1cqh rgba(0,0,0,.9),0 0 2.2cqh rgba(255,183,51,.35)!important;
+  }
+  /* options: one per row, full width, dark bar with a round colour badge on the left */
+  #opts{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    grid-template-columns:none!important;
+    gap:1.05cqh!important;
+  }
+  #opts li{
+    min-height:5.2cqh!important;
+    width:100%!important;
+    gap:2.2cqw!important;
+    padding:.9cqh 3cqw .9cqh 1.6cqw!important;
+    background:rgba(10,14,26,.90)!important;
+    border:0!important;
+    border-radius:999px!important;
+    font-size:2.05cqh!important;
+    font-weight:800!important;
+    line-height:1.28!important;
+    box-shadow:0 1.1cqh 2.8cqh rgba(0,0,0,.5)!important;
+    backdrop-filter:blur(6px);
+  }
+  #opts li .badge{
+    width:4.2cqh!important;height:4.2cqh!important;
+    font-size:1.95cqh!important;font-weight:900!important;
+    box-shadow:none!important;
+  }
+  #opts li[data-i="0"] .badge{background:#3ad7f2!important;color:#08101e!important}
+  #opts li[data-i="1"] .badge{background:#ff4fc3!important;color:#fff!important}
+  #opts li[data-i="2"] .badge{background:#ffc23c!important;color:#08101e!important}
+  #opts li[data-i="3"] .badge{background:#a99bff!important;color:#08101e!important}
+  #opts li .txt{font-weight:800!important;text-shadow:0 .3cqh .9cqh rgba(0,0,0,.95)!important}
+  #opts li[data-i="0"] .txt{color:#8ee9ff!important}
+  #opts li[data-i="1"] .txt{color:#ffa9e3!important}
+  #opts li[data-i="2"] .txt{color:#ffdb92!important}
+  #opts li[data-i="3"] .txt{color:#d2caff!important}
+  /* reveal kept: right answer green with a tick, the rest red with crosses */
+  #opts li.correct{
+    opacity:1!important;
+    background:linear-gradient(135deg,rgba(37,211,102,.34),rgba(37,211,102,.12)),rgba(10,14,26,.93)!important;
+    border:.42cqw solid rgba(90,255,160,.95)!important;
+    box-shadow:0 0 0 .4cqh rgba(37,211,102,.28),0 0 4.2cqh rgba(37,211,102,.7)!important;
+  }
+  #opts li.correct .txt{color:#f2fff7!important}
+  #opts li.correct .mk{color:#7dffb0!important;font-size:2.8cqh!important}
+  #opts li.wrong{
+    opacity:.62!important;
+    border:.34cqw solid rgba(255,74,96,.85)!important;
+    box-shadow:0 .8cqh 2cqh rgba(0,0,0,.45),0 0 2cqh rgba(255,74,96,.28)!important;
+  }
+  #opts li.wrong .txt{color:#ffd2d8!important}
+  #opts li.wrong .mk{color:#ff8d9d!important;font-size:2.8cqh!important}
+  /* the mode banner rides over the framed scene, clear of the question and options */
+  #phase{top:19.4cqh!important;font-size:7cqw!important}
+  /* the engine places the explanation just under the options (placeExplain) */
+  #explain{font-size:1.95cqh!important}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
