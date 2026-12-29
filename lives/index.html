@@ -34,12 +34,14 @@ h1{
   background:linear-gradient(180deg,#fff6df 0%,#ffd479 55%,#e8a327 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.sub{margin:0;font-size:.82rem;color:var(--dim)}
+.sub{margin:0;font-size:.8rem;color:var(--dim)}
 h2{
   margin:16px 0 7px;font-size:.9rem;font-weight:700;color:#ffe6ae;
   display:flex;align-items:center;gap:8px;
 }
 h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.rule{margin:22px 0 2px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,212,121,.35),transparent)}
+.note{margin:8px 0 0;font-size:.73rem;color:#9c9081;text-align:center;line-height:1.45}
 .grid{display:flex;flex-direction:column;gap:7px}
 a.card{
   display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;
@@ -57,16 +59,15 @@ a.card:active{transform:scale(.985);background:rgba(255,212,121,.11);border-colo
 }
 .chip.n{color:#cfe8c8;background:rgba(140,220,150,.10);border-color:rgba(140,220,150,.20)}
 .when{font-size:.72rem;color:var(--dim);margin-left:2px}
-.date{margin-top:6px;font-size:.73rem;color:var(--dim)}
-.tag{margin-left:6px;font-size:.66rem;color:#ffb9c4;border:1px solid rgba(255,140,160,.3);
+.tag{margin-left:6px;font-size:.64rem;color:#ffb9c4;border:1px solid rgba(255,140,160,.3);
   border-radius:6px;padding:1px 5px;vertical-align:2px;white-space:nowrap}
 .play{
   flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 32% 28%,#ffe9b0,#f0a92a 62%,#b9760f);
   box-shadow:0 3px 12px rgba(240,169,42,.28);
 }
-.play svg{width:17px;height:17px;fill:#3a1a00;margin-left:2px}
-footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
+.play svg{width:16px;height:16px;fill:#3a1a00;margin-left:2px}
+footer{margin:24px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
 </style>
 </head>
 <body>
@@ -104,6 +105,13 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
 
   <h2>జనరల్ నాలెడ్జ్</h2>
   <div class="grid">
+    <a class="card" href="https://techtoonifytelugu.github.io/mixq/">
+      <div class="body">
+        <div class="name">మిక్స్డ్ క్విజ్</div>
+        <div class="meta"><span class="chip n">300 ప్రశ్నలు</span><span class="chip">≈ 4 గంటలు</span><span class="when">తేదీ: 26 డిసెంబర్ 2026</span></div>
+      </div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </a>
     <a class="card" href="https://techtoonifytelugu.github.io/quiz4h/">
       <div class="body">
         <div class="name">జనరల్ నాలెడ్జ్ క్విజ్ · 4 గంటలు</div>
@@ -118,13 +126,6 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </a>
-    <a class="card" href="https://techtoonifytelugu.github.io/mixq/">
-      <div class="body">
-        <div class="name">మిక్స్డ్ క్విజ్</div>
-        <div class="meta"><span class="chip n">300 ప్రశ్నలు</span><span class="chip">≈ 4 గంటలు</span><span class="when">తేదీ: 26 డిసెంబర్ 2026</span></div>
-      </div>
-      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-    </a>
     <a class="card" href="https://techtoonifytelugu.github.io/lq2/">
       <div class="body">
         <div class="name">మెమొరీ &amp; GK క్విజ్</div>
@@ -136,13 +137,6 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
       <div class="body">
         <div class="name">జాతీయాలు &amp; క్విజ్ షో</div>
         <div class="meta"><span class="chip n">209 ప్రశ్నలు</span><span class="when">తేదీ: 18 డిసెంబర్ 2026</span></div>
-      </div>
-      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-    </a>
-    <a class="card" href="https://techtoonifytelugu.github.io/gk/computer/">
-      <div class="body">
-        <div class="name">GK క్విజ్ షో</div>
-        <div class="meta"><span class="chip">రౌండ్లతో ఆటో ప్లే</span><span class="when">తేదీ: 18 నవంబర్ 2026</span></div>
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </a>
@@ -161,13 +155,6 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
       <div class="body">
         <div class="name">పొడుపు కథలు</div>
         <div class="meta"><span class="chip n">631 ప్రశ్నలు</span><span class="when">తేదీ: 11 డిసెంబర్ 2026</span></div>
-      </div>
-      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-    </a>
-    <a class="card" href="https://techtoonifytelugu.github.io/guess/computer/">
-      <div class="body">
-        <div class="name">గెస్ చెయ్యి గురు</div>
-        <div class="meta"><span class="chip">ఎమోజీ · జూమ్ ఫోటో రౌండ్లు</span><span class="when">తేదీలు: 5, 12 నవంబర్ 2026</span></div>
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </a>
@@ -213,7 +200,7 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
     </a>
     <a class="card" href="https://techtoonifytelugu.github.io/fmystery/">
       <div class="body">
-        <div class="name">అంతరిక్ష రహస్యాల క్విజ్<span class="tag">TechToonify Telugu</span></div>
+        <div class="name">అంతరిక్ష రహస్యాల క్విజ్<span class="tag">TechToonify</span></div>
         <div class="meta"><span class="chip n">150 ప్రశ్నలు</span><span class="when">తేదీ: 25 డిసెంబర్ 2026</span></div>
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -231,6 +218,17 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
     </a>
   </div>
 
+  <h2>టెక్నాలజీ</h2>
+  <div class="grid">
+    <a class="card" href="https://techtoonifytelugu.github.io/tq9/">
+      <div class="body">
+        <div class="name">ట్రెండీ టెక్ క్విజ్<span class="tag">TechToonify</span></div>
+        <div class="meta"><span class="chip n">753 ప్రశ్నలు</span><span class="when">తేదీ: 24 డిసెంబర్ 2026</span></div>
+      </div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </a>
+  </div>
+
   <h2>క్రికెట్ &amp; IPL</h2>
   <div class="grid">
     <a class="card" href="https://techtoonifytelugu.github.io/iplquiz/">
@@ -240,6 +238,12 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </a>
+  </div>
+
+  <div class="rule"></div>
+  <h2>నవంబర్ లైవ్స్</h2>
+  <p class="note">పాత బిల్డ్లు — ఇవి ఇంకా ఓపెన్ అవుతాయి</p>
+  <div class="grid">
     <a class="card" href="https://techtoonifytelugu.github.io/ipl/quiz-full2/">
       <div class="body">
         <div class="name">IPL ఫుల్ షో</div>
@@ -258,6 +262,20 @@ footer{margin:26px 0 4px;text-align:center;font-size:.74rem;color:#8d8172}
       <div class="body">
         <div class="name">క్రికెట్ క్విజ్ షో</div>
         <div class="meta"><span class="chip">ఈజీ → హార్డ్ రౌండ్లు</span><span class="when">తేదీలు: 4, 10, 17, 19 నవంబర్ 2026</span></div>
+      </div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </a>
+    <a class="card" href="https://techtoonifytelugu.github.io/gk/computer/">
+      <div class="body">
+        <div class="name">GK క్విజ్ షో</div>
+        <div class="meta"><span class="chip">రౌండ్లతో ఆటో ప్లే</span><span class="when">తేదీ: 18 నవంబర్ 2026</span></div>
+      </div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </a>
+    <a class="card" href="https://techtoonifytelugu.github.io/guess/computer/">
+      <div class="body">
+        <div class="name">గెస్ చెయ్యి గురు</div>
+        <div class="meta"><span class="chip">ఎమోజీ · జూమ్ ఫోటో రౌండ్లు</span><span class="when">తేదీలు: 5, 12 నవంబర్ 2026</span></div>
       </div>
       <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     </a>
