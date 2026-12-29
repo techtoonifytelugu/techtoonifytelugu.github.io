@@ -880,16 +880,32 @@
     }
     if (AUTO || SELFTEST) {
       el.start.classList.add("gone");
+      hideStartForGood();
       setTimeout(run, 300);
     }
   }
 
+  /* once the run starts the start screen must be gone from the layer, not just faded:
+     a translucent card over a still-composited overlay let its title and button ghost
+     through the question panel and the option rows. */
+  function hideStartForGood() {
+    if (!el.start) return;
+    el.start.setAttribute("aria-hidden", "true");
+    el.start.style.pointerEvents = "none";
+    setTimeout(function () {
+      el.start.style.display = "none";
+      el.start.style.visibility = "hidden";
+      el.start.style.opacity = "0";
+    }, 520);
+  }
+
   el.startBtn.addEventListener("click", function () {
     el.start.classList.add("gone");
+    hideStartForGood();
     run();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.code === "Space" && !running) { el.start.classList.add("gone"); run(); }
+    if (e.code === "Space" && !running) { el.start.classList.add("gone"); hideStartForGood(); run(); }
   });
 
   /* ---- QA hook: render one item's options and report overflow ---- */
