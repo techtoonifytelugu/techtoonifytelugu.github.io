@@ -1,0 +1,31 @@
+name: tq10-publish
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tq10-*.dat'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          set -e
+          ls tq10-*.dat | sort > parts.lst
+          n=$(wc -l < parts.lst)
+          echo "parts $n"
+          [ "$n" = "2" ] || { echo "waiting for 2 parts"; exit 0; }
+          cat $(cat parts.lst) > /tmp/tq10.tar.gz
+          tar xzf /tmp/tq10.tar.gz -C .
+          echo "files in tq10: $(ls tq10 | wc -l)"
+          ls -la tq10 | head -20
+          rm -f parts.lst tq10-*.dat
+          git config user.name "techtoonifytelugu"
+          git config user.email "techtoonifytelugu@users.noreply.github.com"
+          git add -A tq10
+          git add -A tq10-*.dat 2>/dev/null || true
+          git commit -m "tq10: publish trending topics quiz live" || exit 0
+          git push
