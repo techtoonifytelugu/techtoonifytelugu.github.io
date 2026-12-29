@@ -498,7 +498,7 @@
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
     display:block!important;
-    background:rgba(10,14,26,.93)!important;
+    background:var(--card-bg,rgba(10,14,26,.93))!important;
     border:0!important;
     border-radius:3cqh!important;
     padding:1.6cqh 2.2cqw!important;
@@ -518,10 +518,12 @@
     text-align:center!important;
     justify-content:center!important;
     font-size:2.55cqh!important;
-    font-weight:800!important;
+    font-weight:var(--q-weight,800)!important;
+    font-family:var(--q-family,"Baloo Tammudu 2","Noto Sans Telugu",sans-serif)!important;
+    letter-spacing:var(--q-track,.12cqw)!important;
     line-height:1.3!important;
-    color:#ffd76a!important;
-    text-shadow:0 .35cqh 1.1cqh rgba(0,0,0,.9),0 0 2.2cqh rgba(255,183,51,.35)!important;
+    color:var(--q-col,#ffd76a)!important;
+    text-shadow:0 .35cqh 1.1cqh rgba(0,0,0,.9),0 0 2.4cqh var(--q-glow,rgba(255,183,51,.35))!important;
   }
   /* options: one per row, full width, dark bar with a round colour badge on the left */
   #opts{
@@ -536,7 +538,7 @@
     width:100%!important;
     gap:2.2cqw!important;
     padding:.9cqh 3cqw .9cqh 1.6cqw!important;
-    background:rgba(10,14,26,.90)!important;
+    background:var(--row-bg,rgba(10,14,26,.90))!important;
     border:0!important;
     border-radius:999px!important;
     font-size:2.05cqh!important;
@@ -551,15 +553,15 @@
     font-size:1.95cqh!important;font-weight:900!important;
     box-shadow:none!important;
   }
-  #opts li[data-i="0"] .badge{background:#3ad7f2!important;color:#08101e!important}
-  #opts li[data-i="1"] .badge{background:#ff4fc3!important;color:#fff!important}
-  #opts li[data-i="2"] .badge{background:#ffc23c!important;color:#08101e!important}
-  #opts li[data-i="3"] .badge{background:#a99bff!important;color:#08101e!important}
+  #opts li[data-i="0"] .badge{background:var(--b1,#3ad7f2)!important;color:var(--bink,#08101e)!important}
+  #opts li[data-i="1"] .badge{background:var(--b2,#ff4fc3)!important;color:var(--bink,#08101e)!important}
+  #opts li[data-i="2"] .badge{background:var(--b3,#ffc23c)!important;color:var(--bink,#08101e)!important}
+  #opts li[data-i="3"] .badge{background:var(--b4,#a99bff)!important;color:var(--bink,#08101e)!important}
   #opts li .txt{font-weight:800!important;text-shadow:0 .3cqh .9cqh rgba(0,0,0,.95)!important}
-  #opts li[data-i="0"] .txt{color:#8ee9ff!important}
-  #opts li[data-i="1"] .txt{color:#ffa9e3!important}
-  #opts li[data-i="2"] .txt{color:#ffdb92!important}
-  #opts li[data-i="3"] .txt{color:#d2caff!important}
+  #opts li[data-i="0"] .txt{color:var(--t1,#8ee9ff)!important}
+  #opts li[data-i="1"] .txt{color:var(--t2,#ffa9e3)!important}
+  #opts li[data-i="2"] .txt{color:var(--t3,#ffdb92)!important}
+  #opts li[data-i="3"] .txt{color:var(--t4,#d2caff)!important}
   /* reveal kept: right answer green with a tick, the rest red with crosses */
   #opts li.correct{
     opacity:1!important;
@@ -579,7 +581,48 @@
   /* the mode banner rides over the framed scene, clear of the question and options */
   #phase{top:19.4cqh!important;font-size:7cqw!important}
   /* the engine places the explanation just under the options (placeExplain) */
-  #explain{font-size:1.95cqh!important}
+  #explain{font-size:1.95cqh!important;border-left-color:var(--ex-bar,#ffd76a)!important;color:var(--ex-col,#eaf1ff)!important}
+  /* palette cross-fade: colour follows the scene, no snap */
+  #qtext{transition:color .55s ease,text-shadow .55s ease,letter-spacing .55s ease}
+  #opts li{transition:background .55s ease,box-shadow .55s ease}
+  #opts li .txt{transition:color .55s ease}
+  #opts li .badge{transition:background .55s ease,color .55s ease}
+  #qcard{transition:background .55s ease,box-shadow .55s ease}
+  #explain{transition:color .55s ease,border-color .55s ease,opacity .35s,transform .35s}
+
+  /* ---------- per-scene themes: text and accents follow the photograph ---------- */
+  #frame[data-theme="0"]{ /* forest light rays: warm gold and amber */
+    --q-col:#ffd76a;--q-glow:rgba(255,183,51,.40);
+    --b1:#ffb347;--b2:#9be15d;--b3:#ffe066;--b4:#ff7a59;--bink:#1a1206;
+    --t1:#ffc46b;--t2:#b6f07a;--t3:#ffe98f;--t4:#ffa184;
+    --card-bg:rgba(20,14,6,.90);--row-bg:rgba(18,13,6,.88);
+    --ex-bar:#ffd76a;--ex-col:#ffedc4;
+    --q-weight:800;--q-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif;--q-track:.12cqw;
+  
+  #frame[data-theme="1"]{ /* gopuram at night: deep teal with gold */
+    --q-col:#ffe08a;--q-glow:rgba(255,209,102,.38);
+    --b1:#35d0d8;--b2:#ffd166;--b3:#7ee0c0;--b4:#b7a6ff;--bink:#04171a;
+    --t1:#7fe6ec;--t2:#ffe08a;--t3:#a9f2d8;--t4:#cdc0ff;
+    --card-bg:rgba(5,20,24,.92);--row-bg:rgba(5,18,22,.90);
+    --ex-bar:#35d0d8;--ex-col:#d8f6f8;
+    --q-weight:700;--q-family:"Noto Sans Telugu","Baloo Tammudu 2",sans-serif;--q-track:.08cqw;
+  
+  #frame[data-theme="2"]{ /* diyas: ember orange and cream */
+    --q-col:#ffcf8a;--q-glow:rgba(255,138,61,.42);
+    --b1:#ff8a3d;--b2:#ff5a5f;--b3:#ffc857;--b4:#ffe9c7;--bink:#221005;
+    --t1:#ffb07a;--t2:#ff9aa0;--t3:#ffdb8a;--t4:#fff3dd;
+    --card-bg:rgba(26,10,4,.92);--row-bg:rgba(24,9,4,.90);
+    --ex-bar:#ff8a3d;--ex-col:#ffe6cc;
+    --q-weight:800;--q-family:"Baloo Tammudu 2","Noto Sans Telugu",sans-serif;--q-track:.14cqw;
+  
+  #frame[data-theme="3"]{ /* neon street: magenta and cyan */
+    --q-col:#ff8ade;--q-glow:rgba(255,79,195,.45);
+    --b1:#35e0ff;--b2:#ff4fc3;--b3:#b6ff5a;--b4:#a99bff;--bink:#080a1a;
+    --t1:#8ff2ff;--t2:#ff9ee0;--t3:#d4ff9a;--t4:#cdc0ff;
+    --card-bg:rgba(9,6,22,.93);--row-bg:rgba(9,6,20,.91);
+    --ex-bar:#ff4fc3;--ex-col:#e8dcff;
+    --q-weight:600;--q-family:"Noto Sans Telugu","Baloo Tammudu 2",sans-serif;--q-track:.22cqw;
+  
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -590,7 +633,7 @@
   <img id="bdB" class="bdlayer" alt="">
   <div id="bdveil"></div>
 </div>
-<div id="frame">
+<div id="frame" data-theme="0">
   <img id="bgA" class="bglayer" alt="">
   <img id="bgB" class="bglayer" alt="">
   <div id="spotL"></div><div id="spotR"></div>
@@ -661,11 +704,11 @@
   <div id="report"></div>
 </div>
 
-<script src="bank.js?v=11"></script>
+<script src="bank.js?v=12"></script>
 <script src="scenes.js?v=6"></script>
 <script src="audio.js?v=7"></script>
 <script src="manifest.js?v=7"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 <script src="sh.js?v=3"></script>
 <script src="games.js?v=17"></script>
 <script>

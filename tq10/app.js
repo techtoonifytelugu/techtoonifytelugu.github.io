@@ -88,6 +88,11 @@
     var next = (it && typeof it.bg === "number") ? (((it.bg % n) + n) % n) : (((i % n) + n) % n);
     if (next === bgIdx) return;
     bgIdx = next;
+    /* the palette rides with the scene: same moment, cross-faded by CSS transitions */
+    try {
+      var fr = document.getElementById("frame") || document.body;
+      fr.setAttribute("data-theme", String(next % 4));
+    } catch (e) {}
     var f = BGS[next];
     var probe = new Image();
     probe.onload = function () {
