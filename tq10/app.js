@@ -307,6 +307,22 @@
   }
   sizeBurst();
   window.addEventListener("resize", sizeBurst);
+  /* the fit must follow the webfont and any viewport change, or the measured size
+     is the fallback font's and the Telugu text reflows past the card afterwards */
+  (function () {
+    var t = null;
+    function refit() {
+      if (t) clearTimeout(t);
+      t = setTimeout(function () { try { fitStage(); } catch (e) {} }, 120);
+    }
+    window.addEventListener("resize", refit);
+    window.addEventListener("orientationchange", refit);
+    if (document.fonts) {
+      try { document.fonts.ready.then(function () { try { fitStage(); } catch (e) {} }); } catch (e) {}
+      try { document.fonts.addEventListener("loadingdone", refit); } catch (e) {}
+    }
+    setTimeout(function () { try { fitStage(); } catch (e) {} }, 600);
+  })();
   function burst(kind) {
     var cols = kind === "ok" ? ["#25d366", "#8dffb8", "#ffffff", "#ffd76a"] : ["#ff4d5e", "#ff9d5c", "#ffffff"];
     for (var i = 0; i < 90; i++) {
@@ -456,12 +472,27 @@
     var pick = 2.2;
     for (var v = 3.4; v >= 2.2; v -= 0.05) {
       var r = worstLines(v);
-      if (r.lines <= 4 && r.over <= 1) { pick = v; break; }
+      if (r.lines <= 5 && r.over <= 1) { pick = v; break; }
     }
     probe.parentNode.removeChild(probe);
     try { fr.style.setProperty("--q-size", pick.toFixed(2) + "cqh"); } catch (e) {}
   }
   window.__fitQuestionGlobal = fitQuestionGlobal;
+  /* QA: walk the whole bank and report anything that clips (question ink past its
+     box, option text past its row, or the stage taller than its box) */
+  window.__auditAll = function () {
+    var out = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var r = auditItem(i);
+      if (!r) continue;
+      var q = el.qtext;
+      var qClip = q.scrollHeight - q.clientHeight;
+      if ((r.bad && r.bad.length) || r.stageOverflow > 1 || qClip > 1) {
+        out.push({ slot: r.slot, qClip: qClip, stage: r.stageOverflow, bad: r.bad });
+      }
+    }
+    return JSON.stringify({ total: ITEMS.length, issues: out });
+  };
 
   /* a long question is allowed four lines; past that the question text steps down so the
      card cannot push the options into the explanation band */
@@ -475,10 +506,10 @@
       var fs = parseFloat(cs.fontSize) || 20;
       var lh = parseFloat(cs.lineHeight) || fs * 1.28;
       var lines = Math.round(q.getBoundingClientRect().height / lh);
-      if (lines <= 4) return;
+      if (lines <= 5) return;
       var cqh = fs / fh * 100;
-      if (cqh <= 2.6) return;
-      q.style.fontSize = Math.max(2.6, cqh - 0.15).toFixed(2) + "cqh";
+      if (cqh <= 2.2) return;
+      q.style.fontSize = Math.max(2.2, cqh - 0.15).toFixed(2) + "cqh";
     }
   }
 
