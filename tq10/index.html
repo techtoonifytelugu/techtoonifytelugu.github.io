@@ -507,17 +507,24 @@
   #qcard::before{display:none!important}
   #ring{
     position:absolute!important;
-    right:2.4cqw!important;
-    top:50%!important;
-    margin-top:-4.8cqh!important;
-    z-index:2;
+    right:3.2cqw!important;
+    top:1.2cqh!important;
+    margin-top:0!important;
+    width:9.2cqh!important;height:9.2cqh!important;
+    padding:1.1cqh!important;
+    box-sizing:content-box!important;
+    border-radius:50%!important;
+    background:radial-gradient(circle at 50% 45%,rgba(6,10,20,.94),rgba(4,7,14,.80))!important;
+    box-shadow:0 0 0 .28cqw rgba(255,209,102,.55),0 .8cqh 2.2cqh rgba(0,0,0,.72)!important;
+    z-index:9!important;
   }
+  #ring #tnum{font-size:2.9cqh!important;line-height:1!important}
   #qtext{
     flex:1!important;
-    padding:0 calc(8.6cqh + 2.4cqw)!important;
+    padding:0 2.4cqw!important;
     text-align:center!important;
     justify-content:center!important;
-    font-size:2.55cqh!important;
+    font-size:var(--q-size,2.55cqh)!important;
     font-weight:var(--q-weight,800)!important;
     font-family:var(--q-family,"Baloo Tammudu 2","Noto Sans Telugu",sans-serif)!important;
     letter-spacing:var(--q-track,.12cqw)!important;
@@ -649,6 +656,18 @@
     box-shadow:0 1.6cqh 4.4cqh rgba(0,0,0,.65),inset 0 0 2cqh rgba(0,0,0,.35)!important}
   #opts li{background:var(--row-bg,rgba(10,14,26,.90))!important;
     box-shadow:0 .8cqh 2.2cqh rgba(0,0,0,.55)!important}
+
+  /* options: badge pinned left, mark pinned right, the answer text centred in the row */
+  #opts li{
+    position:relative!important;
+    justify-content:center!important;
+    padding:.9cqh calc(4.4cqh + 3cqw) .9cqh calc(4.4cqh + 3cqw)!important;
+  }
+  #opts li .badge{position:absolute!important;left:1.8cqw!important;top:50%!important;
+    transform:translateY(-50%)!important;margin:0!important}
+  #opts li .txt{flex:1 1 auto!important;text-align:center!important;max-width:100%!important}
+  #opts li .mk{position:absolute!important;right:2cqw!important;top:50%!important;
+    transform:translateY(-50%)!important;margin:0!important;padding-left:0!important}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

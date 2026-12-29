@@ -41,6 +41,14 @@
     report: $("#report"),
     bubu: $("#bubu"), bubuImg: $("#bubuImg"), bubuLine: $("#bubuLine"), bubuPick: $("#bubuPick")
   };
+  /* the countdown ring lives at the top-right of the screen, not in the question's text column,
+     so the question gets the card's full width */
+  try {
+    var __fr = document.getElementById("frame");
+    var __ring = document.getElementById("ring");
+    if (__fr && __ring && __ring.parentNode !== __fr) __fr.appendChild(__ring);
+  } catch (e) {}
+
 
   /* ---------------- progress ---------------- */
   var KEY = "qz3h:" + (BANK.id || "bank") + ":pos";
@@ -413,7 +421,49 @@
     el.opts.forEach(function (li) { li.classList.remove("pick"); });
   }
 
-  /* a long question is allowed three lines; past that the question text steps down so the
+
+  /* ---- auto-fit the question type to the longest question in the bank ----
+     One size for every question: the largest that keeps even the longest question
+     inside the card on four lines, with padding left on all four sides. */
+  function fitQuestionGlobal() {
+    var q = el.qtext, card = document.getElementById("qcard"), fr = document.getElementById("frame");
+    if (!q || !card || !fr) return;
+    var fh = fr.clientHeight || 640;
+    var avail = q.clientWidth;
+    if (!avail) return;
+    var items = (window.BANK && BANK.items) || [];
+    if (!items.length) return;
+    var probe = document.createElement("div");
+    var cs = getComputedStyle(q);
+    probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;text-align:center;" +
+      "font-family:" + cs.fontFamily + ";font-weight:" + cs.fontWeight + ";letter-spacing:" + cs.letterSpacing +
+      ";line-height:" + cs.lineHeight + ";width:" + avail + "px";
+    document.body.appendChild(probe);
+    var texts = [];
+    for (var i = 0; i < items.length; i++) { if (items[i] && items[i].q) texts.push(String(items[i].q)); }
+    function worstLines(cqh) {
+      probe.style.fontSize = (cqh / 100 * fh).toFixed(2) + "px";
+      var worst = 0, widest = 0;
+      for (var k = 0; k < texts.length; k++) {
+        probe.textContent = texts[k];
+        var lines = Math.round(probe.getBoundingClientRect().height / parseFloat(getComputedStyle(probe).lineHeight || 1));
+        if (lines > worst) worst = lines;
+        var over = probe.scrollWidth - probe.clientWidth;
+        if (over > widest) widest = over;
+      }
+      return { lines: worst, over: widest };
+    }
+    var pick = 2.2;
+    for (var v = 3.4; v >= 2.2; v -= 0.05) {
+      var r = worstLines(v);
+      if (r.lines <= 4 && r.over <= 1) { pick = v; break; }
+    }
+    probe.parentNode.removeChild(probe);
+    try { fr.style.setProperty("--q-size", pick.toFixed(2) + "cqh"); } catch (e) {}
+  }
+  window.__fitQuestionGlobal = fitQuestionGlobal;
+
+  /* a long question is allowed four lines; past that the question text steps down so the
      card cannot push the options into the explanation band */
   function capQuestion() {
     var fr = document.getElementById("frame");
@@ -425,7 +475,7 @@
       var fs = parseFloat(cs.fontSize) || 20;
       var lh = parseFloat(cs.lineHeight) || fs * 1.28;
       var lines = Math.round(q.getBoundingClientRect().height / lh);
-      if (lines <= 3) return;
+      if (lines <= 4) return;
       var cqh = fs / fh * 100;
       if (cqh <= 2.6) return;
       q.style.fontSize = Math.max(2.6, cqh - 0.15).toFixed(2) + "cqh";
@@ -514,6 +564,7 @@
 
 
   function fitStage() {
+    try { fitQuestionGlobal(); } catch (e) {}
     fitStageInner();
     capQuestion();
     placeExplain();
