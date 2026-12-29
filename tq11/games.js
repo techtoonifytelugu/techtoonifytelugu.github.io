@@ -659,4 +659,18 @@
   window.__agList = function () { return GAMES.map(function (g) { return g.name; }).join(','); };
 
   window.addEventListener('resize', function () { if (cur) size(); });
+
+  /* the band must read as a game from the first frame, not only once the first
+     question advances: paint a game as soon as the frame exists */
+  function boot() {
+    try {
+      if (!cur) { size(); nextGame(); }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 50); });
+  } else {
+    setTimeout(boot, 50);
+  }
+  setTimeout(boot, 400);
 })();
