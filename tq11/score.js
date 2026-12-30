@@ -2,11 +2,11 @@
    The page answers every question itself, so these are counted from what it knows:
    score    - questions revealed so far in this run
    streak   - consecutive reveals whose correct answer was the same letter as the one before
-   trophies - hard-level questions revealed so far
+   trophies - the best streak so far in this run (the record it is chasing)
    They reset when a run starts again (counter goes back to 1 / N). */
 (function () {
   var wrap, box, els;
-  var seen = {}, lastN = 0, score = 0, streak = 0, best = 0, trophies = 0, prevLetter = null;
+  var seen = {}, lastN = 0, score = 0, streak = 0, best = 0, prevLetter = null;
 
   function build() {
     wrap = document.getElementById('agwrap');
@@ -44,11 +44,11 @@
     if (!els) return;
     els[0].textContent = String(score);
     els[1].textContent = String(streak);
-    els[2].textContent = String(trophies);
+    els[2].textContent = String(best);
   }
 
   function reset() {
-    seen = {}; score = 0; streak = 0; trophies = 0; prevLetter = null; paint();
+    seen = {}; score = 0; streak = 0; best = 0; prevLetter = null; paint();
   }
 
   function tick() {
@@ -70,7 +70,7 @@
     score++;
     if (prevLetter !== null && it.a === prevLetter) streak++; else streak = 1;
     prevLetter = it.a;
-    if (it.d === 'hard') trophies++;
+    if (streak > best) best = streak;
     paint();
   }
 
