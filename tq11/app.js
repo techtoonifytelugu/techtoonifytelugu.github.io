@@ -628,7 +628,11 @@
     var baseQ = 3.5, baseO = 2.75;
     function setText(k) {
       el.qtext.style.fontSize = (baseQ * k).toFixed(2) + "cqh";
-      el.opts.forEach(function (x) { x.style.fontSize = (baseO * k).toFixed(2) + "cqh"; });
+      el.opts.forEach(function (x) {
+        x.style.fontSize = (baseO * k).toFixed(2) + "cqh";
+        var t = x.querySelector(".txt");
+        if (t) t.style.fontSize = (baseO * k).toFixed(2) + "cqh";
+      });
     }
     function over() { return st.scrollHeight - st.clientHeight; }
     var i, guard;
