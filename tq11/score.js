@@ -1,10 +1,16 @@
 /* ===== band tally: how many correct answers have landed on each letter =====
    The page answers every question itself, so the only thing it can honestly count is
    where the correct option sits. Viewers guess along and watch the A/B/C/D pattern.
-   The tally resets when a run starts again (counter goes back to 1 / N). */
+
+   The tally is derived, not accumulated: it is recomputed from the bank for every
+   question the run has already reached, plus the one on screen once its reveal is up.
+   That makes it survive a reload (it always agrees with the 1 / N counter, which
+   resumes from the saved position) and it cannot miss a question on a fast stretch,
+   because it is recomputed on every DOM change rather than sampled on a timer. */
 (function () {
-  var wrap, box, vals;
-  var seen = {}, lastN = 0, tally = [0, 0, 0, 0];
+  var wrap, box, vals, items;
+  var lastPaint = '';
+
   var COLS = ['#ffb347', '#9be15d', '#ffe066', '#ff7a59'];
   var LET = ['A', 'B', 'C', 'D'];
 
@@ -35,33 +41,58 @@
     return true;
   }
 
-  function paint() {
-    if (!vals) return;
-    for (var i = 0; i < 4; i++) vals[i].textContent = String(tally[i]);
+  function bank() {
+    if (!items) items = (window.BANK && window.BANK.items) || null;
+    return items;
   }
 
-  function reset() { seen = {}; tally = [0, 0, 0, 0]; paint(); }
+  /* how many correct answers so far: every question before the current one, plus the
+     current one once its correct option is marked */
+  function counts(n) {
+    var it = bank();
+    var t = [0, 0, 0, 0];
+    if (!it) return t;
+    var upTo = n - 1;                                  /* questions before this one */
+    if (document.querySelector('#opts li.correct')) upTo = n;   /* include this one */
+    if (upTo > it.length) upTo = it.length;
+    for (var i = 0; i < upTo; i++) {
+      var a = it[i] && it[i].a;
+      if (typeof a === 'number' && a >= 0 && a < 4) t[a]++;
+    }
+    return t;
+  }
 
-  function tick() {
-    if (!document.getElementById('bandtally')) build();
+  function paint() {
+    if (!vals) return;
     var prog = document.getElementById('prog');
-    if (!prog || !vals) return;
+    if (!prog) return;
     var m = /(\d+)\s*\/\s*(\d+)/.exec(prog.textContent || '');
     if (!m) return;
     var n = parseInt(m[1], 10);
     if (!n) return;
-    if (n < lastN) reset();
-    lastN = n;
-    if (!document.querySelector('#opts li.correct')) return;
-    if (seen[n]) return;
-    var it = window.BANK && window.BANK.items && window.BANK.items[n - 1];
-    if (!it || typeof it.a !== 'number') return;
-    seen[n] = 1;
-    tally[it.a]++;
-    paint();
+    var t = counts(n);
+    var key = t.join(',');
+    if (key === lastPaint) return;
+    lastPaint = key;
+    for (var i = 0; i < 4; i++) vals[i].textContent = String(t[i]);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 60); });
-  else setTimeout(build, 60);
-  setInterval(tick, 400);
+  function boot() {
+    if (!document.getElementById('bandtally')) build();
+    paint();
+    /* every reveal, every question change, every resume: recompute from the DOM */
+    try {
+      var mo = new MutationObserver(function () { paint(); });
+      var opts = document.getElementById('opts');
+      var prog = document.getElementById('prog');
+      if (opts) mo.observe(opts, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true, characterData: true });
+      if (prog) mo.observe(prog, { subtree: true, childList: true, characterData: true });
+      mo.observe(document.getElementById('frame') || document.body, { subtree: true, childList: true, characterData: true });
+    } catch (e) {}
+    /* safety net only: the observer above does the real work */
+    setInterval(paint, 1500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 60); });
+  else setTimeout(boot, 60);
 })();
