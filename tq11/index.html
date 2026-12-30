@@ -598,6 +598,10 @@
   #explain{transition:color .55s ease,border-color .55s ease,opacity .35s,transform .35s}
 
   /* ---------- per-scene themes: text and accents follow the photograph ---------- */
+  @media (min-aspect-ratio:0.5626){
+    html,body{background:#000!important;background-image:none!important}
+    #backdrop{display:none!important}
+  }
   #frame[data-theme="0"]{ /* forest light rays: warm gold and amber */
     --q-col:#ffd76a;--q-glow:rgba(255,183,51,.40);
     --b1:#ffb347;--b2:#9be15d;--b3:#ffe066;--b4:#ff7a59;--bink:#1a1206;
@@ -649,9 +653,14 @@
   }
   /* full bleed: the stage fills the viewport at any phone size instead of
      letterboxing a locked 9:16 box, so there are no black bars top or bottom */
+  /* 9:16 lock: on any viewport wider than 9:16 the stage keeps a 9:16 column,
+     centred with black bars either side. A phone (narrower than 9:16) and a
+     1080x1920 OBS browser source stay exactly full-bleed, unchanged. */
   #frame{
-    width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;
-    max-width:none!important;max-height:none!important;border-radius:0!important}
+    width:min(100vw, calc(100dvh * 0.5625))!important;
+    height:100dvh!important;aspect-ratio:auto!important;
+    max-width:none!important;max-height:none!important;border-radius:0!important;
+    flex:none!important}
   #phase{top:9.1cqh!important;font-size:4.5cqw!important;letter-spacing:.3cqw!important;line-height:1.1!important;
     color:#ffd98a!important;font-weight:900!important;z-index:3!important;
     text-shadow:0 0 .6cqh #000,0 .5cqh 1.2cqh rgba(0,0,0,.98)!important}
@@ -795,13 +804,13 @@
   <div id="report"></div>
 </div>
 
-<script src="bank.js?v=14"></script>
-<script src="scenes.js?v=14"></script>
-<script src="audio.js?v=14"></script>
-<script src="manifest.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="sh.js?v=14"></script>
-<script src="games.js?v=15"></script>
+<script src="bank.js?v=16"></script>
+<script src="scenes.js?v=16"></script>
+<script src="audio.js?v=16"></script>
+<script src="manifest.js?v=16"></script>
+<script src="app.js?v=16"></script>
+<script src="sh.js?v=16"></script>
+<script src="games.js?v=16"></script>
 <script>
 /* keep the full-window backdrop on the same photo as the stage, with the same crossfade */
 (function () {
