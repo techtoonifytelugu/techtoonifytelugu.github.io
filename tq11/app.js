@@ -601,6 +601,22 @@
     placeExplain();
   }
 
+  /* Rows have a cqh min-height and padding that font shrinking cannot beat, so on short
+     screens the whole option block is scaled into the room left between the card and the
+     stage's bottom edge (which sits above the game band). */
+  function scaleOptsToFit(st) {
+    var oEl = document.getElementById("opts");
+    if (!oEl) return;
+    oEl.style.transform = "";
+    var oR = oEl.getBoundingClientRect(), sR = st.getBoundingClientRect();
+    if (!oR.height) return;
+    var avail = sR.bottom - oR.top;
+    if (oR.bottom <= sR.bottom + 1) return;
+    var k = Math.max(0.6, avail / oR.height);
+    oEl.style.transformOrigin = "top center";
+    oEl.style.transform = "scale(" + k.toFixed(3) + ")";
+  }
+
   function fitStageInner() {
     var st = document.getElementById("stage");
     if (!st) return;
@@ -624,6 +640,9 @@
         if (over() <= 1) return;
         k0 = k0 * Math.max(0.72, Math.min(0.98, st.clientHeight / Math.max(1, st.scrollHeight)));
       }
+      /* last resort on short screens: the rows have a cqh min-height that text
+         shrinking cannot beat, so scale the option block into the room that is left */
+      scaleOptsToFit(st);
       return;
     }
     /* emoji items: the emoji takes about a fifth of the question area, then it and
@@ -647,6 +666,7 @@
       emPx -= 1;
       em.style.fontSize = emPx + "px";
     }
+    scaleOptsToFit(st);
   }
 
   function showItem(it) {
