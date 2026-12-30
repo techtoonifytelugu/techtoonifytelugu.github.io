@@ -7,7 +7,12 @@
    randomised inside each game (speed, palette, layout). Each game is a small scene with
    real motion and a clear win-or-crash beat, drawn into the same #agwrap band. */
 (function () {
-  var wrap = null, cv = null, ctx = null, W = 0, H = 0, dpr = 1;
+  var wrap = null, cv = null, ctx = null, W = 0, H = 0, dpr = 1, k = 1;
+  /* every game is authored for a 76 px tall band; the whole scene is scaled by
+     k = bandHeight / 76 so a 1080x1920 OBS source renders the same composition
+     as a phone, just larger (absolute sprite sizes used to stay phone-sized while
+     the band grew, so at 1080x1920 the games thinned out to a few faint specks) */
+  var DESIGN_H = 76;
   var raf = 0, cur = null, curIdx = -1, t = 0, last = 0;
 
   /* the band lives inside a dark cinematic page: deep navy base, amber and warm-cream
@@ -114,7 +119,10 @@
     if (cv.style.height !== '100%') cv.style.height = '100%';
     var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
     if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
-    if (W !== w || H !== h) { W = w; H = h; return true; }
+    /* design space: fixed 76 units tall, however many CSS pixels the band is */
+    k = h / DESIGN_H;
+    var dw = w / k, dh = h / k;
+    if (W !== dw || H !== dh) { W = dw; H = dh; return true; }
     return false;
   }
 
@@ -600,7 +608,7 @@
       /* the backing store is dpr times the CSS box, so every frame starts by mapping
          the CSS-pixel coordinate system onto it; without this the scene paints only
          the top-left corner of the buffer and reads as half the band on a phone */
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
       /* a lit panel behind the game so the band reads as a scene, not a dark bar */
       var rr = 6;
       ctx.save();
