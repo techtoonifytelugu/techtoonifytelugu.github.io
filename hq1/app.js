@@ -722,6 +722,9 @@
   /* ---------------- welcome interstitial: every 4th question, after the answer ---------------- */
   var WELCOME_TEXT = "\u0c2e\u0c40\u0c30\u0c41 \u0c32\u0c48\u0c35\u0c4d \u0c15\u0c3f \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c17\u0c3e \u0c35\u0c1a\u0c4d\u0c1a\u0c3e\u0c30\u0c3e? \u0c05\u0c2f\u0c3f\u0c24\u0c47 \u0c2e\u0c40 \u0c05\u0c02\u0c26\u0c30\u0c3f\u0c15\u0c40 \u0c39\u0c3e\u0c30\u0c4d\u0c1f\u0c4d \u0c2b\u0c41\u0c32\u0c4d \u0c35\u0c46\u0c32\u0c4d\u0c15\u0c2e\u0c4d! \u0c2e\u0c40 \u0c35\u0c3f\u0c32\u0c41\u0c35\u0c48\u0c28 \u0c1c\u0c35\u0c3e\u0c2c\u0c41\u0c32\u0c28\u0c41 \u0c15\u0c3e\u0c2e\u0c46\u0c02\u0c1f\u0c4d\u0c38\u0c4d \u0c32\u0c4b \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f. \u0c2e\u0c40\u0c30\u0c41 \u0c15\u0c42\u0c21\u0c3e \u0c08 \u0c15\u0c4d\u0c35\u0c3f\u0c1c\u0c4d \u0c32\u0c4b \u0c2a\u0c3e\u0c32\u0c4d\u0c17\u0c4a\u0c28\u0c02\u0c21\u0c3f.";
   var WELCOME_SEC = 9.1;
+  /* this pack has no shared voice lines (welcome / CTA / comments), so those beats would be
+     silent dead air on stream: run them only when a shared clip actually exists */
+  var SHARED_BEATS = !!(MAN.shared && Object.keys(MAN.shared).length);
   var wcard = null, wtext = null;
 
   function buildWelcome() {
@@ -867,12 +870,12 @@
     await wait(300);
 
     // 3b) welcome for viewers who just joined: after every 4th answer, never on the last item
-    if ((i + 1) % 4 === 0 && !lastItem) {
+    if (SHARED_BEATS && (i + 1) % 4 === 0 && !lastItem) {
       await showWelcome();
     }
 
     // 4) CTA every 3rd
-    if ((i + 1) % 3 === 0) {
+    if (SHARED_BEATS && (i + 1) % 3 === 0) {
       el.cta.classList.add("on");
       await holdOrPlay("cta", (MAN.shared && MAN.shared.cta) || 5);
       el.cta.classList.remove("on");
@@ -880,7 +883,7 @@
     }
 
     // 5) answers-in-comments line every 5th
-    if ((i + 1) % 6 === 0) {
+    if (SHARED_BEATS && (i + 1) % 6 === 0) {
       el.ctaLine.classList.add("on");
       await holdOrPlay("comments", (MAN.shared && MAN.shared.comments) || 4);
       el.ctaLine.classList.remove("on");
