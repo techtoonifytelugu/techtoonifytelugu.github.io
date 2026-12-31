@@ -244,9 +244,9 @@
     return wait(sec * 1000);
   }
   function clipKey(url) {
-    var m = url.match(/audio\/q\/(.+)_(q|a)\.mp3$/);
+    var m = url.match(/audio\/q\/(.+)_(q|a)\.mp3(?:\?.*)?$/);
     if (m) return m[1] + "_" + m[2];
-    m = url.match(/audio\/sh\/(.+)\.mp3$/);
+    m = url.match(/audio\/sh\/(.+)\.mp3(?:\?.*)?$/);
     if (m) return m[1];
     return null;
   }
@@ -811,10 +811,13 @@
   /* ---------------- main loop ---------------- */
   var idx = 0, running = false, cycles = [], itemStart = 0, totalStart = 0;
 
-  function qUrl(id) { return "audio/q/" + id + "_q.mp3"; }
-  function oUrl(id) { return "audio/q/" + id + "_o.mp3"; }
-  function aUrl(id) { return "audio/q/" + id + "_a.mp3"; }
-  function sUrl(n) { return "audio/sh/" + n + ".mp3"; }
+  /* clips are cached hard by the browser and the CDN, so every url carries the audio
+     version: a re-recorded clip must never lose to a copy already on a phone */
+  var AUDV = "?v=2";
+  function qUrl(id) { return "audio/q/" + id + "_q.mp3" + AUDV; }
+  function oUrl(id) { return "audio/q/" + id + "_o.mp3" + AUDV; }
+  function aUrl(id) { return "audio/q/" + id + "_a.mp3" + AUDV; }
+  function sUrl(n) { return "audio/sh/" + n + ".mp3" + AUDV; }
 
   async function runItem(it, i, lastItem) {
     itemStart = performance.now();
