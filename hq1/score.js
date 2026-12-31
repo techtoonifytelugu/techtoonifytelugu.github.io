@@ -133,6 +133,12 @@
     return n >= 1;
   }
 
+  /* a textContent write inside the observed subtree fires the observer again; writing only
+     when the value really changed keeps the loop closed */
+  function set(node, txt) {
+    if (node && node.textContent !== txt) node.textContent = txt;
+  }
+
   function paintHud(n) {
     if (!hud) return;
     var it = bank() || [];
@@ -158,10 +164,10 @@
       } else { t0 = stored; }
     }
     var el = (Date.now() - t0) / 1000;
-    hudVals.hudTime.textContent = fmt(el);
     var done = n - 1;
-    hudVals.hudPace.textContent = done >= 1 ? Math.round(el / done) + 'సె' : '-';
-    hudVals.hudLeft.textContent = String(Math.max(0, it.length - n));
+    set(hudVals.hudTime, fmt(el));
+    set(hudVals.hudPace, done >= 1 ? Math.round(el / done) + 'సె' : '-');
+    set(hudVals.hudLeft, String(Math.max(0, it.length - n)));
   }
 
   function boot() {
@@ -174,7 +180,8 @@
       var prog = document.getElementById('prog');
       if (opts) mo.observe(opts, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true, characterData: true });
       if (prog) mo.observe(prog, { subtree: true, childList: true, characterData: true });
-      mo.observe(document.getElementById('frame') || document.body, { subtree: true, childList: true, characterData: true });
+      /* deliberately NOT the whole #frame: the readouts write into it, and observing the
+         subtree they write to made every paint schedule another paint (page lock-up) */
     } catch (e) {}
     /* safety net only: the observer above does the real work */
     setInterval(paint, 1500);
