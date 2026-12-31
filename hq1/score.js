@@ -1,18 +1,32 @@
-/* ===== band tally: how many correct answers have landed on each letter =====
-   The page answers every question itself, so the only thing it can honestly count is
-   where the correct option sits. Viewers guess along and watch the A/B/C/D pattern.
+/* ===== band scoreboard =====
+   Two readouts sit just above the games band, one at each side:
 
-   The tally is derived, not accumulated: it is recomputed from the bank for every
-   question the run has already reached, plus the one on screen once its reveal is up.
-   That makes it survive a reload (it always agrees with the 1 / N counter, which
-   resumes from the saved position) and it cannot miss a question on a fast stretch,
-   because it is recomputed on every DOM change rather than sampled on a timer. */
+   right (#bandtally) - how many correct answers have landed on each letter. The page answers
+   every question itself, so the only thing it can honestly count is where the correct option
+   sits; viewers guess along and watch the A/B/C/D pattern.
+
+   left (#bandhud) - three live counters: time on air, pace (seconds per question) and how many
+   questions are still to come. All three are measured from the run itself (clock since the run
+   started, divided by the questions already answered), never invented, and the clock ticks every
+   second so the strip is visibly alive.
+
+   The tally is derived, not accumulated: it is recomputed from the bank for every question the
+   run has already reached, plus the one on screen once its reveal is up. That makes it survive a
+   reload (it always agrees with the 1 / N counter, which resumes from the saved position) and it
+   cannot miss a question on a fast stretch, because it is recomputed on every DOM change rather
+   than sampled on a timer. */
 (function () {
   var wrap, box, vals, items;
+  var hud, hudVals = {}, hudOn = false;
   var lastPaint = '';
+  var TKEY = null, t0 = 0;
 
   var COLS = ['#ffb347', '#9be15d', '#ffe066', '#ff7a59'];
   var LET = ['A', 'B', 'C', 'D'];
+
+  function bankId() {
+    return (window.BANK && window.BANK.id) || 'bank';
+  }
 
   function build() {
     /* the tally sits just above the band, not on top of the game: the band belongs to the
@@ -27,8 +41,17 @@
       'font:800 1.5cqh/1 "Noto Sans Telugu",system-ui,sans-serif;font-variant-numeric:tabular-nums;' +
       'box-shadow:0 .3cqh .8cqh rgba(0,0,0,.45)}' +
       '#bandtally i{font-style:normal;font-size:1.5cqh;line-height:1}' +
-      '#bandtally b{color:#fff;font-size:1.55cqh}';
+      '#bandtally b{color:#fff;font-size:1.55cqh}' +
+      '#bandhud{position:absolute;bottom:18.6%;left:4.6%;z-index:6;display:none;gap:.55cqw;pointer-events:none}' +
+      '#bandhud.on{display:flex}' +
+      '#bandhud span{display:inline-flex;align-items:baseline;gap:.45cqw;padding:.3cqh 1.1cqw;border-radius:999px;' +
+      'background:rgba(6,10,20,.66);border:.2cqw solid rgba(120,220,255,.40);' +
+      'font:800 1.35cqh/1 "Noto Sans Telugu",system-ui,sans-serif;font-variant-numeric:tabular-nums;' +
+      'box-shadow:0 .3cqh .8cqh rgba(0,0,0,.45)}' +
+      '#bandhud i{font-style:normal;font-size:1.15cqh;line-height:1;color:#8fe3ff;opacity:.95}' +
+      '#bandhud b{color:#fff;font-size:1.45cqh}';
     document.head.appendChild(st);
+
     box = document.createElement('div');
     box.id = 'bandtally';
     vals = [];
@@ -40,6 +63,18 @@
       vals.push(b);
     }
     wrap.appendChild(box);
+
+    /* the left-hand scoreboard: time on air / pace / questions left */
+    hud = document.createElement('div');
+    hud.id = 'bandhud';
+    [['సమయం', 'hudTime', '0:00'], ['వేగం', 'hudPace', '-'], ['మిగిలినవి', 'hudLeft', '-']].forEach(function (c) {
+      var sp = document.createElement('span');
+      var lab = document.createElement('i'); lab.textContent = c[0];
+      var v = document.createElement('b'); v.textContent = c[2];
+      sp.appendChild(lab); sp.appendChild(v); hud.appendChild(sp);
+      hudVals[c[1]] = v;
+    });
+    wrap.appendChild(hud);
     return true;
   }
 
@@ -64,19 +99,65 @@
     return t;
   }
 
+  function progNum() {
+    var prog = document.getElementById('prog');
+    if (!prog) return 0;
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(prog.textContent || '');
+    return m ? parseInt(m[1], 10) || 0 : 0;
+  }
+
   function paint() {
     if (!vals) return;
-    var prog = document.getElementById('prog');
-    if (!prog) return;
-    var m = /(\d+)\s*\/\s*(\d+)/.exec(prog.textContent || '');
-    if (!m) return;
-    var n = parseInt(m[1], 10);
+    var n = progNum();
     if (!n) return;
     var t = counts(n);
     var key = t.join(',');
-    if (key === lastPaint) return;
-    lastPaint = key;
-    for (var i = 0; i < 4; i++) vals[i].textContent = String(t[i]);
+    if (key !== lastPaint) {
+      lastPaint = key;
+      for (var i = 0; i < 4; i++) vals[i].textContent = String(t[i]);
+    }
+    paintHud(n);
+  }
+
+  /* ---- time on air / pace / questions left ---- */
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return h ? h + ':' + p(m) + ':' + p(s) : m + ':' + p(s);
+  }
+
+  function running(n) {
+    var start = document.getElementById('start');
+    if (start && start.className.indexOf('gone') < 0 && !start.style.display) return false;
+    return n >= 2;
+  }
+
+  function paintHud(n) {
+    if (!hud) return;
+    var it = bank() || [];
+    if (!running(n)) {
+      /* before the run starts the counters would be three honest zeros, which reads as broken:
+         keep the scoreboard hidden until there is something real to show */
+      hud.classList.remove('on');
+      hudOn = false;
+      return;
+    }
+    if (!hudOn) { hud.classList.add('on'); hudOn = true; }
+    if (!TKEY) TKEY = 'hud:' + bankId() + ':t0';
+    if (!t0) {
+      try { t0 = parseInt(localStorage.getItem(TKEY) || '0', 10) || 0; } catch (e) { t0 = 0; }
+      var age = t0 ? (Date.now() - t0) : 0;
+      if (!t0 || n <= 1 || age < 0 || age > 12 * 3600 * 1000) {
+        t0 = Date.now();
+        try { localStorage.setItem(TKEY, String(t0)); } catch (e) {}
+      }
+    }
+    var el = (Date.now() - t0) / 1000;
+    hudVals.hudTime.textContent = fmt(el);
+    var done = n - 1;
+    hudVals.hudPace.textContent = done >= 1 ? Math.round(el / done) + 'సె' : '-';
+    hudVals.hudLeft.textContent = String(Math.max(0, it.length - n));
   }
 
   function boot() {
@@ -93,6 +174,8 @@
     } catch (e) {}
     /* safety net only: the observer above does the real work */
     setInterval(paint, 1500);
+    /* the clock has to tick even when nothing else on the page changes */
+    setInterval(function () { var n = progNum(); if (n) paintHud(n); }, 1000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 60); });
