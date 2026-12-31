@@ -13,7 +13,9 @@
      as a phone, just larger (absolute sprite sizes used to stay phone-sized while
      the band grew, so at 1080x1920 the games thinned out to a few faint specks) */
   var DESIGN_H = 76;
-  var raf = 0, cur = null, curIdx = -1, t = 0, last = 0;
+  /* 0.80 leaves a margin all round the band on a phone and on a 1080x1920 source */
+  var FIT = 0.88;
+  var raf = 0, cur = null, curIdx = -1, t = 0, last = 0, initW = 0, initH = 0;
 
   /* the band lives inside a dark cinematic page: deep navy base, amber and warm-cream
      shapes, one warm accent per game */
@@ -175,7 +177,7 @@
       s.p = [];
       s.b = [];
       for (var i = 0; i < 5; i++) {
-        s.b.push({ x: rnd(W * 0.08, W * 0.92), y: rnd(H * 0.15, H * 1.15), r: rnd(4.5, 8.5), v: rnd(7, 15), ph: rnd(0, 6.28) });
+        s.b.push({ x: rnd(W * 0.14, W * 0.86), y: rnd(H * 0.15, H * 1.15), r: rnd(4.5, 8.5), v: rnd(7, 15), ph: rnd(0, 6.28) });
       }
       s.bird = { x: -20, y: rnd(H * 0.15, H * 0.5), v: rnd(16, 26), f: 0 };
       s.t = 0;
@@ -186,7 +188,7 @@
         var b = s.b[i];
         b.y -= b.v * dt;
         b.x += Math.sin(s.t * 1.5 + b.ph) * 9 * dt;
-        if (b.y < -12) { b.y = H + rnd(8, 26); b.x = rnd(W * 0.08, W * 0.92); }
+        if (b.y < -12) { b.y = H + rnd(8, 26); b.x = rnd(W * 0.14, W * 0.86); }
       }
       s.bird.x += s.bird.v * dt;
       s.bird.f += dt * 9;
@@ -230,7 +232,7 @@
       s.fish = [];
       s.t = 0;
       s.wave = rnd(0, 6.28);
-      for (var i = 0; i < 3; i++) s.fish.push({ x: rnd(0, W), y: rnd(H * 0.5, H * 0.8), v: rnd(12, 22), ph: rnd(0, 6.28) });
+      for (var i = 0; i < 3; i++) s.fish.push({ x: rnd(W * 0.14, W * 0.86), y: rnd(H * 0.5, H * 0.8), v: rnd(12, 22), ph: rnd(0, 6.28) });
     },
     step: function (s, dt) {
       s.t += dt;
@@ -238,7 +240,8 @@
       for (var i = 0; i < s.fish.length; i++) {
         var f = s.fish[i];
         f.x += f.v * dt;
-        if (f.x > W + 16) { f.x = -16; f.y = rnd(H * 0.45, H * 0.8); }
+        if (f.x > W * 0.90) { f.x = W * 0.90; f.v = -Math.abs(f.v); f.y = rnd(H * 0.45, H * 0.8); }
+        if (f.x < W * 0.10) { f.x = W * 0.10; f.v = Math.abs(f.v); f.y = rnd(H * 0.45, H * 0.8); }
       }
       if (Math.random() < dt * 3) {
         s.p.push({ x: rnd(W * 0.1, W * 0.9), y: H * 0.72, vx: rnd(-4, 4), vy: rnd(-16, -8), life: 1, r: rnd(0.6, 1.4), col: s.col[2] });
@@ -252,8 +255,8 @@
       for (var k = 0; k < 2; k++) {
         c.beginPath();
         var amp = 3 + k * 1.6, off = s.wave + k * 1.4;
-        c.moveTo(0, baseY + k * 5);
-        for (var x = 0; x <= W; x += 6) c.lineTo(x, baseY + k * 5 + Math.sin(x * 0.05 + off) * amp);
+        c.moveTo(-W * 0.2, baseY + k * 5);
+        for (var x = -W * 0.2; x <= W * 1.2; x += 6) c.lineTo(x, baseY + k * 5 + Math.sin(x * 0.05 + off) * amp);
         c.strokeStyle = k ? col[2] : col[1];
         c.globalAlpha = k ? 0.55 : 0.85;
         c.lineWidth = 1.3;
@@ -291,8 +294,8 @@
       s.col = pickOne(PALETTES);
       s.p = [];
       s.rings = [];
-      for (var i = 0; i < 3; i++) s.rings.push({ x: W * (0.35 + i * 0.32), y: rnd(H * 0.25, H * 0.75), r: rnd(9, 13), hit: 0 });
-      s.x = -14; s.y = H * 0.5; s.t = 0; s.v = rnd(26, 40); s.bob = rnd(0, 6.28);
+      for (var i = 0; i < 3; i++) s.rings.push({ x: W * (0.28 + i * 0.22), y: rnd(H * 0.30, H * 0.70), r: rnd(8, 11), hit: 0 });
+      s.x = W * 0.20; s.y = H * 0.5; s.t = 0; s.v = rnd(26, 40); s.bob = rnd(0, 6.28);
     },
     step: function (s, dt) {
       s.t += dt;
@@ -302,13 +305,13 @@
       for (var i = 0; i < s.rings.length; i++) {
         var r = s.rings[i];
         r.x -= s.v * 0.55 * dt;
-        if (r.x < -20) { r.x = W + rnd(20, 70); r.y = rnd(H * 0.25, H * 0.75); r.hit = 0; }
+        if (r.x < W * 0.14) { r.x = W * 0.86; r.y = rnd(H * 0.30, H * 0.70); r.hit = 0; }
         if (!r.hit && Math.abs(r.x - s.x) < r.r && Math.abs(r.y - s.y) < r.r) {
           r.hit = 1;
           for (var k = 0; k < 8; k++) s.p.push({ x: r.x, y: r.y, vx: rnd(-16, 16), vy: rnd(-16, 16), life: 1, r: rnd(0.6, 1.4), col: s.col[0] });
         }
       }
-      if (s.x > W + 20) { s.x = -16; }
+      if (s.x > W * 0.86) { s.x = W * 0.14; }
       stepParticles(s, dt);
     },
     draw: function (s, c) {
@@ -355,8 +358,10 @@
       s.sp = rnd(0.35, 0.6) * (Math.random() < 0.5 ? -1 : 1);
       s.t = 0;
       s.n = 8;
-      s.rad = Math.min(W, H * 1.6) * 0.34;
-      s.cx = W * 0.5; s.cy = H * 0.52;
+      /* sized off the band height, not a min() of both: the wheel used to be wider than
+         the panel is tall, so its rim was cut top and bottom */
+      s.rad = Math.min(W * 0.30, H * 0.40);
+      s.cx = W * 0.5; s.cy = H * 0.50;
     },
     step: function (s, dt) {
       s.t += dt;
@@ -453,8 +458,8 @@
       s.a = rnd(0, 6.28);
       s.sp = rnd(0.5, 0.85);
       s.t = 0;
-      s.px = W * 0.5; s.py = H * 0.6; s.pr = Math.min(W, H * 1.7) * 0.2;
-      s.rx = s.pr * 2.1; s.ry = s.pr * 0.8;
+      s.px = W * 0.5; s.py = H * 0.55; s.pr = Math.min(W * 0.18, H * 0.30);
+      s.rx = s.pr * 1.9; s.ry = s.pr * 0.72;
     },
     step: function (s, dt) {
       s.t += dt;
@@ -503,18 +508,18 @@
       s.f = [];
       s.t = 0;
       for (var i = 0; i < 4; i++) {
-        s.f.push({ x: rnd(0, W), y: rnd(H * 0.25, H * 0.8), v: rnd(10, 22) * (Math.random() < 0.5 ? -1 : 1), ph: rnd(0, 6.28), r: rnd(2.6, 4.4) });
+        s.f.push({ x: rnd(W * 0.14, W * 0.86), y: rnd(H * 0.25, H * 0.8), v: rnd(10, 22) * (Math.random() < 0.5 ? -1 : 1), ph: rnd(0, 6.28), r: rnd(2.6, 4.4) });
       }
       s.weed = [];
-      for (var k = 0; k < 5; k++) s.weed.push({ x: rnd(W * 0.05, W * 0.95), h: rnd(H * 0.12, H * 0.3), ph: rnd(0, 6.28) });
+      for (var k = 0; k < 5; k++) s.weed.push({ x: rnd(W * 0.14, W * 0.86), h: rnd(H * 0.12, H * 0.3), ph: rnd(0, 6.28) });
     },
     step: function (s, dt) {
       s.t += dt;
       for (var i = 0; i < s.f.length; i++) {
         var f = s.f[i];
         f.x += f.v * dt;
-        if (f.x > W + 14) f.x = -14;
-        if (f.x < -14) f.x = W + 14;
+        if (f.x > W * 0.90) { f.x = W * 0.90; f.v = -Math.abs(f.v); }
+        if (f.x < W * 0.10) { f.x = W * 0.10; f.v = Math.abs(f.v); }
       }
       if (Math.random() < dt * 5) {
         s.p.push({ x: rnd(W * 0.05, W * 0.95), y: H, vx: rnd(-3, 3), vy: rnd(-14, -7), life: 1, r: rnd(0.5, 1.1), col: s.col[2] });
@@ -602,6 +607,7 @@
     raf = requestAnimationFrame(frame);
     if (!cur) return;
     size();
+    if (W !== initW || H !== initH) { initW = W; initH = H; try { cur.init(cur); } catch (e) {} }
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     try {
@@ -609,7 +615,9 @@
          the CSS-pixel coordinate system onto it; without this the scene paints only
          the top-left corner of the buffer and reads as half the band on a phone */
       ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
-      /* a lit panel behind the game so the band reads as a scene, not a dark bar */
+      /* a lit panel behind the game so the band reads as a scene, not a dark bar.
+         The panel path is also the clip for the whole frame, so no sprite can ever
+         paint outside the rounded band (rain, drones entering, wave ends). */
       var rr = 6;
       ctx.save();
       ctx.beginPath();
@@ -620,12 +628,21 @@
       pg.addColorStop(1, 'rgba(5,9,18,0.94)');
       ctx.fillStyle = pg;
       ctx.fill();
+      ctx.clip();
       ctx.strokeStyle = 'rgba(255,209,102,0.40)';
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.restore();
       cur.step(cur, dt);
+      /* every game is authored edge to edge, so a few of them (the wheel, the planet, the
+         fountain plume, objects at the rim) were being cut by the rounded panel. Draw the
+         scene into an inset box: the same composition, uniformly shrunk about the centre,
+         so nothing touches or crosses the panel edge at any band size. */
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(FIT, FIT);
+      ctx.translate(-W / 2, -H / 2);
       cur.draw(cur, ctx);
+      ctx.restore();
       /* a lit stage floor: one warm glow along the bottom of every game, so the band
          reads bright-on-dark at phone size whatever the game is doing */
       ctx.fillStyle = 'rgba(6,10,18,0.06)';
@@ -640,6 +657,7 @@
       ctx.fillStyle = fg;
       ctx.fillRect(0, H * 0.55, W, H * 0.45);
       ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
     } catch (e) {
       cur = null;
     }
@@ -651,6 +669,7 @@
     cur = GAMES[i];
     curIdx = i;
     cur.init(cur);
+    initW = W; initH = H;
     last = performance.now();
     if (!raf) raf = requestAnimationFrame(frame);
   }
@@ -689,6 +708,13 @@
     try {
       if (cur) return;
       size();
+      /* ?game=<name> pins one game: used for fit checks at a fixed band size */
+      var m = /[?&]game=([a-z]+)/.exec(location.search);
+      if (m) {
+        for (var q = 0; q < GAMES.length; q++) {
+          if (GAMES[q].name === m[1]) { begin(q); return; }
+        }
+      }
       /* start on a scene that is fully lit from its first frame, so the band never
          reads as an empty dark bar before the first question */
       var i = 0;

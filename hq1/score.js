@@ -15,11 +15,13 @@
   var LET = ['A', 'B', 'C', 'D'];
 
   function build() {
-    wrap = document.getElementById('agwrap');
+    /* the tally sits just above the band, not on top of the game: the band belongs to the
+       animation, and at phone size the pills covered a fifth of it */
+    wrap = document.getElementById('frame') || document.getElementById('agwrap');
     if (!wrap || document.getElementById('bandtally')) return !!wrap;
     var st = document.createElement('style');
     st.textContent =
-      '#bandtally{position:absolute;top:4%;right:1.2%;z-index:4;display:flex;gap:.55cqw;pointer-events:none}' +
+      '#bandtally{position:absolute;bottom:18.6%;right:4.6%;z-index:6;display:flex;gap:.55cqw;pointer-events:none}' +
       '#bandtally span{display:inline-flex;align-items:baseline;gap:.4cqw;padding:.3cqh 1.1cqw;border-radius:999px;' +
       'background:rgba(6,10,20,.66);border:.2cqw solid rgba(255,209,102,.42);' +
       'font:800 1.5cqh/1 "Noto Sans Telugu",system-ui,sans-serif;font-variant-numeric:tabular-nums;' +
