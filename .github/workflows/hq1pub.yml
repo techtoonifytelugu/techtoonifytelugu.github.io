@@ -1,0 +1,30 @@
+name: hq1-publish
+on:
+ workflow_dispatch:
+ push:
+ paths:
+ - 'hq1-*.dat'
+permissions:
+ contents: write
+jobs:
+ pub:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - name: unpack
+ run: |
+ set -e
+ ls hq1-*.dat | sort > parts.lst
+ n=$(wc -l < parts.lst)
+ echo "parts $n"
+ [ "$n" -ge 1 ] || { echo "waiting for parts"; exit 0; }
+ cat $(cat parts.lst) > /tmp/hq1.tar.gz
+ tar xzf /tmp/hq1.tar.gz -C .
+ echo "files in hq1: $(ls hq1 | wc -l)"
+ rm -f parts.lst hq1-*.dat
+ git config user.name "techtoonifytelugu"
+ git config user.email "techtoonifytelugu@users.noreply.github.com"
+ git add -A hq1
+ git add -A hq1-*.dat 2>/dev/null || true
+ git commit -m "hq1: publish health tips quiz live (skeleton)" || exit 0
+ git push
