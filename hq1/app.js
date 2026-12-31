@@ -19,7 +19,7 @@
   var LIMIT = parseInt(QS.get("n") || "0", 10) || 0;
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
   try { document.documentElement.setAttribute("data-guess", String(GUESS_SEC)); } catch (e) {}
-  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 10;
+  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 11.85;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
@@ -959,12 +959,16 @@
       await runItem(ITEMS[i], i, i === n - 1);
     }
     savePos(0);
+    /* the run ends on a closing card, whether or not this pack carries an outro voice clip:
+       the last question's card is cleared and the thanks line takes over, and the run never
+       loops back to item 1 */
+    el.qtext.textContent = "";
+    el.opts.forEach(function (li) { li.style.display = "none"; });
+    el.explain.textContent = BANK.outro || "ధన్యవాదాలు! మళ్లీ కలుద్దాం.";
+    el.explain.classList.add("on");
+    el.prog.textContent = "ముగిసింది";
+    el.foot.textContent = "ముగిసింది";
     if ((MAN.shared && MAN.shared.outro) || (window.__AUD_PART && window.__AUD_PART.outro) || (window.__AUD && window.__AUD.outro)) {
-      el.qtext.textContent = "";
-      el.opts.forEach(function (li) { li.style.display = "none"; });
-      el.explain.textContent = BANK.outro || "ధన్యవాదాలు! మళ్లీ కలుద్దాం.";
-      el.explain.classList.add("on");
-      el.prog.textContent = "ముగిసింది";
       await holdOrPlay("outro", (MAN.shared && MAN.shared.outro) || 6);
     }
     running = false;
