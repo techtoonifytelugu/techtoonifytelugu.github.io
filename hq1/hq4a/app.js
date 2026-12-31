@@ -247,7 +247,7 @@
   /* p4-only narration clips live beside this page; the shared hq1 bank/audio is untouched. */
   function playPageClip(key) {
     var sec = (MAN.pageClips && MAN.pageClips[key]) || 12;
-    return playFile("./voice/" + key + ".mp3?v=1", sec);
+    return playFile("audio/" + key + ".mp3?v=1", sec);
   }
   function clipKey(url) {
     var m = url.match(/audio\/q\/(.+)_(q|a)\.mp3(?:\?.*)?$/);
