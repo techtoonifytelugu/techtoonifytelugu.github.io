@@ -19,7 +19,7 @@
   var wrap, box, vals, items;
   var hud, hudVals = {}, hudOn = false;
   var lastPaint = '';
-  var TKEY = null, t0 = 0;
+  var TKEY = null, t0 = 0, initDone = false;
 
   var COLS = ['#ffb347', '#9be15d', '#ffe066', '#ff7a59'];
   var LET = ['A', 'B', 'C', 'D'];
@@ -130,7 +130,7 @@
   function running(n) {
     var start = document.getElementById('start');
     if (start && start.className.indexOf('gone') < 0 && !start.style.display) return false;
-    return n >= 2;
+    return n >= 1;
   }
 
   function paintHud(n) {
@@ -145,13 +145,17 @@
     }
     if (!hudOn) { hud.classList.add('on'); hudOn = true; }
     if (!TKEY) TKEY = 'hud:' + bankId() + ':t0';
-    if (!t0) {
-      try { t0 = parseInt(localStorage.getItem(TKEY) || '0', 10) || 0; } catch (e) { t0 = 0; }
-      var age = t0 ? (Date.now() - t0) : 0;
-      if (!t0 || n <= 1 || age < 0 || age > 12 * 3600 * 1000) {
+    if (!t0 && !initDone) {
+      initDone = true;
+      var stored = 0;
+      try { stored = parseInt(localStorage.getItem(TKEY) || '0', 10) || 0; } catch (e) { stored = 0; }
+      var age = stored ? (Date.now() - stored) : 0;
+      /* a fresh run (item 1, or a stored clock that is stale) starts the clock now; a reload
+         in the middle of a run keeps the clock the run already had */
+      if (n <= 1 || !stored || age < 0 || age > 12 * 3600 * 1000) {
         t0 = Date.now();
         try { localStorage.setItem(TKEY, String(t0)); } catch (e) {}
-      }
+      } else { t0 = stored; }
     }
     var el = (Date.now() - t0) / 1000;
     hudVals.hudTime.textContent = fmt(el);
