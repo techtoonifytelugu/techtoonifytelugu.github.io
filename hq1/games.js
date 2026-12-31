@@ -323,7 +323,10 @@
         c.strokeStyle = r.hit ? col[2] : col[0];
         c.lineWidth = 1.6;
         glow(c, r.hit ? col[2] : col[0], 7);
-        c.beginPath(); c.ellipse(r.x, r.y, r.r * 0.55, r.r, 0, 0, 6.2832); c.stroke();
+        /* the target is drawn as an open gate, not a closed ring: three closed ovals in
+           the band read as three dead "0 0 0" counters, so the ring is left open on the
+           right, the side the drone flies in from */
+        c.beginPath(); c.ellipse(r.x, r.y, r.r * 0.72, r.r, 0, 0.28 * Math.PI, 1.72 * Math.PI); c.stroke();
         noGlow(c);
       }
       c.globalAlpha = 1;
