@@ -14,7 +14,7 @@
   var QS = new URLSearchParams(location.search);
   var CLOCK = QS.get("clock") === "1" || QS.get("selftest") === "1";
   var SELFTEST = QS.get("selftest") === "1";
-  var AUTO = true;
+  var AUTO = false;
   var START_AT = 0;
   var LIMIT = 60;
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
