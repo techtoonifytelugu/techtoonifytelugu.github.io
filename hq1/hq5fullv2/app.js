@@ -826,7 +826,8 @@
   }
 
   /* ---------------- main loop ---------------- */
-  var idx = 0, running = false, cycles = [], itemStart = 0, totalStart = 0, promo5Pending = false;
+  var idx = 0, running = false, cycles = [], itemStart = 0, totalStart = 0, promo5Pending = false, lastNewYearAt = 0;
+  var NEWYEAR_MS = 120000;   /* the new-year line is clock-based: about every 2 minutes */
 
   /* clips are cached hard by the browser and the CDN, so every url carries the audio
      version: a re-recorded clip must never lose to a copy already on a phone */
@@ -909,8 +910,17 @@
     if (promo5Pending && !promo3Due) { promo5Due = true; promo5Pending = false; }
     /* promo4 and promo6 are out of the rotation: they repeated the every-3 and every-5 lines
        word for word, so the page said the same thing twice within a few questions */
-    if (promo3Due) await playPageClip("promo3");
-    if (promo5Due) await playPageClip("promo5");
+    /* the new-year line runs on the clock, not on the question count. It only ever plays in
+       this gap, and when it is due it takes the gap: the count-based beats wait for their next
+       slot instead of stacking behind it */
+    var newYearDue = !!pageClips.newyear && lastNewYearAt && (Date.now() - lastNewYearAt >= NEWYEAR_MS);
+    if (newYearDue) {
+      await playPageClip("newyear");
+      lastNewYearAt = Date.now();
+    } else {
+      if (promo3Due) await playPageClip("promo3");
+      if (promo5Due) await playPageClip("promo5");
+    }
 
     // 10 s breath before the next question
     if (!lastItem) { await wait(GAP_SEC * 1000); }
@@ -978,6 +988,7 @@
         await playPageClip("begin");
         await wait(800);
       }
+      lastNewYearAt = Date.now();
     }
     el.start.classList.add("gone");
     hideStartForGood();
