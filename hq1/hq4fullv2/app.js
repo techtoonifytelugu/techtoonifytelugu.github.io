@@ -907,12 +907,10 @@
        every-5 line waits for the next gap, so neither one is cut off */
     if (promo3Due && promo5Due) { promo5Pending = true; promo5Due = false; }
     if (promo5Pending && !promo3Due) { promo5Due = true; promo5Pending = false; }
-    var promo4Due = qNumber % 4 === 0 && !!pageClips.promo4 && !promo3Due && !promo5Due;
-    var promo6Due = pagePromo6Due(qNumber, ITEMS.length) && !!pageClips.promo6 && !promo3Due && !promo5Due;
+    /* promo4 and promo6 are out of the rotation: they repeated the every-3 and every-5 lines
+       word for word, so the page said the same thing twice within a few questions */
     if (promo3Due) await playPageClip("promo3");
     if (promo5Due) await playPageClip("promo5");
-    if (promo4Due) await playPageClip("promo4");
-    if (promo6Due) await playPageClip("promo6");
 
     // 10 s breath before the next question
     if (!lastItem) { await wait(GAP_SEC * 1000); }
@@ -972,6 +970,13 @@
         await playPageClip("welcome");
       } else if (hasClip("start")) {
         await playFile(sUrl("start"), 3);
+      }
+      /* his closing line, on its own beat: a pause after the welcome, the line, then a pause
+         before the first question, so it never runs into Q1 */
+      if (MAN.pageClips && MAN.pageClips.begin) {
+        await wait(500);
+        await playPageClip("begin");
+        await wait(800);
       }
     }
     el.start.classList.add("gone");
