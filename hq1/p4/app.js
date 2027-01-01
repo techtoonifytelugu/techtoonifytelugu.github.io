@@ -275,11 +275,11 @@
   function playFile(url, fallbackSec) {
     return new Promise(function (res) {
       if (CLOCK) { setTimeout(res, fallbackSec * 1000 * SPEED); return; }
-      var a = audio.q;
-      // rotate elements so a new clip never waits on the old one
-      if (url.indexOf("_q") >= 0 || url.indexOf("_o") >= 0 || url.indexOf("/q/") >= 0) a = audio.q;
-      else if (url.indexOf("/sh/") >= 0) a = audio.s;
-      else a = audio.a;
+      // one fresh element per clip (same as the hq4fullv2 pages): reusing a couple of shared
+      // elements let a clip inherit the previous clip's ended/abort state, which cut answer
+      // clips short and could start the next question's audio over the previous answer
+      var a = new Audio();
+      a.preload = "auto";
 
       var done = false;
       function finish() {
