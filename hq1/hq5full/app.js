@@ -19,7 +19,7 @@
   var LIMIT = 60;
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
   try { document.documentElement.setAttribute("data-guess", String(GUESS_SEC)); } catch (e) {}
-  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 11.85;
+  var GAP_SEC = parseFloat(QS.get("gap") || "0") || 10;
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
@@ -247,7 +247,7 @@
   /* p4-only narration clips live beside this page; the shared hq1 bank/audio is untouched. */
   function playPageClip(key) {
     var sec = (MAN.pageClips && MAN.pageClips[key]) || 12;
-    return playFile("audio/" + key + ".mp3?v=1", sec);
+    return playFile(key + ".mp3?v=1", sec);
   }
   function clipKey(url) {
     var m = url.match(/audio\/q\/(.+)_(q|a)\.mp3(?:\?.*)?$/);
@@ -815,7 +815,7 @@
   }
 
   /* ---------------- main loop ---------------- */
-  var idx = 0, running = false, cycles = [], itemStart = 0, totalStart = 0;
+  var idx = 0, running = false, cycles = [], itemStart = 0, totalStart = 0, promo5Pending = false;
 
   /* clips are cached hard by the browser and the CDN, so every url carries the audio
      version: a re-recorded clip must never lose to a copy already on a phone */
@@ -890,8 +890,16 @@
     // final question is a collision, move that last 6-line to the preceding gap.
     var qNumber = i + 1;
     var pageClips = MAN.pageClips || {};
-    var promo4Due = qNumber % 4 === 0 && !!pageClips.promo4;
-    var promo6Due = pagePromo6Due(qNumber, ITEMS.length) && !!pageClips.promo6;
+    var promo3Due = qNumber % 3 === 0 && !!pageClips.promo3;
+    var promo5Due = qNumber % 5 === 0 && !!pageClips.promo5;
+    /* every 15th question both land together: the every-3 line plays now and the
+       every-5 line waits for the next gap, so neither one is cut off */
+    if (promo3Due && promo5Due) { promo5Pending = true; promo5Due = false; }
+    if (promo5Pending && !promo3Due) { promo5Due = true; promo5Pending = false; }
+    var promo4Due = qNumber % 4 === 0 && !!pageClips.promo4 && !promo3Due && !promo5Due;
+    var promo6Due = pagePromo6Due(qNumber, ITEMS.length) && !!pageClips.promo6 && !promo3Due && !promo5Due;
+    if (promo3Due) await playPageClip("promo3");
+    if (promo5Due) await playPageClip("promo5");
     if (promo4Due) await playPageClip("promo4");
     if (promo6Due) await playPageClip("promo6");
 
@@ -1103,4 +1111,3 @@
 
   boot();
 })();
-
