@@ -832,9 +832,11 @@
   /* clips are cached hard by the browser and the CDN, so every url carries the audio
      version: a re-recorded clip must never lose to a copy already on a phone */
   var AUDV = "?v=2";
-  function qUrl(id) { return AB + "audio/q/" + id + "_q.mp3" + AUDV; }
-  function oUrl(id) { return AB + "audio/q/" + id + "_o.mp3" + AUDV; }
-  function aUrl(id) { return AB + "audio/q/" + id + "_a.mp3" + AUDV; }
+  /* the h4a/h5a items carry their clips in the older page's pool */
+  function audBase(id) { return (id.indexOf("h4a") === 0 || id.indexOf("h5a") === 0) ? AB + "hq4full/audio/q/" : AB + "audio/q/"; }
+  function qUrl(id) { return audBase(id) + id + "_q.mp3" + AUDV; }
+  function oUrl(id) { return audBase(id) + id + "_o.mp3" + AUDV; }
+  function aUrl(id) { return audBase(id) + id + "_a.mp3" + AUDV; }
   function sUrl(n) { return AB + "audio/sh/" + n + ".mp3" + AUDV; }
 
   function pagePromo6Due(qNumber, total) {
