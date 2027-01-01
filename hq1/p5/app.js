@@ -1157,4 +1157,16 @@
   };
 
   boot();
+  /* after the one-shot reload, come straight back into the run at the saved question:
+     no start screen, no click, so a live never shows a Start button mid-stream */
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY) === "1") {
+      var rp = loadPos();
+      if (rp > 0) {
+        el.start.classList.add("gone");
+        hideStartForGood();
+        run();
+      }
+    }
+  } catch (e) {}
 })();
