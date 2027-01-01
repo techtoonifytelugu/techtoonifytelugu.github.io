@@ -280,16 +280,24 @@
       else if (url.indexOf("/sh/") >= 0) a = audio.s;
       else a = audio.a;
 
-      var done = false;
+      var done = false, guard = null;
       function finish() {
         if (done) return; done = true;
         a.removeEventListener("ended", finish);
         a.removeEventListener("error", onErr);
-        clearTimeout(guard);
+        if (guard) clearTimeout(guard);
+        clearTimeout(hardStop);
         res();
       }
       function onErr() { finish(); }
-      var guard = setTimeout(finish, Math.max(1200, (fallbackSec + 2.5) * 1000));
+      /* the fallback clock only starts once the clip is actually playing: arming it earlier
+         let the run move to the next question before the clip had started, so a promo or an
+         answer line landed in the following question's slot */
+      function armGuard() {
+        if (guard || done) return;
+        guard = setTimeout(finish, Math.max(1200, (fallbackSec + 2.5) * 1000));
+      }
+      var hardStop = setTimeout(finish, Math.max(6000, (fallbackSec + 12) * 1000));
       a.addEventListener("ended", finish, { once: true });
       a.addEventListener("error", onErr, { once: true });
       resolveSrc(url).then(function (src) {
@@ -299,6 +307,7 @@
           a.src = src;
           var pr = a.play();
           if (pr && pr.catch) pr.catch(function () { /* autoplay blocked: fall back to the clock */ });
+          armGuard();
         } catch (e) { finish(); }
       });
     });
