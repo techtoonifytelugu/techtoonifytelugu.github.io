@@ -12,6 +12,8 @@
   window.addEventListener("unhandledrejection", function(e){ say("REJ " + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
 
   var QS = new URLSearchParams(location.search);
+  var RELOAD_AT = parseInt(QS.get("reloadat") || "70", 10) || 70;
+  var RELOAD_KEY = "qz3h:reloaded:" + ((window.BANK && window.BANK.id) || "p5");
   var CLOCK = QS.get("clock") === "1" || QS.get("selftest") === "1";
   var SELFTEST = QS.get("selftest") === "1";
   var AUTO = false;
@@ -927,6 +929,18 @@
       lastNewYearAt = Date.now();
     }
 
+    /* one-shot self-reload: lets a running live pick up a freshly deployed build without
+       anyone touching the page. Fires once, in a gap, at RELOAD_AT (default Q70) and comes
+       back on the next question, not on the start screen. Guarded so it can never loop. */
+    try {
+      if (!lastItem && qNumber >= RELOAD_AT && !sessionStorage.getItem(RELOAD_KEY)) {
+        sessionStorage.setItem(RELOAD_KEY, "1");
+        savePos(i + 1);
+        location.reload();
+        await wait(8000);
+      }
+    } catch (e) {}
+
     // 10 s breath before the next question
     if (!lastItem) { await wait(GAP_SEC * 1000); }
 
@@ -980,6 +994,7 @@
     if (running) return;
     running = true;
     idx = loadPos();
+    try { if (idx < RELOAD_AT) sessionStorage.removeItem(RELOAD_KEY); } catch (e) {}
     if (idx === 0 && !SELFTEST) {
       if (MAN.pageClips && MAN.pageClips.welcome) {
         await playPageClip("welcome");
