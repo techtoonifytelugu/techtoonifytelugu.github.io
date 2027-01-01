@@ -794,7 +794,7 @@
 
   <div id="qcount"><b id="prog">1 / 60</b></div>
 
-  <script>try{if(sessionStorage.getItem("qz3h:reloaded:"+(window.BANK&&window.BANK.id||"p5"))==="1")document.documentElement.setAttribute("data-resumed","1");}catch(e){}</script>
+  <script>try{for(var _i=0;_i<sessionStorage.length;_i++){var _k=sessionStorage.key(_i);if(_k&&_k.indexOf("qz3h:reloaded:")===0&&sessionStorage.getItem(_k)==="1"){document.documentElement.setAttribute("data-resumed","1");break;}}}catch(e){}</script>
   <div id="start">
     <div class="box">
       <div id="chbrand">మన ఆంధ్రా కుర్రాడు</div>
@@ -810,7 +810,7 @@
 <script src="scenes.js?v=1"></script>
 <script src="../audio.js?v=1"></script>
 <script src="manifest.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="sh.js?v=1"></script>
 <script src="../games.js?v=6"></script>
 <script src="../score.js?v=9"></script>
