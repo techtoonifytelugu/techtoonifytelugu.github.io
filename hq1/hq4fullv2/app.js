@@ -274,11 +274,15 @@
   function playFile(url, fallbackSec) {
     return new Promise(function (res) {
       if (CLOCK) { setTimeout(res, fallbackSec * 1000 * SPEED); return; }
-      var a = audio.q;
-      // rotate elements so a new clip never waits on the old one
-      if (url.indexOf("_q") >= 0 || url.indexOf("_o") >= 0 || url.indexOf("/q/") >= 0) a = audio.q;
+      // rotate elements so a new clip never waits on the old one. The answer clip must NOT
+      // share an element with the question/options clips (all of them live under audio/q/):
+      // it used to, so the next question's clip killed the answer line mid-sentence and the
+      // gap beats jumped ahead of it. Page clips get their own throwaway element.
+      var a;
+      if (/_a\.mp3/.test(url)) a = audio.a;
+      else if (/_q\.mp3|_o\.mp3/.test(url)) a = audio.q;
       else if (url.indexOf("/sh/") >= 0) a = audio.s;
-      else a = audio.a;
+      else a = (typeof Audio !== "undefined") ? new Audio() : audio.a;
 
       var done = false, guard = null;
       function finish() {
