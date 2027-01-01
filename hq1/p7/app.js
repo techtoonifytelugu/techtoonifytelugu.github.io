@@ -837,7 +837,7 @@
   function qUrl(id) { return audBase(id) + id + "_q.mp3" + AUDV; }
   function oUrl(id) { return audBase(id) + id + "_o.mp3" + AUDV; }
   function aUrl(id) { return audBase(id) + id + "_a.mp3" + AUDV; }
-  function sUrl(n) { return AB + "audio/sh/" + n + ".mp3" + AUDV; }
+  function sUrl(n) { return "audio/sh/" + n + ".mp3" + AUDV; }
 
   function pagePromo6Due(qNumber, total) {
     if (total % 12 === 0 && qNumber === total - 1) return true;
