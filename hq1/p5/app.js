@@ -914,12 +914,15 @@
        this gap, and when it is due it takes the gap: the count-based beats wait for their next
        slot instead of stacking behind it */
     var newYearDue = !!pageClips.newyear && lastNewYearAt && (Date.now() - lastNewYearAt >= NEWYEAR_MS);
-    if (newYearDue) {
-      await playPageClip("newyear");
-      lastNewYearAt = Date.now();
-    } else {
+    /* the count-based beats get the gap first: with a fast question cycle the clock-based
+       wish was due at every third gap and took exactly the slots the every-3 line wanted,
+       so it never aired. The wish now takes the next gap that has no promo due. */
+    if (promo3Due || promo5Due) {
       if (promo3Due) await playPageClip("promo3");
       if (promo5Due) await playPageClip("promo5");
+    } else if (newYearDue) {
+      await playPageClip("newyear");
+      lastNewYearAt = Date.now();
     }
 
     // 10 s breath before the next question
