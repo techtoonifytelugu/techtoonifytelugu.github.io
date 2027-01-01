@@ -895,7 +895,8 @@
     /* the new-year wish is clock-based, not count-based: about every 2 minutes, and only in
        this gap between questions. When it is due it takes the gap; the count-based beats wait
        for their next slot instead of stacking behind it */
-    var newYearDue = lastNewYearAt && (Date.now() - lastNewYearAt >= NEWYEAR_MS);   /* does not depend on the manifest entry, which can be cached */
+    if (!lastNewYearAt) lastNewYearAt = Date.now();   /* first question starts the clock */
+    var newYearDue = (Date.now() - lastNewYearAt) >= NEWYEAR_MS;   /* does not depend on the manifest entry, which can be cached */
     if (newYearDue) {
       await playPageClip("newyear");
       lastNewYearAt = Date.now();
