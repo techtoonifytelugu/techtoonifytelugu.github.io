@@ -20,6 +20,8 @@
   var GUESS_SEC = parseFloat(QS.get("guess") || "0") || 20;
   try { document.documentElement.setAttribute("data-guess", String(GUESS_SEC)); } catch (e) {}
   var GAP_SEC = parseFloat(QS.get("gap") || "0") || 11.85;
+  var lastNewYearAt = 0;
+  var NEWYEAR_MS = 120000;   /* the new-year line runs on the clock: about every 2 minutes */
   var SPEED = parseFloat(QS.get("speed") || "0") || 1;
 
   var BANK = window.BANK || { items: [] };
@@ -890,10 +892,19 @@
     // final question is a collision, move that last 6-line to the preceding gap.
     var qNumber = i + 1;
     var pageClips = MAN.pageClips || {};
-    var promo4Due = qNumber % 4 === 0 && !!pageClips.promo4;
-    var promo6Due = pagePromo6Due(qNumber, ITEMS.length) && !!pageClips.promo6;
-    if (promo4Due) await playPageClip("promo4");
-    if (promo6Due) await playPageClip("promo6");
+    /* the new-year wish is clock-based, not count-based: about every 2 minutes, and only in
+       this gap between questions. When it is due it takes the gap; the count-based beats wait
+       for their next slot instead of stacking behind it */
+    var newYearDue = !!pageClips.newyear && lastNewYearAt && (Date.now() - lastNewYearAt >= NEWYEAR_MS);
+    if (newYearDue) {
+      await playPageClip("newyear");
+      lastNewYearAt = Date.now();
+    } else {
+      var promo4Due = qNumber % 4 === 0 && !!pageClips.promo4;
+      var promo6Due = pagePromo6Due(qNumber, ITEMS.length) && !!pageClips.promo6;
+      if (promo4Due) await playPageClip("promo4");
+      if (promo6Due) await playPageClip("promo6");
+    }
 
     // 10 s breath before the next question
     if (!lastItem) { await wait(GAP_SEC * 1000); }
@@ -949,6 +960,7 @@
     running = true;
     idx = loadPos();
     if (idx === 0 && !SELFTEST) {
+      lastNewYearAt = Date.now();
       if (MAN.pageClips && MAN.pageClips.welcome) {
         await playPageClip("welcome");
       } else if (hasClip("start")) {
