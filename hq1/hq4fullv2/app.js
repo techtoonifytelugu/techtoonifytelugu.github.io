@@ -274,11 +274,12 @@
   function playFile(url, fallbackSec) {
     return new Promise(function (res) {
       if (CLOCK) { setTimeout(res, fallbackSec * 1000 * SPEED); return; }
-      var a = audio.q;
-      // rotate elements so a new clip never waits on the old one
-      if (url.indexOf("_q") >= 0 || url.indexOf("_o") >= 0 || url.indexOf("/q/") >= 0) a = audio.q;
-      else if (url.indexOf("/sh/") >= 0) a = audio.s;
-      else a = audio.a;
+      // one fresh element per clip: rotating a couple of shared elements let a new clip abort the
+      // one already playing (the abort fires 'error', which resolved this promise before the clip
+      // had even started), so the run advanced while its own audio was still queued - that is how
+      // a gap beat ended up in the next question's slot
+      var a = new Audio();
+      a.preload = "auto";
 
       var done = false, guard = null;
       function finish() {
