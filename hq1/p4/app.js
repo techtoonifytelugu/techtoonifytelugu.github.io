@@ -908,7 +908,17 @@
     }
 
     // 10 s breath before the next question
-    if (!lastItem) { await wait(GAP_SEC * 1000); }
+    if (!lastItem) {
+      /* the new-year wish lives in the gap itself, so it cannot be skipped by anything that
+         guards the promo block: due on the clock every ~2 minutes, played here, never over a
+         question, options, answer or explanation clip */
+      if (!lastNewYearAt) lastNewYearAt = Date.now();
+      if ((Date.now() - lastNewYearAt) >= NEWYEAR_MS) {
+        await playPageClip("newyear");
+        lastNewYearAt = Date.now();
+      }
+      await wait(GAP_SEC * 1000);
+    }
 
     var cyc = (performance.now() - itemStart) / 1000;
     cycles.push(cyc);
